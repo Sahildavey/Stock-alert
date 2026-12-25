@@ -20,6 +20,7 @@ from screener import data, engine, extras, holdings, notify
 
 CFG = json.loads((ROOT / "config/criteria.json").read_text())
 CR = 1e7
+LATE_OK = dict(q_sales_growth=15, q_profit_growth=20, cfo_pat_3y=80, pledge_pct=9.9)
 
 
 def year(fy, sales, profit, ebit=300, equity=1000, assets=2000, cl=500):
@@ -41,7 +42,7 @@ class Fundamentals(unittest.TestCase):
         self.assertEqual(m["roe"], 24.41)                  # 219.7 / avg(1000, 800)
         self.assertEqual(m["roe_min_3y"], 23.64)           # 130 / avg(600, 500)
         self.assertEqual(m["roce"], 20.0)                  # 300 / (2000 - 500)
-        self.assertTrue(engine.check_fundamentals(m, CFG["fundamental"])[0])
+        self.assertTrue(engine.check_fundamentals({**m, **LATE_OK}, CFG["fundamental"])[0])
 
     def test_indian_commas(self):
         self.assertEqual([engine.inr(x) for x in (5, 999, 1000, 172645, 12345678)], ["5", "999", "1,000", "1,72,645", "1,23,45,678"])
@@ -49,13 +50,38 @@ class Fundamentals(unittest.TestCase):
 
     def test_boundaries(self):
         m = dict(market_cap_cr=10001, sales_growth_yoy=15.1, sales_cagr_3y=15.1, profit_growth_yoy=20.1,
-                 profit_cagr_3y=20.1, peg=1.0, roe_min_3y=15.1, roce=15.1)
+                 profit_cagr_3y=20.1, peg=1.0, roe_min_3y=15.1, roce=15.1, **LATE_OK)
         ok = lambda **k: engine.check_fundamentals({**m, **k}, CFG["fundamental"])[0]
         self.assertTrue(ok())                              # PEG of exactly 1 passes
         self.assertFalse(ok(peg=1.01))
         self.assertFalse(ok(market_cap_cr=10000))          # "greater than" excludes equal
         self.assertFalse(ok(roce=15))
         self.assertFalse(ok(roce=None))                    # missing never passes
+        for k, bad in dict(q_sales_growth=14.9, q_profit_growth=19.9, cfo_pat_3y=79.9, pledge_pct=10).items():
+            self.assertFalse(ok(**{k: bad}), k)
+        self.assertFalse(ok(cfo_pat_3y=None))
+        self.assertTrue(ok(q_sales_growth=None, pledge_pct=None))      # these two warn instead
+        self.assertEqual(engine.unchecked({**m, "pledge_pct": None}, CFG["fundamental"]), ["pledge_pct"])
+
+    def test_late_figures(self):
+        t, y = dt.date(2026, 12, 25), self.Y
+        q = {"quarter": "2026-09-30", "sales_growth": -28.7, "profit_growth": None}
+        cfo = {"2026-03-31": 200, "2025-03-31": 100, "2024-03-31": 60, "2023-03-31": 9999}
+        got = extras.late_metrics({"quarter": q, "cfo": cfo}, y, t)
+        self.assertEqual(got, {"q_sales_growth": -28.7, "q_profit_growth": None, "cfo_pat_3y": round(360 / 518.7 * 100, 2)})
+        self.assertIsNone(extras.late_metrics({"quarter": {**q, "quarter": "2026-03-31"}, "cfo": {}}, y, t)["q_sales_growth"])
+        self.assertIsNone(extras.late_metrics({"cfo": {"2026-03-31": 200}}, y, t)["cfo_pat_3y"])
+        self.assertEqual(holdings.latest_pledge({"2026-09-30": {"pledge": 24.85}, "2026-06-30": {"pledge": 1}}, t), 24.85)
+        self.assertIsNone(holdings.latest_pledge({"2026-09-30": {"fii": 1}, "2026-06-30": {"pledge": 1}}, t))
+
+    def test_refresh_extended_order_and_blocking(self):
+        T = mock.Mock(); T.return_value.get_cash_flow.side_effect = OSError("429")
+        uni = {f"S{i}": {"ticker": f"S{i}.NS"} for i in range(9)}
+        cache = {"S0": {"checked": "2026-12-24", "cfo": {}, "quarter": None}, "S1": {"checked": "2026-12-20", "cfo": {"a": 1}, "quarter": None}}
+        with mock.patch.object(extras.yf, "Ticker", T), mock.patch.object(extras.time, "sleep"):
+            c = extras.refresh_extended(cache, [(s, 0) for s in uni], uni, dt.date(2026, 12, 25))
+        self.assertEqual([x.args[0] for x in T.call_args_list], ["S1.NS", "S2.NS", "S3.NS", "S4.NS", "S5.NS"])
+        self.assertEqual(c["S1"]["cfo"], {"a": 1})                     # older figures survive
 
     def test_falling_or_negative_profit_has_no_peg(self):
         fall = [year(f"{2026-i}-03-31", 100, p) for i, p in enumerate([50, 60, 70, 80])]
@@ -118,6 +144,8 @@ class DashboardMatchesPython(unittest.TestCase):
         stocks = run.assemble(uni, cache, {}, dates, closes, vols, dt.date(2026, 12, 25))
         r = random.Random(2)
         for s in stocks.values():
+            run.set_late(s, {k: r.choice([v, v, v, None, v * 1.5 - 5]) for k, v in LATE_OK.items()})
+        for s in stocks.values():
             s["own"] = {w + "_chg": round(r.gauss(0, 2), 2) for w in engine.OWNERS} if r.random() > .1 else None
         for s in stocks.values():                          # the page only carries recent volume
             s["vol"] = [None] * (len(dates) - 270) + s["vol"][-270:]
@@ -149,10 +177,10 @@ class FullRun(unittest.TestCase):
         self.tmp = Path(tempfile.mkdtemp()); self.sent = []
         self.u, self.c, self.dates, self.cl, self.vo = demo.make()
         (self.tmp / "cache.json").write_text(json.dumps(self.c))
-        for name, f in dict(CACHE="cache.json", LOG="log.csv", STATE="state.json", HOLDINGS="hold.json", PROFILES="prof.json", UNIVERSE="uni.json", SITE="site/index.html").items():
+        for name, f in dict(CACHE="cache.json", LOG="log.csv", STATE="state.json", HOLDINGS="hold.json", PROFILES="prof.json", UNIVERSE="uni.json", EXTENDED="ext.json", SITE="site/index.html").items():
             p = mock.patch.object(run, name, self.tmp / f); p.start(); self.addCleanup(p.stop)
         self.own = {}
-        for target, fn in [(extras, dict(gather=lambda *a: {"nifty": [], "results": {}, "quarters": {}})), (holdings, dict(refresh=lambda c, s, t, detail=(): c.update(stocks=self.own) or "")), (data, dict(fetch_universe=lambda f: self.u, refresh_statements=lambda u, c, t: c, refresh_profiles=lambda c, t, d: {k: {"industry": "Widgets", "sector": "Industrials", "about": "Makes widgets."} for k in t},
+        for target, fn in [(extras, dict(gather=lambda *a: {"nifty": [], "results": {}}, refresh_extended=lambda *a: demo.extended(self.c))), (holdings, dict(refresh=lambda c, s, t, detail=(): c.update(stocks=self.own) or "")), (data, dict(fetch_universe=lambda f: self.u, refresh_statements=lambda u, c, t: c, refresh_profiles=lambda c, t, d: {k: {"industry": "Widgets", "sector": "Industrials", "about": "Makes widgets."} for k in t},
                                        fetch_prices=lambda u: (self.dates, self.cl, self.vo))),
                            (notify, dict(send=lambda *a: self.sent.append(a)))]:
             for k, v in fn.items():
@@ -177,7 +205,7 @@ class FullRun(unittest.TestCase):
             if n - 1 in engine.trigger_hits(CFG["technical"][0], c, [1000] * n):
                 cases["DMA"] = (c, [1000] * n); break
         good = dict(market_cap_cr=20000, sales_growth_yoy=20, sales_cagr_3y=20, profit_growth_yoy=25, profit_cagr_3y=25,
-                    peg=.9, roe_min_3y=20, roce=20, roe=20)
+                    peg=.9, roe_min_3y=20, roce=20, roe=20, **LATE_OK)
         dates = [f"{i:04d}" for i in range(n)]
         for name, (close, vol) in cases.items():
             stock = lambda m: {"name": "x", "metrics": m, "flags": [], "close": close, "vol": vol}
@@ -186,14 +214,14 @@ class FullRun(unittest.TestCase):
             self.assertEqual(len(got[0]["labels"]), 1, name)            # this one trigger and no other
             self.assertIn(name, got[0]["labels"][0])
             for rule in CFG["fundamental"]:
-                worse = 5 if rule["op"] == "<=" else 1
-                for bad in (worse, None):
+                worse = 50 if rule["op"] in ("<=", "<") else 1
+                for bad in (worse,) if rule.get("if_missing") == "warn" else (worse, None):
                     self.assertEqual(run.new_alerts(CFG, {"NO": stock({**good, rule["metric"]: bad})}, dates, None, set()), [])
 
     def test_fii_buying_alerts_once_a_quarter_and_only_after_the_filter(self):
         (self.tmp / "state.json").write_text(json.dumps({"last_session": self.dates[-1]}))
         run.main(); before = len(self.sent)
-        m = {s: engine.compute_metrics(self.u[s], self.c[s]["years"]) for s in self.u}
+        m = {s: {**engine.compute_metrics(self.u[s], self.c[s]["years"]), **LATE_OK} for s in self.u}
         ok = [s for s in m if engine.check_fundamentals(m[s], CFG["fundamental"])[0]]
         no = [s for s in m if s not in ok]
         f = lambda a, b: {"2026-09-30": {"filed": "2026-10-15T10:00:00", "fii": a, "dii": 5.0},
@@ -333,9 +361,8 @@ class Extras(unittest.TestCase):
     def test_facts_survive_missing_sources(self):
         uni, cache, dates, closes, vols = demo.make(3)
         s = run.assemble(uni, cache, {}, dates, closes, vols, dt.date(2026, 12, 25))["DEMO01"]
-        with mock.patch.object(extras, "fetch_nifty", side_effect=OSError("x")), mock.patch.object(extras, "results_dates", side_effect=OSError("x")), \
-             mock.patch.object(extras.yf, "Ticker", side_effect=lambda t: mock.Mock(get_income_stmt=mock.Mock(side_effect=OSError("x")))), mock.patch.object(extras.time, "sleep"):
-            got = extras.gather([{"symbol": "DEMO01"}], uni, dates[-1], dt.date(2026, 12, 25))
+        with mock.patch.object(extras, "fetch_nifty", side_effect=OSError("x")), mock.patch.object(extras, "results_dates", side_effect=OSError("x")):
+            got = extras.gather(dates[-1], dt.date(2026, 12, 25))
         f = dict(extras.facts(CFG, "DEMO01", s, {}, s["close"][-1], dates, got, [], dt.date(2026, 12, 25)))
         self.assertEqual(f["Latest quarter"], [("Results", "not available")])
         self.assertEqual(dict(f["What else to know"])["Next results"], "date not announced (due by 14 Feb 2027)")

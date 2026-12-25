@@ -6,7 +6,7 @@ import random
 from pathlib import Path
 
 import run
-from screener import engine
+from screener import engine, extras
 
 
 def make(n=80, sessions=400, seed=11):
@@ -46,15 +46,24 @@ def make(n=80, sessions=400, seed=11):
     return uni, cache, dates, closes, vols
 
 
+def extended(cache, seed=7):
+    """Healthy cash flow and a good latest quarter for the invented companies."""
+    rnd = random.Random(seed)
+    return {s: {"checked": "2026-12-24", "cfo": {y["fy_end"]: y["profit"] * rnd.uniform(.9, 1.3) for y in c["years"]},
+                "quarter": {"quarter": "2026-09-30", "sales": 3e9, "sales_ago": 2e9, "sales_growth": rnd.uniform(18, 45),
+                            "profit": 3e8, "profit_ago": 2e8, "profit_growth": rnd.uniform(22, 60)}} for s, c in cache.items()}
+
+
 if __name__ == "__main__":
     cfg = json.loads(Path("config/criteria.json").read_text())
     uni, cache, dates, closes, vols = make()
     stocks = run.assemble(uni, cache, {}, dates, closes, vols, dt.date(2026, 12, 25))
-    rnd = random.Random(5)
-    for s in stocks.values():
+    rnd, ext = random.Random(5), extended(cache)
+    for k, s in stocks.items():
+        run.set_late(s, {**extras.late_metrics(ext[k], s["years"], dt.date(2026, 12, 25)), "pledge_pct": max(0, round(rnd.gauss(-2, 6), 2))})
         f, d, a, b = rnd.uniform(3, 30), rnd.uniform(3, 30), round(rnd.gauss(0, 1.5), 2), round(rnd.gauss(0, 1.5), 2)
         s["own"] = {"quarter": "2026-09-30", "filed": "2026-10-15", "fii": round(f, 2), "dii": round(d, 2),
                     "both": round(f + d, 2), "fii_chg": a, "dii_chg": b, "both_chg": round(a + b, 2)}
-    run.build_dashboard(cfg, stocks, dates, {"universe": len(uni), "notes": [], "holdings": len(uni)}, Path("site/demo.html"), demo=True)
+    run.build_dashboard(cfg, stocks, dates, {"universe": len(uni), "notes": [], "holdings": len(uni), "extended": len(uni)}, Path("site/demo.html"), demo=True)
     ok = [s for s, x in stocks.items() if engine.check_fundamentals(x["metrics"], cfg["fundamental"])[0]]
     print(len(ok), "pass;", len(run.new_alerts(cfg, stocks, dates, dates[-6], set())), "alerts in 5 sessions")

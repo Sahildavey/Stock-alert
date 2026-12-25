@@ -22,6 +22,11 @@ def send(subject, text, html=None):
         s.send_message(m)
 
 
+def _met(c):
+    gaps = sum(value == "not available" for _, value, _ in c["rules"])
+    return "all met" if not gaps else f"{len(c['rules']) - gaps} met, {gaps} could not be checked"
+
+
 def _group(alerts):
     """One block per company, even when several triggers fired."""
     out = {}
@@ -48,7 +53,7 @@ def alert_email(alerts, dashboard_url, as_of, passing, notes):
         flags = "; ".join(c["flags"])
         text.append("\n".join(
             [f"{c['name']} ({c['symbol']})", kind, "", about, "", f"Last traded price: {price}{move}, {c['price_at']}", "", "Why you got this alert:"]
-            + [f"  - {w}" for w in c["why"]] + ["", "Your fundamental rules (all met):"]
+            + [f"  - {w}" for w in c["why"]] + ["", f"Your fundamental rules ({_met(c)}):"]
             + [f"  - {name}: {value} (rule: {rule})" for name, value, rule in c["rules"]]
             + [line for head, items in c["facts"] for line in ["", f"{head}:"] + [f"  - {k}: {v}" for k, v in items]] + ([f"Check: {flags}"] if flags else [])))
         cell = "padding:4px 0;border-top:1px solid #e6eae6;font-size:14px"
@@ -63,7 +68,7 @@ def alert_email(alerts, dashboard_url, as_of, passing, notes):
             f"<div style='{grey}'>Last traded price, {escape(c['price_at'])}</div>"
             "<div style='background:#e4efeb;border-radius:6px;padding:10px 12px;margin:12px 0'><b>Why you got this alert</b>"
             + "".join(f"<div style='font-size:14px'>{escape(w)}</div>" for w in c["why"]) + "</div>"
-            f"<table width='100%' cellspacing='0' cellpadding='0'><tr><td style='font-size:13px'><b>Your rules, all met</b></td>"
+            f"<table width='100%' cellspacing='0' cellpadding='0'><tr><td style='font-size:13px'><b>Your rules, {_met(c)}</b></td>"
             f"<td align='right' style='{grey}'>Now</td><td align='right' style='{grey}'>Rule</td></tr>{rows}</table>"
             + "".join(
                 f"<div style='font-size:13px;margin:14px 0 2px'><b>{escape(head)}</b></div><table width='100%' cellspacing='0' cellpadding='0'>"

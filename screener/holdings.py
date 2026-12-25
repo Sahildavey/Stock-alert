@@ -150,6 +150,14 @@ def refresh(cache, symbols, today, budget=BUDGET, detail=()):
     return error
 
 
+def latest_pledge(filings, today):
+    """Pledged share of the promoters' holding in the newest filing, or None."""
+    newest = max(filings, default=None)
+    if not newest or (today - dt.date.fromisoformat(newest)).days > 200:
+        return None
+    return filings[newest].get("pledge")
+
+
 def latest_change(filings, today):
     """Compare the newest quarter with the one before it. None if either is missing."""
     usable = {q: f for q, f in filings.items() if "fii" in f}

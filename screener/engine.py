@@ -22,7 +22,13 @@ METRICS = {
     "interest_cover": ("Interest cover", "x"),
     "current_ratio": ("Current ratio", "x"),
     "dividend_yield": ("Dividend yield", "%"),
+    "q_sales_growth": ("Sales growth, latest quarter on a year ago", "%"),
+    "q_profit_growth": ("Profit growth, latest quarter on a year ago", "%"),
+    "cfo_pat_3y": ("Operating cash flow to net profit, 3 years", "%"),
+    "pledge_pct": ("Promoter shares pledged", "%"),
 }
+# Loaded after the others, most promising companies first.
+LATE = ("q_sales_growth", "q_profit_growth", "cfo_pat_3y", "pledge_pct")
 OPS = {
     ">": lambda a, b: a > b, ">=": lambda a, b: a >= b,
     "<": lambda a, b: a < b, "<=": lambda a, b: a <= b,
@@ -61,6 +67,8 @@ def validate(cfg):
             raise ValueError(f"Unknown metric: {r['metric']}")
         if r["op"] not in OPS or not _num(r["value"]):
             raise ValueError(f"Bad condition for {r['metric']}")
+        if r.get("if_missing", "fail") not in ("fail", "warn"):
+            raise ValueError(f"{r['metric']}: if_missing must be 'fail' or 'warn'")
     for t in cfg["technical"]:
         if t["type"] not in TRIGGERS:
             raise ValueError(f"Unknown trigger: {t['type']}")
@@ -157,17 +165,25 @@ def compute_metrics(quote, years):
 
 
 def check_fundamentals(metrics, rules):
-    """Return (passes, failed metrics, missing metrics). Missing never passes."""
+    """Return (passes, failed metrics, missing metrics). A missing figure fails the
+    stock, unless that rule says to warn instead (see unchecked)."""
     failed, missing = [], []
     for r in rules:
         if not r["enabled"]:
             continue
         v = metrics.get(r["metric"])
         if v is None:
-            missing.append(r["metric"])
+            if r.get("if_missing") != "warn":
+                missing.append(r["metric"])
         elif not OPS[r["op"]](v, r["value"]):
             failed.append(r["metric"])
     return not failed and not missing, failed, missing
+
+
+def unchecked(metrics, rules):
+    """Rules that could not be tested because the figure is missing."""
+    return [r["metric"] for r in rules
+            if r["enabled"] and r.get("if_missing") == "warn" and metrics.get(r["metric"]) is None]
 
 
 def ownership_hits(cfg, own):

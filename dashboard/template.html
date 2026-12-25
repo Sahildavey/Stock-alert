@@ -65,7 +65,7 @@ a{color:var(--accent)}
 <section class="rules" aria-label="Your criteria">
   <h2>Fundamental filter</h2><p class="mute">A stock must meet every rule that is switched on.</p>
   <div style="border:0;margin:0;padding:4px 0 0" id="fund"></div>
-  <button id="addF">Add a fundamental rule</button>
+  <button id="addF">Add a fundamental rule</button><p class="mute" id="extnote" style="margin-top:6px"></p>
   <div><h2>Technical trigger</h2>
     <p class="mute row">Alert when <select id="mode" aria-label="Trigger mode"><option value="any">any one trigger fires (recommended)</option><option value="all">all triggers fire together</option></select></p>
     <p class="mute row" id="winrow">within <input type="number" id="win" min="1" max="60" step="1" aria-label="Sessions"> trading sessions</p>
@@ -92,7 +92,7 @@ const clone=x=>JSON.parse(JSON.stringify(x)),$=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* ---- rule logic: mirrors screener/engine.py ---- */
 const OPS={'>':(a,b)=>a>b,'>=':(a,b)=>a>=b,'<':(a,b)=>a<b,'<=':(a,b)=>a<=b};
-function checkF(m,rules){const failed=[],missing=[];for(const r of rules){if(!r.enabled)continue;const v=m[r.metric];if(v==null)missing.push(r.metric);else if(!OPS[r.op](v,r.value))failed.push(r.metric)}return{ok:!failed.length&&!missing.length,failed,missing}}
+function checkF(m,rules){const failed=[],missing=[];for(const r of rules){if(!r.enabled)continue;const v=m[r.metric];if(v==null){if(r.if_missing!=='warn')missing.push(r.metric)}else if(!OPS[r.op](v,r.value))failed.push(r.metric)}return{ok:!failed.length&&!missing.length,failed,missing}}
 function sma(x,n){const o=Array(x.length).fill(null);let t=0;for(let i=0;i<x.length;i++){t+=x[i];if(i>=n)t-=x[i-n];if(i>=n-1)o[i]=t/n}return o}
 function rsi(x,n){const o=Array(x.length).fill(null);if(x.length<=n)return o;let g=0,l=0;for(let i=1;i<x.length;i++){const d=x[i]-x[i-1],u=Math.max(d,0),w=Math.max(-d,0);if(i<=n){g+=u/n;l+=w/n}else{g=(g*(n-1)+u)/n;l=(l*(n-1)+w)/n}if(i>=n)o[i]=g+l===0?50:100*g/(g+l)}return o}
 function crosses(a,b,up){const h=[];for(let i=1;i<a.length;i++){if(a[i]==null||b[i]==null||a[i-1]==null||b[i-1]==null)continue;const w=a[i]-b[i],p=a[i-1]-b[i-1],E=1e-7;if(up?(w>E&&p<=E):(w<-E&&p>=-E))h.push(i)}return h}
@@ -116,7 +116,7 @@ function ownHits(cfg,o){return(cfg.ownership||[]).filter(r=>o&&r.enabled&&o[r.wh
 /* ---- end rule logic ---- */
 if(D&&typeof document!=='undefined')start();
 function start(){
-const M=D.metrics,T=D.triggers,TN={sma_cross:'Moving averages cross',rsi_cross:'RSI crosses a level',price_sma_cross:'Price crosses a moving average',high_breakout:'New closing high',volume_surge:'Volume surge (average)',volume_spike:'Volume spike (one day)'};
+const LATE=['q_sales_growth','q_profit_growth','cfo_pat_3y','pledge_pct'],M=D.metrics,T=D.triggers,TN={sma_cross:'Moving averages cross',rsi_cross:'RSI crosses a level',price_sma_cross:'Price crosses a moving average',high_breakout:'New closing high',volume_surge:'Volume surge (average)',volume_spike:'Volume spike (one day)'};
 const TD={sma_cross:{fast:50,slow:200,direction:'above'},rsi_cross:{period:14,level:70,direction:'above'},price_sma_cross:{period:200,direction:'above'},high_breakout:{days:250},volume_surge:{recent:5,base:90,multiple:5,price:'up'},volume_spike:{period:20,multiple:2}};
 const FN={fast:'',slow:'DMA vs',period:'period',level:'level',days:'days',multiple:'at least',recent:'last',base:'days vs previous'};
 D.criteria.ownership=D.criteria.ownership||[];const ON={fii:'FII stake',dii:'DII stake',both:'FII + DII stake together'};
@@ -131,9 +131,10 @@ function opts(o,sel){return Object.entries(o).map(([k,v])=>`<option value="${esc
 const names=Object.fromEntries(Object.entries(M).map(([k,v])=>[k,v[0]]));
 function drawRules(){
  $('fund').innerHTML=cfg.fundamental.map((r,i)=>{const n=list.filter(([,s])=>s.metrics[r.metric]!=null&&OPS[r.op](s.metrics[r.metric],r.value)).length;
-  return`<div class="rule${r.enabled?'':' off'}" data-l="fundamental" data-i="${i}"><input type="checkbox" data-f="enabled" aria-label="Use this rule"${r.enabled?' checked':''}><select data-f="metric" aria-label="Metric">${opts(names,r.metric)}</select><button class="x" data-del aria-label="Remove ${esc(names[r.metric])}">×</button><div class="fields"><select data-f="op" aria-label="Condition">${opts({'>':'above','>=':'at least','<':'below','<=':'at most'},r.op)}</select><input type="number" step="any" data-f="value" value="${r.value}" aria-label="Value"> ${unit(r.metric)}<span class="count">${n} of ${list.length} pass</span></div></div>`}).join('');
+  return`<div class="rule${r.enabled?'':' off'}" data-l="fundamental" data-i="${i}"><input type="checkbox" data-f="enabled" aria-label="Use this rule"${r.enabled?' checked':''}><select data-f="metric" aria-label="Metric">${opts(names,r.metric)}</select><button class="x" data-del aria-label="Remove ${esc(names[r.metric])}">×</button><div class="fields"><select data-f="op" aria-label="Condition">${opts({'>':'above','>=':'at least','<':'below','<=':'at most'},r.op)}</select><input type="number" step="any" data-f="value" value="${r.value}" aria-label="Value"> ${unit(r.metric)}<span class="count">${n} of ${list.length} pass</span>${LATE.includes(r.metric)?`<span>If there is no figure: <select data-f="if_missing" aria-label="If there is no figure">${opts({fail:'leave the stock out',warn:'keep it, with a warning'},r.if_missing||'fail')}</select></span>`:''}</div></div>`}).join('');
  $('tech').innerHTML=cfg.technical.map((t,i)=>`<div class="rule${t.enabled?'':' off'}" data-l="technical" data-i="${i}"><input type="checkbox" data-f="enabled" aria-label="Use this trigger"${t.enabled?' checked':''}><select data-f="type" aria-label="Trigger">${opts(TN,t.type)}</select><button class="x" data-del aria-label="Remove ${esc(label(t))}">×</button><div class="fields">${Object.entries(T[t.type]).map(([f,[lo,hi]])=>`${FN[f]} <input type="number" data-f="${f}" min="${lo}" max="${hi}" step="${f==='level'||f==='multiple'?'any':1}" value="${t[f]}" aria-label="${f}">${f==='base'?' days,':f==='multiple'?' times':''}`).join(' ')}${t.type==='volume_surge'?` <select data-f="price" aria-label="Price condition">${opts({up:'only if price is rising',any:'whatever the price does'},t.price||'up')}</select>`:''}${t.type==='sma_cross'?' DMA':''}${'direction'in TD[t.type]?` <select data-f="direction" aria-label="Direction">${opts({above:'crosses above',below:'crosses below'},t.direction||'above')}</select>`:''}</div></div>`).join('');
  $('own').innerHTML=cfg.ownership.map((r,i)=>`<div class="rule${r.enabled?'':' off'}" data-l="ownership" data-i="${i}"><input type="checkbox" data-f="enabled" aria-label="Use this rule"${r.enabled?' checked':''}><select data-f="who" aria-label="Holder">${opts(ON,r.who)}</select><button class="x" data-del aria-label="Remove ${ON[r.who]}">×</button><div class="fields">up by more than <input type="number" data-f="min_change" min="0" max="100" step="any" value="${r.min_change}" aria-label="Points"> points in a quarter</div></div>`).join('');
+ $('extnote').textContent=`Quarterly and cash flow figures loaded for ${D.info.extended||0} of ${list.length} companies, most promising first.`;
  $('ownnote').textContent=`Quarterly figures loaded for ${D.info.holdings||0} of ${list.length} companies.`;
  $('mode').value=cfg.settings.trigger_mode;$('win').value=cfg.settings.all_window_sessions;$('winrow').hidden=cfg.settings.trigger_mode!=='all';$('winrow').style.display=$('winrow').hidden?'none':'';
  $('floor').value=cfg.settings.universe_floor_cr}
@@ -144,9 +145,9 @@ function edit(e){const el=e.target.closest('.rule');if(!el)return;const l=cfg[el
  if(f==='type'){l[i]={type:e.target.value,...TD[e.target.value],enabled:r.enabled}}
  else if(e.target.type==='checkbox')r[f]=e.target.checked;
  else if(e.target.type==='number'){if(e.target.value===''||!e.target.checkValidity()){e.target.reportValidity();return}r[f]=+e.target.value}
- else r[f]=e.target.value;refresh(true)}
+ else{r[f]=e.target.value;if(f==='metric')delete r.if_missing}refresh(true)}
 for(const id of['fund','tech','own']){$(id).addEventListener('change',edit);$(id).addEventListener('click',edit)}
-$('addF').onclick=()=>{const used=new Set(cfg.fundamental.map(r=>r.metric)),k=['debt_equity','interest_cover',...Object.keys(M)].find(x=>!used.has(x))||'pe';const d={debt_equity:['<',1],interest_cover:['>',3],pe:['<',40],pb:['<',10],current_ratio:['>',1]}[k]||['>',10];cfg.fundamental.push({metric:k,op:d[0],value:d[1],enabled:true});refresh(true)};
+$('addF').onclick=()=>{const used=new Set(cfg.fundamental.map(r=>r.metric)),k=['debt_equity','interest_cover',...Object.keys(M)].find(x=>!used.has(x))||'pe';const d={debt_equity:['<',1],interest_cover:['>',3],pe:['<',40],pb:['<',10],pledge_pct:['<',10],cfo_pat_3y:['>=',80],current_ratio:['>',1]}[k]||['>',10];cfg.fundamental.push({metric:k,op:d[0],value:d[1],enabled:true});refresh(true)};
 $('addT').onclick=()=>{const k=Object.keys(TD).find(x=>!cfg.technical.some(t=>t.type===x))||'price_sma_cross';cfg.technical.push({type:k,...TD[k],enabled:true});refresh(true)};
 $('addO').onclick=()=>{cfg.ownership.push({who:Object.keys(ON).find(w=>!cfg.ownership.some(r=>r.who===w))||'both',min_change:1,enabled:true});refresh(true)};
 $('mode').onchange=e=>{cfg.settings.trigger_mode=e.target.value;refresh(true)};
@@ -155,7 +156,7 @@ $('reset').onclick=()=>{cfg=clone(D.criteria);refresh(true)};
 function compute(){const bad=problem(),recent=new Set(D.dates.slice(-look));
  rows=list.map(([sym,s])=>{const f=checkF(s.metrics,cfg.fundamental),x=bad?[]:findEvents(cfg,s);return{sym,s,f,own:ownHits(cfg,s.own),all:x,ev:x.filter(e=>recent.has(e.date))}});return bad}
 const TABS={alerts:['Alerts',r=>r.f.ok&&r.ev.length],own:['FII/DII buying',r=>r.f.ok&&r.own.length],watch:['Pass the filter',r=>r.f.ok],near:['Miss by one rule',r=>r.f.failed.length===1&&!r.f.missing.length],gaps:['Missing data',r=>r.f.missing.length&&!r.f.failed.length]};
-const NOTE={own:'These pass the filter, and their latest quarterly filing shows a rise above your limit.',watch:'These meet every fundamental rule and are waiting for a trigger.',near:'One rule short. The failing figure is in red.',gaps:'These fail no rule, but at least one figure is unavailable or not meaningful, so they are not alerted. Banks can appear here because ROCE does not apply to them.'};
+const NOTE={own:'These pass the filter, and their latest quarterly filing shows a rise above your limit.',watch:'These meet every fundamental rule and are waiting for a trigger.',near:'One rule short. The failing figure is in red.',gaps:'These fail no rule, but at least one figure is unavailable or not meaningful, so they are not alerted. Banks can appear here because ROCE does not apply to them, and other companies until their cash flow figures load.'};
 function refresh(changed){const bad=compute();if(changed)drawRules();
  const dirty=JSON.stringify(cfg)!==JSON.stringify(D.criteria);
  $('dirty').textContent=bad||(dirty?'Results here reflect your edits. Email alerts still use the saved rules until you save.':'');$('save').disabled=!!bad;

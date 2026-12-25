@@ -12,7 +12,11 @@
     {"metric": "profit_cagr_3y", "op": ">", "value": 20, "enabled": true},
     {"metric": "peg", "op": "<=", "value": 1, "enabled": true},
     {"metric": "roe_min_3y", "op": ">", "value": 15, "enabled": true},
-    {"metric": "roce", "op": ">", "value": 15, "enabled": true}
+    {"metric": "roce", "op": ">", "value": 15, "enabled": true},
+    {"metric": "q_sales_growth", "op": ">=", "value": 15, "enabled": true, "if_missing": "warn"},
+    {"metric": "q_profit_growth", "op": ">=", "value": 20, "enabled": true, "if_missing": "warn"},
+    {"metric": "cfo_pat_3y", "op": ">=", "value": 80, "enabled": true},
+    {"metric": "pledge_pct", "op": "<", "value": 10, "enabled": true, "if_missing": "warn"}
   ],
   "technical": [
     {"type": "sma_cross", "fast": 50, "slow": 200, "direction": "above", "enabled": true},

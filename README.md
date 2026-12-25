@@ -42,7 +42,13 @@ Edit any rule on the dashboard and the results change at once. To use the new ru
 | DMA | Simple average of closing prices, adjusted for splits and bonuses but not dividends |
 | RSI | Wilder's method |
 
-- A missing figure never counts as a pass. Those stocks are under **Missing data**.
+| Latest quarter growth | Latest quarter against the same quarter a year earlier. A quarter older than 200 days is ignored |
+| Operating cash flow to net profit | Total for the last three years, as a percentage |
+| Promoter shares pledged | Percentage of the promoters' own holding, from the NSE filing |
+
+- Quarterly, cash flow and pledge figures load for the most promising companies first, and for the rest over several runs.
+- For those figures a rule can say *keep it, with a warning* when there is none. The alert then lists what could not be checked.
+- Otherwise a missing figure never counts as a pass. Those stocks are under **Missing data**.
 - Growth from a loss or zero is left blank because the percentage has no meaning.
 - Annual accounts are re-read weekly. Market cap, P/E and prices are read every run.
 

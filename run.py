@@ -11,6 +11,7 @@ from screener import data, engine, extras, holdings, notify
 ROOT = Path(__file__).parent
 CACHE = ROOT / "data/fundamentals.json"
 UNIVERSE = ROOT / "data/universe.json"
+EXTENDED = ROOT / "data/extended.json"
 PROFILES = ROOT / "data/profiles.json"
 HOLDINGS = ROOT / "data/shareholding.json"
 LOG = ROOT / "data/alerts_log.csv"
@@ -40,11 +41,13 @@ def assemble(universe, cache, overrides, dates, closes, vols, today):
         years = cache.get(sym, {}).get("years", [])
         m = engine.compute_metrics(q, years)
         flags = flags_for(q, years, closes[sym], today)
-        if sym in overrides:
-            m.update(overrides[sym])
-            flags.append("hand-corrected: " + ", ".join(overrides[sym]))
+        fixed = overrides.get(sym, {})
+        m.update({k: None for k in engine.LATE})
+        if fixed:
+            m.update(fixed)
+            flags.append("hand-corrected: " + ", ".join(fixed))
         stocks[sym] = {"name": q["name"], "exchange": q["exchange"], "metrics": m, "years": years,
-                       "flags": flags, "currency": q["fin_currency"], "close": closes[sym], "vol": vols[sym]}
+                       "flags": flags, "fixed": sorted(fixed), "currency": q["fin_currency"], "close": closes[sym], "vol": vols[sym]}
     return stocks
 
 
@@ -82,20 +85,42 @@ def ownership_alerts(cfg, stocks, already):
     return out
 
 
+def set_late(stock, values):
+    """Fill the figures that load later, without touching hand corrections."""
+    stock["metrics"].update({k: v for k, v in values.items() if k not in stock["fixed"]})
+
+
+def ranking(cfg, stocks):
+    """[(symbol, rules missed)], best first, judged on the figures every company has."""
+    rules = [r for r in cfg["fundamental"] if r["metric"] not in engine.LATE]
+    def key(sym):
+        _, failed, missing = engine.check_fundamentals(stocks[sym]["metrics"], rules)
+        return len(failed) + len(missing), -(stocks[sym]["metrics"]["market_cap_cr"] or 0)
+    return [(s, key(s)[0]) for s in sorted(stocks, key=key)]
+
+
+def add_extended(cfg, stocks, universe, today):
+    cache = extras.refresh_extended(data.load_cache(EXTENDED), ranking(cfg, stocks), universe, today)
+    data.save_cache(EXTENDED, cache)
+    for sym, s in stocks.items():
+        entry = cache.get(sym, {})
+        s["quarter"] = entry.get("quarter")
+        set_late(s, extras.late_metrics(entry, s["years"], today))
+    return sum(k in cache for k in stocks)
+
+
 def add_holdings(cfg, stocks, today):
     """Attach the latest FII/DII figures. Never stops the run; returns an error text or ''."""
     cache = data.load_cache(HOLDINGS)
-    def rank(sym):
-        _, failed, missing = engine.check_fundamentals(stocks[sym]["metrics"], cfg["fundamental"])
-        return len(failed) + len(missing), -(stocks[sym]["metrics"]["market_cap_cr"] or 0)
     try:
-        error = holdings.refresh(cache, sorted(stocks, key=rank), today,
-                                 detail={k for k in stocks if rank(k)[0] == 0})
+        error = holdings.refresh(cache, [s for s, _ in ranking(cfg, stocks)], today, detail=set(stocks))
     except Exception as e:
         error = f"{type(e).__name__}: {e}"
     HOLDINGS.write_text(json.dumps(cache, indent=0, sort_keys=True) + "\n")
     for sym, s in stocks.items():
-        s["own"] = holdings.latest_change(cache.get("stocks", {}).get(sym, {}), today)
+        filings = cache.get("stocks", {}).get(sym, {})
+        s["own"] = holdings.latest_change(filings, today)
+        set_late(s, {"pledge_pct": holdings.latest_pledge(filings, today)})
     if error:
         print(f"NSE shareholding problem: {error}")
     return error
@@ -107,12 +132,12 @@ def add_details(cfg, alerts, stocks, universe, dates, today):
     def show(metric, v):
         unit = engine.METRICS[metric][1]
         if v is None:
-            return "n/a"
+            return "not available"
         return f"₹{engine.inr(v)} cr" if unit == "₹ cr" else f"{v:,.2f}" if unit == "x" else f"{v:,.1f}%"
     if not alerts:
         return alerts
     last_session = dates[-1]
-    got = extras.gather(alerts, universe, last_session, today)
+    got = extras.gather(last_session, today)
     fired = {(a["symbol"], a["date"], x) for a in alerts for x in a["labels"]}
     past = [r for r in log_rows() if (r["symbol"], r["date"], r["trigger"]) not in fired]
     for a in alerts:
@@ -258,6 +283,7 @@ def main():
     if (today - dt.date.fromisoformat(dates[-1])).days > 5:
         notes.append(f"Prices look stale: the last session is {dates[-1]}.")
     print("\n".join(notes))
+    extended = add_extended(cfg, stocks, universe, today)
     nse_error = add_holdings(cfg, stocks, today)
     if nse_error:
         since = state.setdefault("nse_failing_since", today.isoformat())
@@ -266,13 +292,18 @@ def main():
         state.pop("nse_failing_since", None)
         state.pop("nse_warned", None)
     passed = [k for k, s in stocks.items() if engine.check_fundamentals(s["metrics"], cfg["fundamental"])[0]]
+    for k in passed:
+        gaps = engine.unchecked(stocks[k]["metrics"], cfg["fundamental"])
+        if gaps:
+            stocks[k]["flags"].append("could not be checked, no figure available: "
+                                      + ", ".join(engine.METRICS[g][0].lower() for g in gaps))
     profiles = data.refresh_profiles(data.load_cache(PROFILES), {k: universe[k]["ticker"] for k in passed}, today)
     data.save_cache(PROFILES, profiles)
     for k in passed:
         stocks[k]["profile"] = profiles.get(k)
     trigger_history(cfg, stocks, passed)
     info = {"universe": len(universe), "no_prices": len(universe) - len(stocks), "notes": notes,
-            "holdings": sum(s["own"] is not None for s in stocks.values())}
+            "extended": extended, "holdings": sum(s["own"] is not None for s in stocks.values())}
     build_dashboard(cfg, stocks, dates, info)
 
     log = read_log()

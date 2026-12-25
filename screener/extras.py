@@ -7,6 +7,7 @@ import time
 
 import pandas as pd
 import yfinance as yf
+from yfinance.config import YfConfig
 
 from . import data, engine, holdings
 
@@ -64,6 +65,64 @@ def quarter_growth(income):
     return out
 
 
+def _cash_flow(table):
+    out = {}
+    for name in ("CashFlowFromContinuingOperatingActivities", "OperatingCashFlow"):    # the second wins
+        if name in table.index:
+            for d, v in table.loc[name].items():
+                if data._clean(v) is not None:
+                    out[d.strftime("%Y-%m-%d")] = data._clean(v)
+    return out
+
+
+def refresh_extended(cache, ranked, universe, today, limit=150):
+    """Cash flow and latest quarter. ranked: [(symbol, rules it misses)], best first.
+    Likely candidates are renewed every 3 days, the rest monthly."""
+    age = lambda s: (today - dt.date.fromisoformat(cache[s]["checked"])).days if s in cache else 9999
+    due = [s for s, misses in ranked if age(s) >= (3 if misses <= 1 else 30)]
+    print(f"Quarterly and cash flow figures due: {len(due)}")
+    was, failures = YfConfig.debug.hide_exceptions, 0
+    YfConfig.debug.hide_exceptions = False
+    try:
+        for sym in due[:limit]:
+            try:
+                t = yf.Ticker(universe[sym]["ticker"])
+                flow = t.get_cash_flow(pretty=False, freq="yearly")
+                time.sleep(data.PAUSE)
+                quarter = quarter_growth(t.get_income_stmt(pretty=False, freq="quarterly"))
+                time.sleep(data.PAUSE)
+                flow = _cash_flow(flow) if flow is not None and not flow.empty else {}
+                if not flow and not quarter:
+                    raise ValueError("nothing returned")
+                cache[sym] = {"checked": today.isoformat(), "cfo": flow or cache.get(sym, {}).get("cfo", {}),
+                              "quarter": quarter or cache.get(sym, {}).get("quarter")}
+                failures = 0
+            except Exception as e:
+                failures += 1
+                print(f"  {sym} extended: {type(e).__name__}: {e}")
+                if failures >= 5:
+                    print("  Stopping; the rest carry over to the next run")
+                    break
+    finally:
+        YfConfig.debug.hide_exceptions = was
+    return cache
+
+
+def late_metrics(entry, years, today):
+    """The three figures that come from refresh_extended."""
+    out = {"q_sales_growth": None, "q_profit_growth": None, "cfo_pat_3y": None}
+    q = entry.get("quarter")
+    if q and (today - dt.date.fromisoformat(q["quarter"])).days <= 200:
+        for k in ("sales", "profit"):
+            g = q[k + "_growth"]
+            out[f"q_{k}_growth"] = None if g is None else round(g, 2)
+    flow = [entry.get("cfo", {}).get(y["fy_end"]) for y in years[:3]]
+    profit = [y["profit"] for y in years[:3]]
+    if len(flow) == 3 and None not in flow and None not in profit and sum(profit) > 0:
+        out["cfo_pat_3y"] = round(sum(flow) / sum(profit) * 100, 2)
+    return out
+
+
 def results_dates(today):
     """{symbol: date} of announced board meetings for results, from NSE."""
     rows = json.loads(holdings._get("https://www.nseindia.com/api/event-calendar?index=equities"))
@@ -98,15 +157,10 @@ def _try(what, fn):
         return None
 
 
-def gather(alerts, universe, last_session, today):
-    """Downloads for the companies in this email only."""
-    out = {"nifty": _try("Nifty", lambda: fetch_nifty(last_session)) or [],
-           "results": _try("Results dates", lambda: results_dates(today)) or {}, "quarters": {}}
-    for sym in {a["symbol"] for a in alerts}:
-        t = yf.Ticker(universe[sym]["ticker"])
-        out["quarters"][sym] = _try(f"{sym} quarter", lambda: quarter_growth(t.get_income_stmt(pretty=False, freq="quarterly")))
-        time.sleep(data.PAUSE)
-    return out
+def gather(last_session, today):
+    """Downloads needed only when an email is going out."""
+    return {"nifty": _try("Nifty", lambda: fetch_nifty(last_session)) or [],
+            "results": _try("Results dates", lambda: results_dates(today)) or {}}
 
 
 def facts(cfg, sym, stock, quote, price, dates, got, earlier, today):
@@ -123,7 +177,7 @@ def facts(cfg, sym, stock, quote, price, dates, got, earlier, today):
         mine, index = price_return(series, m), price_return(got["nifty"], m)
         returns.append((f"Return, {label}", "listed too recently" if mine is None else
                         pct(mine) + (f" (Nifty {pct(index)})" if index is not None else "")))
-    m, o, q = stock["metrics"], stock.get("own"), got["quarters"].get(sym)
+    m, o, q = stock["metrics"], stock.get("own"), stock.get("quarter")
     price_rows = [("52-week high", f"₹{engine.inr(high, 2)} (now {(1 - price / high) * 100:.1f}% below)"),
                   ("52-week low", f"₹{engine.inr(low, 2)} (now {(price / low - 1) * 100:.1f}% above)")] + returns
     out = [("Price", price_rows), ("Valuation and debt", [("P/E", num(m["pe"])), ("Debt to equity", num(m["debt_equity"]))])]
