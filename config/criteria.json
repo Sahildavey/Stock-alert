@@ -1,0 +1,21 @@
+{
+  "settings": {
+    "universe_floor_cr": 5000,
+    "trigger_mode": "any",
+    "all_window_sessions": 10
+  },
+  "fundamental": [
+    {"metric": "market_cap_cr", "op": ">", "value": 10000, "enabled": true},
+    {"metric": "sales_growth_yoy", "op": ">", "value": 15, "enabled": true},
+    {"metric": "sales_cagr_3y", "op": ">", "value": 15, "enabled": true},
+    {"metric": "profit_growth_yoy", "op": ">", "value": 20, "enabled": true},
+    {"metric": "profit_cagr_3y", "op": ">", "value": 20, "enabled": true},
+    {"metric": "peg", "op": "<=", "value": 1, "enabled": true},
+    {"metric": "roe_min_3y", "op": ">", "value": 15, "enabled": true},
+    {"metric": "roce", "op": ">", "value": 15, "enabled": true}
+  ],
+  "technical": [
+    {"type": "sma_cross", "fast": 50, "slow": 200, "direction": "above", "enabled": true},
+    {"type": "rsi_cross", "period": 14, "level": 60, "direction": "above", "enabled": true}
+  ]
+}

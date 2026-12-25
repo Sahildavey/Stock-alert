@@ -1,0 +1,164 @@
+"""Daily run: fetch, screen, build the dashboard, email new alerts."""
+import csv
+import datetime as dt
+import json
+import os
+import sys
+from pathlib import Path
+
+from screener import data, engine, notify
+
+ROOT = Path(__file__).parent
+CACHE = ROOT / "data/fundamentals.json"
+LOG = ROOT / "data/alerts_log.csv"
+STATE = ROOT / "data/state.json"
+SITE = ROOT / "site/index.html"
+IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
+
+
+def flags_for(quote, years, closes, today):
+    out = []
+    if quote["fin_currency"] != "INR":
+        out.append(f"accounts reported in {quote['fin_currency']}")
+    if years and (today - dt.date.fromisoformat(years[0]["fy_end"])).days > 550:
+        out.append(f"latest annual accounts are old ({years[0]['fy_end']})")
+    c = [x for x in closes if x][-200:]
+    if any(abs(b / a - 1) > 0.4 for a, b in zip(c, c[1:])):
+        out.append("one-day price move above 40% in the last 200 sessions, possibly an unadjusted corporate action")
+    return out
+
+
+def assemble(universe, cache, overrides, dates, closes, vols, today):
+    stocks = {}
+    for sym, q in universe.items():
+        if sym not in closes:
+            continue
+        years = cache.get(sym, {}).get("years", [])
+        m = engine.compute_metrics(q, years)
+        flags = flags_for(q, years, closes[sym], today)
+        if sym in overrides:
+            m.update(overrides[sym])
+            flags.append("hand-corrected: " + ", ".join(overrides[sym]))
+        stocks[sym] = {"name": q["name"], "exchange": q["exchange"], "metrics": m, "years": years,
+                       "flags": flags, "close": closes[sym], "vol": vols[sym]}
+    return stocks
+
+
+def new_alerts(cfg, stocks, dates, last_seen, already):
+    """Triggers since the previous run (or just the last session on a first run)."""
+    out = []
+    for sym, s in stocks.items():
+        if not engine.check_fundamentals(s["metrics"], cfg["fundamental"])[0]:
+            continue
+        for date, labels in engine.find_events(cfg, dates, s["close"], s["vol"]):
+            if date != dates[-1] and (not last_seen or date <= last_seen):
+                continue
+            labels = [x for x in labels if (sym, date, x) not in already]
+            if labels:
+                out.append({"symbol": sym, "name": s["name"], "date": date, "labels": labels,
+                            "close": s["close"][dates.index(date)], "metrics": s["metrics"], "flags": s["flags"]})
+    return sorted(out, key=lambda a: (a["date"], a["symbol"]), reverse=True)
+
+
+def build_dashboard(cfg, stocks, dates, info, out=SITE, demo=False):
+    payload = {
+        "demo": demo, "built": dt.datetime.now(IST).strftime("%d %b %Y, %H:%M IST"),
+        "repo": os.environ.get("GITHUB_REPOSITORY", ""), "branch": os.environ.get("GITHUB_REF_NAME", "main"),
+        "criteria": cfg, "dates": dates, "info": info, "metrics": engine.METRICS, "triggers": engine.TRIGGERS,
+        # Only recent volume is needed by the volume rule; this keeps the page small.
+        "stocks": {k: {**s, "vol": s["vol"][-80:]} for k, s in stocks.items()},
+    }
+    blob = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    html = (ROOT / "dashboard/template.html").read_text(encoding="utf-8").replace("/*DATA*/null", blob)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(html, encoding="utf-8")
+
+
+def read_log():
+    if not LOG.exists():
+        return set()
+    with open(LOG, newline="", encoding="utf-8") as f:
+        return {(r["symbol"], r["date"], r["trigger"]) for r in csv.DictReader(f)}
+
+
+def write_log(alerts):
+    fresh = not LOG.exists()
+    with open(LOG, "a", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        if fresh:
+            w.writerow(["sent_at", "symbol", "name", "date", "trigger", "close", "metrics"])
+        now = dt.datetime.now(IST).isoformat(timespec="minutes")
+        for a in alerts:
+            for label in a["labels"]:
+                w.writerow([now, a["symbol"], a["name"], a["date"], label, a["close"], json.dumps(a["metrics"])])
+
+
+def dashboard_url():
+    repo = os.environ.get("GITHUB_REPOSITORY", "")
+    if "/" not in repo:
+        return ""
+    owner, name = repo.split("/")
+    root = f"https://{owner.lower()}.github.io/"
+    return root if name.lower() == f"{owner.lower()}.github.io" else f"{root}{name}/"
+
+
+def main():
+    today = dt.datetime.now(IST).date()
+    cfg = json.loads((ROOT / "config/criteria.json").read_text(encoding="utf-8"))
+    engine.validate(cfg)
+    overrides = data.load_overrides(ROOT / "data/overrides.csv", engine.METRICS)
+
+    universe = data.fetch_universe(cfg["settings"]["universe_floor_cr"])
+    print(f"Universe: {len(universe)} companies")
+    if len(universe) < 50:
+        raise RuntimeError(f"Only {len(universe)} companies came back, so the data source has probably changed.")
+
+    cache = data.refresh_statements(universe, data.load_cache(CACHE), today)
+    data.save_cache(CACHE, cache)
+    dates, closes, vols = data.fetch_prices(universe)
+    if len(closes) < 0.8 * len(universe):
+        raise RuntimeError(f"Prices arrived for only {len(closes)} of {len(universe)} companies.")
+
+    stocks = assemble(universe, cache, overrides, dates, closes, vols, today)
+    no_accounts = sum(not s["years"] for s in stocks.values())
+    notes = []
+    if no_accounts:
+        notes.append(f"{no_accounts} of {len(universe)} companies have no annual accounts available and could not be screened.")
+    if (today - dt.date.fromisoformat(dates[-1])).days > 5:
+        notes.append(f"Prices look stale: the last session is {dates[-1]}.")
+    print("\n".join(notes))
+    info = {"universe": len(universe), "no_prices": len(universe) - len(stocks), "notes": notes}
+    build_dashboard(cfg, stocks, dates, info)
+
+    state = json.loads(STATE.read_text()) if STATE.exists() else {}
+    alerts = new_alerts(cfg, stocks, dates, state.get("last_session"), read_log())
+    passing = sum(engine.check_fundamentals(s["metrics"], cfg["fundamental"])[0] for s in stocks.values())
+    print(f"Session {dates[-1]}: {passing} pass the filter, {len(alerts)} new alerts")
+    if alerts:
+        notify.send(*alert_email_args(alerts, dates[-1], passing, notes))
+        write_log(alerts)          # only after the email has gone, so a failure is retried
+    elif no_accounts > 0.25 * len(universe):
+        notify.send("Stock alerts: check ran on incomplete data", " ".join(notes) +
+                    " This is normal for the first few days while accounts load; if it continues, Yahoo is limiting access.")
+    STATE.write_text(json.dumps({"last_session": dates[-1]}) + "\n")
+
+
+def alert_email_args(alerts, as_of, passing, notes):
+    return notify.alert_email(alerts, dashboard_url(), as_of, passing, notes)
+
+
+if __name__ == "__main__":
+    if "--test-email" in sys.argv:
+        notify.send("Stock alerts: test email", "Your alert email is set up correctly.")
+        print("Test email sent.")
+    else:
+        try:
+            main()
+        except Exception as e:
+            # Silence must never be mistaken for "no matches".
+            try:
+                notify.send("Stock alerts: today's check FAILED",
+                            f"The daily check did not finish, so today's alerts may be missing.\n\n{type(e).__name__}: {e}")
+            except Exception as e2:
+                print(f"Could not send the failure email either: {e2}")
+            raise

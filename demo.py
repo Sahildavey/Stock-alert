@@ -1,0 +1,55 @@
+"""Builds a sample dashboard from invented companies: python demo.py"""
+import datetime as dt
+import json
+import math
+import random
+from pathlib import Path
+
+import run
+from screener import engine
+
+
+def make(n=80, sessions=400, seed=11):
+    rnd = random.Random(seed)
+    day, dates = dt.date(2026, 12, 24), []
+    while len(dates) < sessions:
+        if day.weekday() < 5:
+            dates.append(day.isoformat())
+        day -= dt.timedelta(days=1)
+    dates.reverse()
+    uni, cache, closes, vols = {}, {}, {}, {}
+    for i in range(n):
+        s, strong = f"DEMO{i + 1:02d}", i % 3 == 0
+        g = rnd.uniform(.19, .42) if strong else rnd.uniform(-.1, .3)
+        sales, years = rnd.uniform(2000, 40000) * 1e7, []
+        margin = rnd.uniform(.09, .2)
+        for y in range(4):
+            k = (1 + g) ** y * rnd.uniform(.97, 1.03)
+            sl = sales / k
+            pf = sl * margin * (1 - .012 * y if strong else rnd.uniform(.6, 1.2))
+            eq = sl * (.38 if strong else rnd.uniform(.4, 1.3))
+            bank = i % 11 == 5
+            years.append({"fy_end": f"{2026 - y}-03-31", "sales": sl, "ebit": pf * 1.4, "profit": pf,
+                          "interest": pf * .1, "equity": eq, "assets": eq * 1.9,
+                          "cur_liab": None if bank else eq * .5, "cur_assets": None if bank else eq * .8,
+                          "debt": eq * rnd.uniform(0, .9)})
+        pe = rnd.uniform(14, 34) if strong else rnd.uniform(12, 70)
+        uni[s] = {"ticker": s + ".NS", "exchange": "NSE", "name": f"Sample Company {i + 1:02d}", "pe": pe,
+                  "market_cap_cr": years[0]["profit"] * pe / 1e7, "pb": rnd.uniform(1, 12),
+                  "dividend_yield": rnd.uniform(0, 3), "fin_currency": "INR"}
+        cache[s] = {"checked": "2026-12-24", "years": years}
+        p, ph, c, v = rnd.uniform(80, 3000), rnd.uniform(0, 6.3), [], []
+        for t in range(sessions):
+            p *= 1 + .0035 * math.sin(t / 42 + ph) + .0004 + rnd.gauss(0, .013)
+            c.append(round(p, 2)); v.append(int(rnd.lognormvariate(12, .5)))
+        closes[s], vols[s] = c, v
+    return uni, cache, dates, closes, vols
+
+
+if __name__ == "__main__":
+    cfg = json.loads(Path("config/criteria.json").read_text())
+    uni, cache, dates, closes, vols = make()
+    stocks = run.assemble(uni, cache, {}, dates, closes, vols, dt.date(2026, 12, 25))
+    run.build_dashboard(cfg, stocks, dates, {"universe": len(uni), "notes": []}, Path("site/demo.html"), demo=True)
+    ok = [s for s, x in stocks.items() if engine.check_fundamentals(x["metrics"], cfg["fundamental"])[0]]
+    print(len(ok), "pass;", len(run.new_alerts(cfg, stocks, dates, dates[-6], set())), "alerts in 5 sessions")

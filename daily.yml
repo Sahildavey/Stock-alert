@@ -1,0 +1,57 @@
+name: Daily stock check
+on:
+  schedule:
+    - cron: "17 13 * * 1-5"   # 6:47 pm IST, Monday to Friday
+  push:
+    branches: [main]
+    paths: ["config/criteria.json", "data/overrides.csv"]
+  workflow_dispatch:
+    inputs:
+      test_email:
+        description: Only send a test email
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: daily-check
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    environment:
+      name: github-pages
+    env:
+      EMAIL_USER: ${{ secrets.EMAIL_USER }}
+      EMAIL_APP_PASSWORD: ${{ secrets.EMAIL_APP_PASSWORD }}
+      EMAIL_TO: ${{ secrets.EMAIL_TO }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Send test email
+        if: ${{ inputs.test_email }}
+        run: python run.py --test-email
+      - name: Run the check
+        if: ${{ !inputs.test_email }}
+        run: python run.py
+      - name: Save data and alert log
+        if: ${{ !cancelled() && !inputs.test_email }}
+        run: |
+          git config user.name "stock-alerts"
+          git config user.email "actions@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "Daily data update"
+          git pull --rebase
+          git push
+      - uses: actions/upload-pages-artifact@v3
+        if: ${{ !cancelled() && !inputs.test_email && hashFiles('site/index.html') != '' }}
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
+        if: ${{ !cancelled() && !inputs.test_email && hashFiles('site/index.html') != '' }}

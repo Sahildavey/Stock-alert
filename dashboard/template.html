@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Stock Trigger Desk</title>
+<style>
+:root{--bg:#f4f5f2;--panel:#fff;--ink:#17201d;--mute:#5c6863;--line:#d9ded9;--accent:#0b6b57;--accent-ink:#fff;--soft:#e4efeb;--warn:#8f4700;--warn-bg:#fbeedd;--bad:#a8322a}
+@media (prefers-color-scheme:dark){:root{--bg:#111715;--panel:#1a2220;--ink:#e6ece9;--mute:#9aa8a2;--line:#2e3935;--accent:#5cc4a8;--accent-ink:#08211a;--soft:#1f332d;--warn:#f0b070;--warn-bg:#33261a;--bad:#f08a80}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;font-variant-numeric:tabular-nums}
+main,header{max-width:1360px;margin:0 auto;padding:0 20px}
+header{padding-top:24px;display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline}
+h1{font-size:24px;margin:0;letter-spacing:-.01em}
+h2{font-size:16px;margin:0 0 4px}
+p{margin:0}.mute{color:var(--mute);font-size:13px}
+.banner{background:var(--warn-bg);color:var(--warn);padding:10px 14px;border-radius:6px;margin:14px 0 0}
+.cols{display:grid;grid-template-columns:400px minmax(0,1fr);gap:20px;margin:18px 0 48px;align-items:start}
+@media(max-width:980px){.cols{grid-template-columns:minmax(0,1fr)}.cols>section:last-child{order:-1}}
+section{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
+.rules>div{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.rule{display:grid;grid-template-columns:20px minmax(0,1fr) 28px;gap:4px 8px;padding:8px 0;align-items:center}
+.rule.off .fields,.rule.off select{opacity:.5}
+.fields{grid-column:2;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--mute)}
+.fields .count{margin-left:auto}
+select,input[type=number]{font:inherit;font-size:14px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:5px 6px;min-width:0}
+.rule>select{width:100%}
+input[type=number]{width:84px}input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent);margin:0}
+input:invalid{border-color:var(--bad)}
+button{font:inherit;cursor:pointer;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 12px}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+button.x{border:0;padding:2px;color:var(--mute);font-size:18px;line-height:1;background:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.funnel{display:flex;flex-wrap:wrap;gap:8px 32px;margin-bottom:16px}
+.funnel b{display:block;font-size:26px;line-height:1.2;font-weight:600}
+.tabs{display:flex;flex-wrap:wrap;gap:4px 18px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;padding:8px 0;background:none;color:var(--mute)}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--accent);font-weight:600}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font-weight:600;font-size:12.5px;color:var(--mute);text-align:right;vertical-align:bottom;line-height:1.3;padding:8px;min-width:74px;cursor:pointer;border-bottom:1px solid var(--line)}
+td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th.l,td.l{text-align:left}td.wrap{white-space:normal;min-width:190px}
+tbody tr.s{cursor:pointer}tbody tr.s:hover{background:var(--soft)}
+td .sym{font-size:12.5px;color:var(--mute);display:block}
+td button.name{border:0;background:none;padding:0;font-weight:600;text-align:left;white-space:normal}
+.trig{color:var(--accent);font-weight:600}.fail{color:var(--bad)}.flag{color:var(--warn);font-size:13px;white-space:normal}
+tr.detail td{background:var(--bg);text-align:left;white-space:normal;padding:14px}
+tr.detail table{width:auto;margin:6px 0 10px}tr.detail th{cursor:default}
+.empty{padding:36px 10px;text-align:center;color:var(--mute)}
+#dirty{color:var(--warn);font-size:13px}
+dialog{border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);max-width:520px;padding:22px}
+dialog::backdrop{background:rgba(0,0,0,.45)}dialog ol{padding-left:20px}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<header><h1>Stock Trigger Desk</h1><p class="mute" id="asof"></p></header>
+<main>
+<div id="banner"></div>
+<div class="cols">
+<section class="rules" aria-label="Your criteria">
+  <h2>Fundamental filter</h2><p class="mute">A stock must meet every rule that is switched on.</p>
+  <div style="border:0;margin:0;padding:4px 0 0" id="fund"></div>
+  <button id="addF">Add a fundamental rule</button>
+  <div><h2>Technical trigger</h2>
+    <p class="mute row">Alert when <select id="mode" aria-label="Trigger mode"><option value="any">any one trigger fires</option><option value="all">all triggers fire together</option></select></p>
+    <p class="mute row" id="winrow">within <input type="number" id="win" min="1" max="60" step="1" aria-label="Sessions"> trading sessions</p>
+    <div id="tech"></div><button id="addT">Add a technical trigger</button></div>
+  <div><h2>Companies checked</h2>
+    <p class="mute row">Market cap above ₹ <input type="number" id="floor" min="100" step="100" aria-label="Smallest company size in crore"> cr</p>
+    <p class="mute" id="floornote"></p></div>
+  <div><p id="dirty" role="status"></p><div class="row" style="margin-top:8px"><button class="primary" id="save">Save for email alerts</button><button id="reset">Undo changes</button></div></div>
+</section>
+<section aria-label="Results">
+  <div class="funnel" id="funnel"></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="row" style="justify-content:space-between;margin-bottom:6px"><p class="mute row" id="tabnote"></p><button id="csv">Download CSV</button></div>
+  <div class="scroll"><table id="table"></table></div>
+</section>
+</div>
+</main>
+<dialog id="dlg"></dialog>
+<script>
+const D=/*DATA*/null;
+const clone=x=>JSON.parse(JSON.stringify(x)),$=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* ---- rule logic: mirrors screener/engine.py ---- */
+const OPS={'>':(a,b)=>a>b,'>=':(a,b)=>a>=b,'<':(a,b)=>a<b,'<=':(a,b)=>a<=b};
+function checkF(m,rules){const failed=[],missing=[];for(const r of rules){if(!r.enabled)continue;const v=m[r.metric];if(v==null)missing.push(r.metric);else if(!OPS[r.op](v,r.value))failed.push(r.metric)}return{ok:!failed.length&&!missing.length,failed,missing}}
+function sma(x,n){const o=Array(x.length).fill(null);let t=0;for(let i=0;i<x.length;i++){t+=x[i];if(i>=n)t-=x[i-n];if(i>=n-1)o[i]=t/n}return o}
+function rsi(x,n){const o=Array(x.length).fill(null);if(x.length<=n)return o;let g=0,l=0;for(let i=1;i<x.length;i++){const d=x[i]-x[i-1],u=Math.max(d,0),w=Math.max(-d,0);if(i<=n){g+=u/n;l+=w/n}else{g=(g*(n-1)+u)/n;l=(l*(n-1)+w)/n}if(i>=n)o[i]=g+l===0?50:100*g/(g+l)}return o}
+function crosses(a,b,up){const h=[];for(let i=1;i<a.length;i++){if(a[i]==null||b[i]==null||a[i-1]==null||b[i-1]==null)continue;const w=a[i]-b[i],p=a[i-1]-b[i-1],E=1e-7;if(up?(w>E&&p<=E):(w<-E&&p>=-E))h.push(i)}return h}
+function hitsOf(t,c,v){const n=c.length,up=(t.direction||'above')==='above',h=[];
+ if(t.type==='sma_cross')return crosses(sma(c,t.fast),sma(c,t.slow),up);
+ if(t.type==='rsi_cross')return crosses(rsi(c,t.period),Array(n).fill(t.level),up);
+ if(t.type==='price_sma_cross')return crosses(c,sma(c,t.period),up);
+ if(t.type==='high_breakout'){for(let i=t.days;i<n;i++)if(c[i]>Math.max(...c.slice(i-t.days,i)))h.push(i);return h}
+ for(let i=t.period;i<n;i++){const w=v.slice(i-t.period,i+1);if(w.some(x=>x==null))continue;const s=w.slice(0,-1).reduce((a,b)=>a+b,0);if(s>0&&w[w.length-1]>=t.multiple*s/t.period)h.push(i)}return h}
+function label(t){const d=t.direction||'above';return{sma_cross:`${t.fast} DMA crossed ${d} ${t.slow} DMA`,rsi_cross:`RSI(${t.period}) crossed ${d} ${t.level}`,price_sma_cross:`Price crossed ${d} ${t.period} DMA`,high_breakout:`New ${t.days}-day closing high`,volume_spike:`Volume ${t.multiple}x its ${t.period}-day average`}[t.type]}
+function series(s){const pad=s.close.length-s.vol.length,d=[],c=[],v=[];s.close.forEach((x,i)=>{if(x==null)return;d.push(D.dates[i]);c.push(x);v.push(i<pad?null:s.vol[i-pad])});return{d,c,v}}
+function findEvents(cfg,s){const{d,c,v}=series(s),hits=cfg.technical.filter(t=>t.enabled).map(t=>[label(t),hitsOf(t,c,v)]);let by={};
+ for(const[l,idx]of hits)for(const i of idx)(by[i]=by[i]||[]).push(l);
+ if(cfg.settings.trigger_mode==='all'){const w=cfg.settings.all_window_sessions,o={};for(const k in by){const i=+k;if(hits.every(([,x])=>x.some(j=>i-w<j&&j<=i)))o[i]=hits.map(([l,x])=>`${l} (${d[Math.max(...x.filter(j=>j<=i))]})`)}by=o}
+ return Object.keys(by).map(Number).sort((a,b)=>a-b).map(i=>({date:d[i],labels:by[i]}))}
+/* ---- end rule logic ---- */
+if(D&&typeof document!=='undefined')start();
+function start(){
+const M=D.metrics,T=D.triggers,TN={sma_cross:'Moving averages cross',rsi_cross:'RSI crosses a level',price_sma_cross:'Price crosses a moving average',high_breakout:'New closing high',volume_spike:'Volume spike'};
+const TD={sma_cross:{fast:50,slow:200,direction:'above'},rsi_cross:{period:14,level:60,direction:'above'},price_sma_cross:{period:200,direction:'above'},high_breakout:{days:250},volume_spike:{period:20,multiple:2}};
+const FN={fast:'',slow:'DMA vs',period:'period',level:'level',days:'days',multiple:'times average'};
+let cfg=clone(D.criteria),tab='alerts',look=5,open=null,sort={k:null,dir:-1},rows=[];
+const KEY='criteria-draft:'+D.repo;
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.base===JSON.stringify(D.criteria))cfg=d.cfg}catch(e){}
+const fmt=(k,v)=>v==null?'–':k==='market_cap_cr'?v.toLocaleString('en-IN',{maximumFractionDigits:0}):v.toLocaleString('en-IN',{minimumFractionDigits:M[k][1]==='x'?2:1,maximumFractionDigits:M[k][1]==='x'?2:1});
+const unit=k=>M[k][1]==='x'?'':M[k][1],list=Object.entries(D.stocks);
+$('asof').textContent=`Prices to close of ${D.dates[D.dates.length-1]}. Updated ${D.built}.`;
+$('banner').innerHTML=(D.demo?'<p class="banner"><b>Demo with invented companies and prices.</b> Your live dashboard will look like this, with real NSE and BSE companies.</p>':'')+(D.info.notes||[]).map(n=>`<p class="banner">${esc(n)}</p>`).join('');
+function opts(o,sel){return Object.entries(o).map(([k,v])=>`<option value="${esc(k)}"${k===sel?' selected':''}>${esc(v)}</option>`).join('')}
+const names=Object.fromEntries(Object.entries(M).map(([k,v])=>[k,v[0]]));
+function drawRules(){
+ $('fund').innerHTML=cfg.fundamental.map((r,i)=>{const n=list.filter(([,s])=>s.metrics[r.metric]!=null&&OPS[r.op](s.metrics[r.metric],r.value)).length;
+  return`<div class="rule${r.enabled?'':' off'}" data-l="fundamental" data-i="${i}"><input type="checkbox" data-f="enabled" aria-label="Use this rule"${r.enabled?' checked':''}><select data-f="metric" aria-label="Metric">${opts(names,r.metric)}</select><button class="x" data-del aria-label="Remove ${esc(names[r.metric])}">×</button><div class="fields"><select data-f="op" aria-label="Condition">${opts({'>':'above','>=':'at least','<':'below','<=':'at most'},r.op)}</select><input type="number" step="any" data-f="value" value="${r.value}" aria-label="Value"> ${unit(r.metric)}<span class="count">${n} of ${list.length} pass</span></div></div>`}).join('');
+ $('tech').innerHTML=cfg.technical.map((t,i)=>`<div class="rule${t.enabled?'':' off'}" data-l="technical" data-i="${i}"><input type="checkbox" data-f="enabled" aria-label="Use this trigger"${t.enabled?' checked':''}><select data-f="type" aria-label="Trigger">${opts(TN,t.type)}</select><button class="x" data-del aria-label="Remove ${esc(label(t))}">×</button><div class="fields">${Object.entries(T[t.type]).map(([f,[lo,hi]])=>`${FN[f]} <input type="number" data-f="${f}" min="${lo}" max="${hi}" step="${f==='level'||f==='multiple'?'any':1}" value="${t[f]}" aria-label="${f}">`).join(' ')}${t.type==='sma_cross'?' DMA':''}${'direction'in TD[t.type]?` <select data-f="direction" aria-label="Direction">${opts({above:'crosses above',below:'crosses below'},t.direction||'above')}</select>`:''}</div></div>`).join('');
+ $('mode').value=cfg.settings.trigger_mode;$('win').value=cfg.settings.all_window_sessions;$('winrow').hidden=cfg.settings.trigger_mode!=='all';$('winrow').style.display=$('winrow').hidden?'none':'';
+ $('floor').value=cfg.settings.universe_floor_cr}
+function problem(){for(const t of cfg.technical)if(t.type==='sma_cross'&&t.fast>=t.slow)return'The first moving average must be shorter than the second.';if(!cfg.technical.some(t=>t.enabled))return'Switch on at least one technical trigger.';return''}
+function edit(e){const el=e.target.closest('.rule');if(!el)return;const l=cfg[el.dataset.l],i=+el.dataset.i,r=l[i];
+ if(e.type==='click'){if(!e.target.closest('[data-del]'))return;l.splice(i,1);return refresh(true)}
+ const f=e.target.dataset.f;if(!f)return;
+ if(f==='type'){l[i]={type:e.target.value,...TD[e.target.value],enabled:r.enabled}}
+ else if(e.target.type==='checkbox')r[f]=e.target.checked;
+ else if(e.target.type==='number'){if(e.target.value===''||!e.target.checkValidity()){e.target.reportValidity();return}r[f]=+e.target.value}
+ else r[f]=e.target.value;refresh(true)}
+for(const id of['fund','tech']){$(id).addEventListener('change',edit);$(id).addEventListener('click',edit)}
+$('addF').onclick=()=>{const used=new Set(cfg.fundamental.map(r=>r.metric)),k=['debt_equity','interest_cover',...Object.keys(M)].find(x=>!used.has(x))||'pe';const d={debt_equity:['<',1],interest_cover:['>',3],pe:['<',40],pb:['<',10],current_ratio:['>',1]}[k]||['>',10];cfg.fundamental.push({metric:k,op:d[0],value:d[1],enabled:true});refresh(true)};
+$('addT').onclick=()=>{const k=Object.keys(TD).find(x=>!cfg.technical.some(t=>t.type===x))||'price_sma_cross';cfg.technical.push({type:k,...TD[k],enabled:true});refresh(true)};
+$('mode').onchange=e=>{cfg.settings.trigger_mode=e.target.value;refresh(true)};
+for(const[id,k]of[['win','all_window_sessions'],['floor','universe_floor_cr']])$(id).onchange=e=>{if(e.target.value===''||!e.target.checkValidity())return e.target.reportValidity();cfg.settings[k]=+e.target.value;refresh(true)};
+$('reset').onclick=()=>{cfg=clone(D.criteria);refresh(true)};
+function compute(){const bad=problem(),recent=new Set(D.dates.slice(-look));
+ rows=list.map(([sym,s])=>{const f=checkF(s.metrics,cfg.fundamental),x=bad?[]:findEvents(cfg,s);return{sym,s,f,all:x,ev:x.filter(e=>recent.has(e.date))}});return bad}
+const TABS={alerts:['Alerts',r=>r.f.ok&&r.ev.length],watch:['Pass the filter',r=>r.f.ok],near:['Miss by one rule',r=>r.f.failed.length===1&&!r.f.missing.length],gaps:['Missing data',r=>r.f.missing.length&&!r.f.failed.length]};
+const NOTE={watch:'These meet every fundamental rule and are waiting for a trigger.',near:'One rule short. The failing figure is in red.',gaps:'These fail no rule, but at least one figure is unavailable or not meaningful, so they are not alerted. Banks can appear here because ROCE does not apply to them.'};
+function refresh(changed){const bad=compute();if(changed)drawRules();
+ const dirty=JSON.stringify(cfg)!==JSON.stringify(D.criteria);
+ $('dirty').textContent=bad||(dirty?'Results here reflect your edits. Email alerts still use the saved rules until you save.':'');$('save').disabled=!!bad;
+ try{dirty?localStorage.setItem(KEY,JSON.stringify({base:JSON.stringify(D.criteria),cfg})):localStorage.removeItem(KEY)}catch(e){}
+ $('floornote').textContent=cfg.settings.universe_floor_cr<D.criteria.settings.universe_floor_cr?'Smaller companies will load on the next run after you save.':'Lower this to load smaller companies. Each run then takes longer.';
+ const pass=rows.filter(r=>r.f.ok).length,trig=rows.filter(TABS.alerts[1]).length;
+ $('funnel').innerHTML=[[D.info.universe,'companies checked'],[pass,'pass the fundamental filter'],[trig,`triggered in ${look} session${look===1?'':'s'}`]].map(([n,t])=>`<div><b>${n.toLocaleString('en-IN')}</b><span class="mute">${t}</span></div>`).join('');
+ draw()}
+function cols(){const k=[...new Set(cfg.fundamental.filter(r=>r.enabled).map(r=>r.metric))];return k}
+function draw(){
+ $('tabs').innerHTML=Object.entries(TABS).map(([k,[t,f]])=>`<button role="tab" aria-selected="${k===tab}" data-t="${k}">${t} (${rows.filter(f).length})</button>`).join('');
+ $('tabnote').innerHTML=tab==='alerts'?`Triggers in the last <select id="look" aria-label="Sessions to show">${opts({1:'1 session',5:'5 sessions',20:'20 sessions',60:'60 sessions'},String(look))}</select>`:NOTE[tab];
+ if($('look'))$('look').onchange=e=>{look=+e.target.value;refresh()};
+ const show=shown(),k=cols();
+ if(!show.length){$('table').innerHTML=`<tbody><tr><td class="empty">${tab==='alerts'?'No stock that passes your filter has triggered in this period. Try a longer period, or look at the stocks waiting for a trigger.':'No stocks here with the current rules.'}</td></tr></tbody>`;return}
+ const th=(id,t,l)=>`<th class="${l?'l':''}" data-s="${id}" ${sort.k===id?`aria-sort="${sort.dir>0?'ascending':'descending'}"`:''}>${esc(t)}${sort.k===id?(sort.dir>0?' ↑':' ↓'):''}</th>`;
+ $('table').innerHTML=`<thead><tr>${th('name','Company',1)}${tab==='alerts'?th('date','Trigger',1):''}${th('close','Close ₹')}${k.map(m=>th(m,names[m]+(unit(m)?` (${unit(m)})`:''))).join('')}</tr></thead><tbody>`+show.map(r=>{const e=r.ev[r.ev.length-1],c=last(r.s);
+  return`<tr class="s" data-sym="${esc(r.sym)}"><td class="l"><button class="name" aria-expanded="${open===r.sym}">${esc(r.s.name)}</button><span class="sym">${esc(r.sym)} · ${r.s.exchange}${r.s.flags.length?' · <span class="flag">check</span>':''}</span></td>${tab==='alerts'?`<td class="l wrap"><span class="trig">${esc(e.labels.join('; '))}</span><span class="sym">${e.date}${r.ev.length>1?`, ${r.ev.length} trigger days`:''}</span></td>`:''}<td>${c.toLocaleString('en-IN',{minimumFractionDigits:2})}</td>${k.map(m=>`<td class="${r.f.failed.includes(m)?'fail':''}">${fmt(m,r.s.metrics[m])}</td>`).join('')}</tr>${open===r.sym?detail(r,k.length+3):''}`}).join('')+'</tbody>'}
+const last=s=>{for(let i=s.close.length-1;i>=0;i--)if(s.close[i]!=null)return s.close[i]};
+function shown(){const v=r=>sort.k==='name'?r.s.name:sort.k==='close'?last(r.s):sort.k==='date'?(r.ev.length?r.ev[r.ev.length-1].date:''):sort.k?r.s.metrics[sort.k]:null;
+ const s=rows.filter(TABS[tab][1]);const by=sort.k||(tab==='alerts'?'date':'market_cap_cr'),dir=sort.k?sort.dir:-1,g=sort.k?v:r=>by==='date'?r.ev[r.ev.length-1].date:r.s.metrics.market_cap_cr;
+ return s.sort((a,b)=>{const x=g(a),y=g(b);if(x==null)return 1;if(y==null)return-1;return(x>y?1:x<y?-1:0)*dir})}
+function detail(r,span){const s=r.s,{c}=series(s),n=c.length-1,f2=x=>x==null?'not enough history':x.toLocaleString('en-IN',{maximumFractionDigits:2}),cr=x=>x==null?'–':(x/1e7).toLocaleString('en-IN',{maximumFractionDigits:0});
+ const L=[['sales','Sales'],['ebit','EBIT'],['profit','Net profit'],['equity','Equity'],['assets','Total assets'],['cur_liab','Current liabilities'],['debt','Total debt']];
+ return`<tr class="detail"><td colspan="${span}"><p>50 DMA ${f2(sma(c,50)[n])} · 200 DMA ${f2(sma(c,200)[n])} · RSI(14) ${f2(rsi(c,14)[n])}</p>${s.flags.map(x=>`<p class="flag">Check: ${esc(x)}</p>`).join('')}${s.years.length?`<div class="scroll"><table><thead><tr><th class="l">Reported figures, crore</th>${s.years.map(y=>`<th>${y.fy_end}</th>`).join('')}</tr></thead><tbody>${L.map(([k,t])=>`<tr><td>${t}</td>${s.years.map(y=>`<td style="text-align:right">${cr(y[k])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'<p>No annual accounts available from the data source.</p>'}<p><b>Recent triggers:</b> ${r.all.slice(-5).reverse().map(e=>esc(e.date+' '+e.labels.join('; '))).join(' · ')||'none'}</p>${D.demo?'':`<p><a href="https://www.screener.in/company/${encodeURIComponent(r.sym)}/" target="_blank" rel="noopener">Compare with Screener.in</a></p>`}</td></tr>`}
+$('tabs').onclick=e=>{const t=e.target.dataset.t;if(t){tab=t;open=null;sort={k:null,dir:-1};draw()}};
+$('table').onclick=e=>{const h=e.target.closest('th[data-s]');if(h){const k=h.dataset.s;sort={k,dir:sort.k===k?-sort.dir:(k==='name'?1:-1)};return draw()}const t=e.target.closest('tr.s');if(t){open=open===t.dataset.sym?null:t.dataset.sym;draw()}};
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
+$('csv').onclick=()=>{const q=x=>{x=String(x==null?'':x);if(/^[=+@]/.test(x))x="'"+x;return'"'+x.replace(/"/g,'""')+'"'},k=Object.keys(M);
+ download(tab+'.csv','\ufeff'+[['Symbol','Company','Close','Last trigger date','Trigger',...k.map(m=>names[m])],...shown().map(r=>{const e=r.ev[r.ev.length-1];return[r.sym,r.s.name,last(r.s),e?e.date:'',e?e.labels.join('; '):'',...k.map(m=>r.s.metrics[m])]})].map(r=>r.map(q).join(',')).join('\r\n'),'text/csv')};
+$('save').onclick=async()=>{const txt=JSON.stringify(cfg,null,2)+'\n',d=$('dlg');
+ if(!D.repo){download('criteria.json',txt,'application/json');d.innerHTML='<h2>criteria.json downloaded</h2><p>On your live dashboard, this button takes you straight to the saved rules on GitHub.</p><p style="margin-top:14px"><button class="primary" data-close>Close</button></p>'}
+ else{let ok=true;try{await navigator.clipboard.writeText(txt)}catch(e){ok=false}
+  d.innerHTML=`<h2>${ok?'Your new rules are copied':'Copy your new rules'}</h2>${ok?'':`<textarea readonly rows="8" style="width:100%">${esc(txt)}</textarea>`}<ol><li><a href="https://github.com/${D.repo}/edit/${D.branch}/config/criteria.json" target="_blank" rel="noopener">Open the rules file on GitHub</a></li><li>Select everything in the file (Ctrl+A) and paste (Ctrl+V)</li><li>Press Commit changes</li></ol><p class="mute">The check runs again straight away with the new rules.</p><p style="margin-top:14px"><button class="primary" data-close>Done</button></p>`}
+ d.querySelector('[data-close]').onclick=()=>d.close();d.showModal()};
+refresh(true)}
+</script>
+</body>
+</html>
