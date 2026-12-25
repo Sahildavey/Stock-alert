@@ -40,7 +40,7 @@ def assemble(universe, cache, overrides, dates, closes, vols, today):
             m.update(overrides[sym])
             flags.append("hand-corrected: " + ", ".join(overrides[sym]))
         stocks[sym] = {"name": q["name"], "exchange": q["exchange"], "metrics": m, "years": years,
-                       "flags": flags, "close": closes[sym], "vol": vols[sym]}
+                       "flags": flags, "currency": q["fin_currency"], "close": closes[sym], "vol": vols[sym]}
     return stocks
 
 
@@ -60,7 +60,8 @@ def new_alerts(cfg, stocks, dates, last_seen, already):
     return sorted(out, key=lambda a: (a["date"], a["symbol"]), reverse=True)
 
 
-def build_dashboard(cfg, stocks, dates, info, out=SITE, demo=False):
+def build_dashboard(cfg, stocks, dates, info, out=None, demo=False):
+    out = out or SITE
     payload = {
         "demo": demo, "built": dt.datetime.now(IST).strftime("%d %b %Y, %H:%M IST"),
         "repo": os.environ.get("GITHUB_REPOSITORY", ""), "branch": os.environ.get("GITHUB_REF_NAME", "main"),
@@ -132,7 +133,10 @@ def main():
 
     state = json.loads(STATE.read_text()) if STATE.exists() else {}
     alerts = new_alerts(cfg, stocks, dates, state.get("last_session"), read_log())
-    passing = sum(engine.check_fundamentals(s["metrics"], cfg["fundamental"])[0] for s in stocks.values())
+    passed = [k for k, s in stocks.items() if engine.check_fundamentals(s["metrics"], cfg["fundamental"])[0]]
+    passing = len(passed)
+    for k in passed:
+        print(f"  passes: {k} {json.dumps({r['metric']: stocks[k]['metrics'][r['metric']] for r in cfg['fundamental']})}")
     print(f"Session {dates[-1]}: {passing} pass the filter, {len(alerts)} new alerts")
     if alerts:
         notify.send(*alert_email_args(alerts, dates[-1], passing, notes))

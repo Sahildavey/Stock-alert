@@ -11,6 +11,7 @@ import yfinance as yf
 from yfinance import EquityQuery as Q
 from yfinance.config import YfConfig
 
+IST = "Asia/Kolkata"
 SESSIONS = 400          # price history kept per stock
 REFRESH_DAYS = 7        # re-read annual statements weekly
 MAX_REFRESH = 1500      # cap per run; the rest carry over to the next run
@@ -74,6 +75,9 @@ def fetch_universe(floor_cr):
             "pe": _clean(q.get("trailingPE")), "pb": _clean(q.get("priceToBook")),
             "dividend_yield": _clean(q.get("dividendYield")),
             "fin_currency": q.get("financialCurrency") or "INR",
+            "last_price": _clean(q.get("regularMarketPrice")),
+            "last_volume": _clean(q.get("regularMarketVolume")),
+            "last_time": _clean(q.get("regularMarketTime")),
         }
     return out
 
@@ -166,7 +170,36 @@ def _refresh(universe, cache, today):
     return cache
 
 
-def fetch_prices(universe):
+def _finish_sessions(c, v, universe, now):
+    """Fill closes Yahoo's history has not published yet, and drop an unfinished day.
+
+    History can lag the exchange by hours, while the quote already holds the
+    final price. Quotes are used only once that day's session is over.
+    """
+    def closed(day):
+        return now >= day.tz_localize(IST) + pd.Timedelta(hours=16)
+
+    c.index = v.index = pd.DatetimeIndex(c.index).tz_localize(None).normalize()
+    prices, volumes = {}, {}
+    for s in c.columns:
+        q = universe[s]
+        if not q.get("last_price") or not q.get("last_time"):
+            continue
+        day = pd.Timestamp(q["last_time"], unit="s", tz="UTC").tz_convert(IST).tz_localize(None).normalize()
+        if closed(day) and day >= c.index[-1] and (day not in c.index or pd.isna(c.at[day, s])):
+            prices.setdefault(day, {})[s] = q["last_price"]
+            volumes.setdefault(day, {})[s] = q.get("last_volume")
+    for day in prices:
+        c, v = (x.reindex(x.index.union([day])) for x in (c, v))
+        for s, p in prices[day].items():
+            c.at[day, s] = p
+            v.at[day, s] = float("nan") if volumes[day][s] is None else volumes[day][s]
+        print(f"Filled {len(prices[day])} closes for {day:%Y-%m-%d} from live quotes")
+    done = [closed(d) for d in c.index]
+    return c[done], v[done]
+
+
+def fetch_prices(universe, now=None):
     """Daily closes, adjusted for splits and bonuses but not dividends."""
     tickers = {v["ticker"]: s for s, v in universe.items()}
     names, closes, vols = list(tickers), {}, {}
@@ -184,6 +217,7 @@ def fetch_prices(universe):
     if not closes:
         return [], {}, {}
     c, v = pd.DataFrame(closes).sort_index(), pd.DataFrame(vols).sort_index()
+    c, v = _finish_sessions(c, v, universe, now or pd.Timestamp.now(tz=IST))
     real = c.notna().mean(axis=1) >= 0.3      # drop days when the market was shut
     c, v = c[real].tail(SESSIONS), v[real].tail(SESSIONS)
     dates = [d.strftime("%Y-%m-%d") for d in c.index]

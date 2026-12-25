@@ -194,6 +194,23 @@ class YahooShapes(unittest.TestCase):
         self.assertEqual(d, ["2026-12-22", "2026-12-24"])
         self.assertEqual(c, {"A": [1.23, 3.0], "B": [2.0, None]})
 
+    def test_late_history_and_unfinished_day(self):
+        cols = pd.MultiIndex.from_product([["Close", "Volume"], ["A.NS", "B.NS"]])
+        def run_at(rows, idx, now):
+            df = pd.DataFrame(rows, pd.to_datetime(idx), cols, dtype=float)
+            t = pd.Timestamp("2026-12-24 15:30", tz="Asia/Kolkata").timestamp()
+            u = {s: {"ticker": s + ".NS", "last_price": p, "last_volume": 7, "last_time": t} for s, p in (("A", 11), ("B", 22))}
+            with mock.patch.object(data.yf, "download", return_value=df), mock.patch.object(data.time, "sleep"):
+                return data.fetch_prices(u, pd.Timestamp(now, tz="Asia/Kolkata"))
+        day23, blank = [10, 20, 5, 5], [None] * 4
+        for rows, idx in (([day23], ["2026-12-23"]), ([day23, blank], ["2026-12-23", "2026-12-24"])):
+            d, c, v = run_at(rows, idx, "2026-12-25 07:10")          # history is late: use the quote
+            self.assertEqual((d, c["A"], v["B"]), (["2026-12-23", "2026-12-24"], [10.0, 11.0], [5, 7]))
+        d, c, _ = run_at([day23, [10.5, 21, 1, 1]], ["2026-12-23", "2026-12-24"], "2026-12-24 12:00")
+        self.assertEqual((d, c["A"]), (["2026-12-23"], [10.0]))       # market still open: ignore today
+        d, c, _ = run_at([day23, [10.9, 21, 1, 1]], ["2026-12-23", "2026-12-24"], "2026-12-24 18:47")
+        self.assertEqual(c["A"], [10.0, 10.9])                        # published history wins
+
     def test_email_is_well_formed(self):
         m = {k: None for k in engine.METRICS}
         a = {"symbol": "M&M", "name": "A <b>", "date": "2026-12-24", "labels": ["RSI(14) crossed above 60"],
