@@ -26,5 +26,12 @@
   "ownership": [
     {"who": "fii", "min_change": 1, "enabled": true},
     {"who": "dii", "min_change": 1, "enabled": true}
+  ],
+  "news": [
+    {"type": "live", "enabled": true},
+    {"type": "order", "min_pct": 10, "enabled": true},
+    {"type": "capex", "enabled": true},
+    {"type": "delay", "enabled": true},
+    {"type": "cwip", "min_rise": 50, "min_share": 10, "enabled": true}
   ]
 }

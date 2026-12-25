@@ -75,11 +75,38 @@ def _cash_flow(table):
     return out
 
 
+def _progress(table):
+    """[[date, capital work-in-progress, net fixed assets]], newest first."""
+    out = []
+    if table is not None and not table.empty and "NetPPE" in table.index:
+        for d in sorted(table.columns, reverse=True):
+            w = data._clean(table.at["ConstructionInProgress", d]) if "ConstructionInProgress" in table.index else None
+            n = data._clean(table.at["NetPPE", d])
+            if w is not None and n:
+                out.append([d.strftime("%Y-%m-%d"), w, n])
+    return out
+
+
+def cwip_change(rows, today):
+    """Newest balance sheet against the one a year before, or six months if that is missing."""
+    if not rows or (today - dt.date.fromisoformat(rows[0][0])).days > 260:
+        return None
+    day, now, assets = rows[0]
+    gap = lambda r: (dt.date.fromisoformat(day) - dt.date.fromisoformat(r[0])).days
+    for months, lo, hi in ((12, 350, 380), (6, 170, 200)):
+        then = next((r for r in rows[1:] if lo <= gap(r) <= hi and r[1] > 0), None)
+        if then:
+            return {"date": day, "now": now, "then": then[1], "months": months,
+                    "rise": round((now / then[1] - 1) * 100, 1), "share": round(now / assets * 100, 1)}
+    return None
+
+
 def refresh_extended(cache, ranked, universe, today, limit=150):
     """Cash flow and latest quarter. ranked: [(symbol, rules it misses)], best first.
     Likely candidates are renewed every 3 days, the rest monthly."""
     age = lambda s: (today - dt.date.fromisoformat(cache[s]["checked"])).days if s in cache else 9999
-    due = [s for s, misses in ranked if age(s) >= (3 if misses <= 1 else 30)]
+    due = [s for s, misses in ranked if age(s) >= (3 if misses <= 1 else 30)
+           or (misses <= 1 and "cwip" not in cache[s])]
     print(f"Quarterly and cash flow figures due: {len(due)}")
     was, failures = YfConfig.debug.hide_exceptions, 0
     YfConfig.debug.hide_exceptions = False
@@ -91,11 +118,14 @@ def refresh_extended(cache, ranked, universe, today, limit=150):
                 time.sleep(data.PAUSE)
                 quarter = quarter_growth(t.get_income_stmt(pretty=False, freq="quarterly"))
                 time.sleep(data.PAUSE)
+                progress = _progress(t.get_balance_sheet(pretty=False, freq="quarterly"))
+                time.sleep(data.PAUSE)
                 flow = _cash_flow(flow) if flow is not None and not flow.empty else {}
                 if not flow and not quarter:
                     raise ValueError("nothing returned")
                 cache[sym] = {"checked": today.isoformat(), "cfo": flow or cache.get(sym, {}).get("cfo", {}),
-                              "quarter": quarter or cache.get(sym, {}).get("quarter")}
+                              "quarter": quarter or cache.get(sym, {}).get("quarter"),
+                              "cwip": progress or cache.get(sym, {}).get("cwip", [])}
                 failures = 0
             except Exception as e:
                 failures += 1
@@ -218,6 +248,12 @@ def facts(cfg, sym, stock, quote, price, dates, got, earlier, today):
         rows.append((f"{n} DMA", "listed too recently" if avg is None else f"₹{engine.inr(avg, 2)} (price {abs(closes[-1] / avg - 1) * 100:.1f}% {'above' if closes[-1] >= avg else 'below'})"))
     rows.append((f"Volume, last {r} days", "not available" if ratio is None else f"{ratio:.1f}x the previous {b}-day average"))
     out.append(("Signal strength", rows))
+
+    w = stock.get("cwip")
+    if w:
+        out.append((f"Capacity being built ({dt.date.fromisoformat(w['date']):%b %Y} balance sheet)", [
+            ("Capital work-in-progress", f"{'₹' if stock.get('currency', 'INR') == 'INR' else stock['currency'] + ' '}{engine.inr(w['now'] / 1e7)} cr ({w['rise']:+.0f}% in {w['months']} months)"),
+            ("Share of fixed assets", f"{w['share']:.1f}%")]))
 
     meet = got["results"].get(sym)
     out.append(("What else to know", [

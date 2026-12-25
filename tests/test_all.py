@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT))
 import pandas as pd
 import demo
 import run
-from screener import data, engine, extras, holdings, notify
+from screener import data, engine, extras, holdings, news, notify
 
 CFG = json.loads((ROOT / "config/criteria.json").read_text())
 CR = 1e7
@@ -77,7 +77,7 @@ class Fundamentals(unittest.TestCase):
     def test_refresh_extended_order_and_blocking(self):
         T = mock.Mock(); T.return_value.get_cash_flow.side_effect = OSError("429")
         uni = {f"S{i}": {"ticker": f"S{i}.NS"} for i in range(9)}
-        cache = {"S0": {"checked": "2026-12-24", "cfo": {}, "quarter": None}, "S1": {"checked": "2026-12-20", "cfo": {"a": 1}, "quarter": None}}
+        cache = {"S0": {"checked": "2026-12-24", "cfo": {}, "quarter": None, "cwip": []}, "S1": {"checked": "2026-12-20", "cfo": {"a": 1}, "quarter": None}}
         with mock.patch.object(extras.yf, "Ticker", T), mock.patch.object(extras.time, "sleep"):
             c = extras.refresh_extended(cache, [(s, 0) for s in uni], uni, dt.date(2026, 12, 25))
         self.assertEqual([x.args[0] for x in T.call_args_list], ["S1.NS", "S2.NS", "S3.NS", "S4.NS", "S5.NS"])
@@ -144,6 +144,8 @@ class DashboardMatchesPython(unittest.TestCase):
         stocks = run.assemble(uni, cache, {}, dates, closes, vols, dt.date(2026, 12, 25))
         r = random.Random(2)
         for s in stocks.values():
+            s["news"] = [{"kind": r.choice(list(news.KINDS)), "date": f"2026-12-{i:02d}", "pct": r.choice([None, 9.9, 10, 40])} for i in range(1, 6)]
+            s["cwip"] = r.choice([None, {"date": "2026-09-30", "rise": r.choice([49, 50, 90]), "share": r.choice([9, 10, 30])}])
             run.set_late(s, {k: r.choice([v, v, v, None, v * 1.5 - 5]) for k, v in LATE_OK.items()})
         for s in stocks.values():
             s["own"] = {w + "_chg": round(r.gauss(0, 2), 2) for w in engine.OWNERS} if r.random() > .1 else None
@@ -157,13 +159,13 @@ class DashboardMatchesPython(unittest.TestCase):
                 cfgs.append(c)
         py = [{k: [engine.check_fundamentals(s["metrics"], c["fundamental"])[0],
                    [[d, l] for d, l in engine.find_events(c, dates, s["close"], s["vol"])],
-                   engine.ownership_hits(c, s["own"])]
+                   engine.ownership_hits(c, s["own"]), [list(x) for x in engine.news_hits(c, s["news"], s["cwip"])]]
                for k, s in stocks.items()} for c in cfgs]
         html = (ROOT / "dashboard/template.html").read_text()
         logic = re.search(r"/\* ---- rule logic.*?/\* ---- end rule logic ---- \*/", html, re.S).group(0)
         js = ("const {D,cfgs}=JSON.parse(require('fs').readFileSync(0));" + logic +
               "console.log(JSON.stringify(cfgs.map(c=>Object.fromEntries(Object.entries(D.stocks).map(([k,s])=>"
-              "[k,[checkF(s.metrics,c.fundamental).ok,findEvents(c,s).map(e=>[e.date,e.labels]),ownHits(c,s.own)]])))))")
+              "[k,[checkF(s.metrics,c.fundamental).ok,findEvents(c,s).map(e=>[e.date,e.labels]),ownHits(c,s.own),newsHits(c,s.news,s.cwip)]])))))")
         res = subprocess.run(["node", "-e", js], input=json.dumps({"D": {"dates": dates, "stocks": stocks}, "cfgs": cfgs}),
                              capture_output=True, text=True, check=True)
         self.assertEqual(json.loads(res.stdout), py)
@@ -177,10 +179,10 @@ class FullRun(unittest.TestCase):
         self.tmp = Path(tempfile.mkdtemp()); self.sent = []
         self.u, self.c, self.dates, self.cl, self.vo = demo.make()
         (self.tmp / "cache.json").write_text(json.dumps(self.c))
-        for name, f in dict(CACHE="cache.json", LOG="log.csv", STATE="state.json", HOLDINGS="hold.json", PROFILES="prof.json", UNIVERSE="uni.json", EXTENDED="ext.json", SITE="site/index.html").items():
+        for name, f in dict(CACHE="cache.json", LOG="log.csv", STATE="state.json", HOLDINGS="hold.json", PROFILES="prof.json", UNIVERSE="uni.json", EXTENDED="ext.json", NEWS="news.json", SITE="site/index.html").items():
             p = mock.patch.object(run, name, self.tmp / f); p.start(); self.addCleanup(p.stop)
-        self.own = {}
-        for target, fn in [(extras, dict(gather=lambda *a: {"nifty": [], "results": {}}, refresh_extended=lambda *a: demo.extended(self.c))), (holdings, dict(refresh=lambda c, s, t, detail=(): c.update(stocks=self.own) or "")), (data, dict(fetch_universe=lambda f: self.u, refresh_statements=lambda u, c, t: c, refresh_profiles=lambda c, t, d: {k: {"industry": "Widgets", "sector": "Industrials", "about": "Makes widgets."} for k in t},
+        self.own, self.news = {}, {}
+        for target, fn in [(news, dict(refresh=lambda c, s, t: c.update(items=self.news) or "")), (extras, dict(gather=lambda *a: {"nifty": [], "results": {}}, refresh_extended=lambda *a: demo.extended(self.c))), (holdings, dict(refresh=lambda c, s, t, detail=(): c.update(stocks=self.own) or "")), (data, dict(fetch_universe=lambda f: self.u, refresh_statements=lambda u, c, t: c, refresh_profiles=lambda c, t, d: {k: {"industry": "Widgets", "sector": "Industrials", "about": "Makes widgets."} for k in t},
                                        fetch_prices=lambda u: (self.dates, self.cl, self.vo))),
                            (notify, dict(send=lambda *a: self.sent.append(a)))]:
             for k, v in fn.items():
@@ -237,6 +239,27 @@ class FullRun(unittest.TestCase):
         run.main()
         self.assertEqual(len(self.sent), before + 1)
 
+    def test_news_alerts(self):
+        (self.tmp / "state.json").write_text(json.dumps({"last_session": self.dates[-1]}))
+        run.main(); before = len(self.sent)
+        m = {s: {**engine.compute_metrics(self.u[s], self.c[s]["years"]), **LATE_OK} for s in self.u}
+        ok = [s for s in m if engine.check_fundamentals(m[s], CFG["fundamental"])[0]]
+        no = [s for s in m if s not in ok]
+        day = lambda n: (dt.datetime.now(run.IST).date() - dt.timedelta(days=n)).isoformat()
+        sales = lambda s: self.c[s]["years"][0]["sales"] / 1e7
+        item = lambda kind, d, amount=None: [{"kind": kind, "date": day(d), "text": "Something", "urls": [], "read": True, "amount": amount, "quote": None}]
+        self.news = {ok[0]: item("live", 1), ok[1]: item("live", 20), ok[2]: item("order", 1, sales(ok[2]) * .12),
+                     ok[3]: item("order", 1, sales(ok[3]) * .05), ok[4]: item("order", 1), no[0]: item("live", 1)}
+        run.main()
+        self.assertEqual(len(self.sent), before + 1)
+        text = self.sent[-1][1]
+        got = [i for i, s in enumerate(ok[:5]) if f"({s})" in text]
+        self.assertEqual(got, [0, 2, 4])                              # recent, large, unreadable; not old, small
+        self.assertNotIn(f"({no[0]})", text)
+        self.assertIn("12% of annual sales", text); self.assertIn("size could not be read", text)
+        self.news[ok[0]][0]["text"] = "Reworded"
+        run.main(); self.assertEqual(len(self.sent), before + 1)
+
     def test_nse_failure_does_not_stop_the_run_and_is_reported(self):
         with mock.patch.object(holdings, "refresh", side_effect=OSError("blocked")):
             run.main()
@@ -244,7 +267,7 @@ class FullRun(unittest.TestCase):
             self.assertIn("nse_failing_since", st)
             st["nse_failing_since"] = "2026-01-01"; (self.tmp / "state.json").write_text(json.dumps(st))
             n = len(self.sent); run.main(); run.main()
-        self.assertEqual([x[0] for x in self.sent[n:]], ["Stock alerts: FII/DII data is not updating"])
+        self.assertEqual([x[0] for x in self.sent[n:]], ["Stock alerts: NSE data is not updating"])
 
     def test_failed_email_is_retried(self):
         (self.tmp / "state.json").write_text(json.dumps({"last_session": self.dates[-11]}))
@@ -366,6 +389,51 @@ class Extras(unittest.TestCase):
         f = dict(extras.facts(CFG, "DEMO01", s, {}, s["close"][-1], dates, got, [], dt.date(2026, 12, 25)))
         self.assertEqual(f["Latest quarter"], [("Results", "not available")])
         self.assertEqual(dict(f["What else to know"])["Next results"], "date not announced (due by 14 Feb 2027)")
+
+
+class News(unittest.TestCase):
+    def test_real_wording(self):
+        x = "ABC Limited has informed the Exchange about "
+        for want, desc, text in [
+            ("live", "Commencement of commercial production/operations", x + "Commencement of Commercial Production by Waaree Solar Americas Inc."),
+            ("live", "General Updates", x + "Commissioning of its Solar Power Facility."),
+            (None, "Commencement of commercial production/operations", "The South Indian Bank Limited has informed the Exchange about Opening of New Branch"),
+            ("delay", "Postponement of commercial production/operations", x + "Postponement of commercial production/operations"),
+            ("order", "Bagging/Receiving of orders/contracts", x + "Bagging/Receiving of orders/contracts"),
+            ("order", "Press Release", 'press release titled "Press release on receipt of Order aggregating to Rs. 523.21 Crore"'),
+            (None, "Action(s) taken or orders passed", x + "orders passed."),
+            (None, "General Updates", x + "receipt of GST demand order"),
+            (None, "General Updates", x + "Clarification: misreporting in submission to US trade commission"),
+            ("capex", "Capacity addition", x + "Capacity addition"),
+            ("capex", "General Updates", x + "the approval of Capital Expenditure (CAPEX) by AE Components Private Limited"),
+            (None, "Investor Presentation", x + "capacity expansion presentation"),
+            (None, "Dividend", x + "Dividend")]:
+            self.assertEqual(news.classify(desc, text), want, text)
+
+    def test_amounts(self):
+        f = news.find_amount
+        self.assertEqual(f("Order book is Rs. 9,000 crore. Received an order aggregating to Rs. 523.21 Crore from GETCO.", "order")[0], 523.21)
+        self.assertEqual(f("contract worth INR 1,250 million", "order")[0], 125.0)
+        self.assertEqual(f("order valued at ₹ 45,00 lakhs", "order")[0], 45.0)
+        self.assertEqual(f("The order is in the normal course.", "order"), (None, None))
+        amount, quote = f("The line adds 300 MW of modules at Surat. It starts today.", "live")
+        self.assertIsNone(amount); self.assertIn("300 MW", quote)
+
+    def test_same_day_filings_are_merged(self):
+        row = lambda d, t, u: {"symbol": "A", "desc": d, "attchmntText": t, "an_dt": "25-Nov-2026 19:30:45", "attchmntFile": f"https://nsearchives.nseindia.in/{u}.pdf"}
+        items = {}
+        news.add_rows(items, [row("Bagging/Receiving of orders/contracts", "A Limited has informed the Exchange about Bagging/Receiving of orders/contracts", "1"),
+                              row("Press Release", 'A Limited has informed the Exchange regarding a press release dated November 25, 2026, titled "Press release on receipt of Order aggregating to Rs. 523.21 Crore".', "2")], {"A"})
+        self.assertEqual(len(items["A"]), 1); self.assertEqual(len(items["A"][0]["urls"]), 2)
+        self.assertEqual(news.read_details(items["A"]), 0)             # the title already has the amount
+        self.assertEqual(news.attach(items["A"], 2000e7)[0]["pct"], 26.2)
+
+    def test_work_in_progress(self):
+        t = dt.date(2026, 12, 25)
+        rows = [["2026-09-30", 885e7, 4536e7], ["2026-03-31", 621e7, 4172e7], ["2025-03-31", 302e7, 2980e7]]
+        self.assertEqual(extras.cwip_change(rows, t)["months"], 6); self.assertEqual(extras.cwip_change(rows, t)["rise"], 42.5)
+        self.assertEqual(extras.cwip_change(rows[:1] + [["2025-09-30", 400e7, 1e9]], t)["rise"], 121.2)
+        self.assertIsNone(extras.cwip_change(rows[2:], t))
 
 
 class YahooShapes(unittest.TestCase):

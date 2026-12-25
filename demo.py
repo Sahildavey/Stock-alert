@@ -61,6 +61,9 @@ if __name__ == "__main__":
     rnd, ext = random.Random(5), extended(cache)
     for k, s in stocks.items():
         run.set_late(s, {**extras.late_metrics(ext[k], s["years"], dt.date(2026, 12, 25)), "pledge_pct": max(0, round(rnd.gauss(-2, 6), 2))})
+        s["news"] = [{"kind": rnd.choice(["live", "order", "capex"]), "date": "2026-12-22", "text": "Sample announcement", "urls": [],
+                      "amount": 900.0, "pct": 14.0, "quote": None}] if rnd.random() < .3 else []
+        s["cwip"] = {"date": "2026-09-30", "now": 8e9, "then": 5e9, "months": 12, "rise": round(rnd.uniform(-20, 90), 1), "share": 18.0}
         f, d, a, b = rnd.uniform(3, 30), rnd.uniform(3, 30), round(rnd.gauss(0, 1.5), 2), round(rnd.gauss(0, 1.5), 2)
         s["own"] = {"quarter": "2026-09-30", "filed": "2026-10-15", "fii": round(f, 2), "dii": round(d, 2),
                     "both": round(f + d, 2), "fii_chg": a, "dii_chg": b, "both_chg": round(a + b, 2)}

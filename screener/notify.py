@@ -32,7 +32,7 @@ def _group(alerts):
     out = {}
     for a in alerts:
         g = out.setdefault(a["symbol"], {**a, "why": []})
-        when = f"filed {a['date']}" if a.get("filing") else a["date"]
+        when = a.get("when") or (f"filed {a['date']}" if a.get("filing") else a["date"])
         g["why"] += [f"{label} ({when})" for label in a["labels"]]
     return list(out.values())
 
@@ -55,7 +55,10 @@ def alert_email(alerts, dashboard_url, as_of, passing, notes):
             [f"{c['name']} ({c['symbol']})", kind, "", about, "", f"Last traded price: {price}{move}, {c['price_at']}", "", "Why you got this alert:"]
             + [f"  - {w}" for w in c["why"]] + ["", f"Your fundamental rules ({_met(c)}):"]
             + [f"  - {name}: {value} (rule: {rule})" for name, value, rule in c["rules"]]
-            + [line for head, items in c["facts"] for line in ["", f"{head}:"] + [f"  - {k}: {v}" for k, v in items]] + ([f"Check: {flags}"] if flags else [])))
+            + [line for head, items in c["facts"] for line in ["", f"{head}:"] + [f"  - {k}: {v}" for k, v in items]] + (["", "Company announcements, last 60 days:"] if c.get("news") else [])
+            + [line for x in c.get("news", []) for line in
+               [f"  - {x['date']}: {x['text']}"] + ([f"    From the filing: \"{x['quote']}\""] if x["quote"] else []) + ([f"    {x['url']}"] if x["url"] else [])]
+            + ([f"Check: {flags}"] if flags else [])))
         cell = "padding:4px 0;border-top:1px solid #e6eae6;font-size:14px"
         rows = "".join(f"<tr><td style='{cell}'>{escape(name)}</td><td align='right' style='{cell}'><b>{escape(value)}</b></td>"
                        f"<td align='right' style='{cell};color:#5c6863'>{escape(rule)}</td></tr>" for name, value, rule in c["rules"])
@@ -74,10 +77,14 @@ def alert_email(alerts, dashboard_url, as_of, passing, notes):
                 f"<div style='font-size:13px;margin:14px 0 2px'><b>{escape(head)}</b></div><table width='100%' cellspacing='0' cellpadding='0'>"
                 + "".join(f"<tr><td style='{cell}'>{escape(k)}</td><td align='right' style='{cell}'>{escape(v)}</td></tr>" for k, v in items)
                 + "</table>" for head, items in c["facts"])
+            + ("<div style='font-size:13px;margin:14px 0 2px'><b>Company announcements, last 60 days</b></div>" if c.get("news") else "")
+            + "".join(f"<div style='{cell}'>{escape(x['date'])}: {escape(x['text'])}"
+                      + (f"<div style='{grey}'>From the filing: &ldquo;{escape(x['quote'])}&rdquo;</div>" if x["quote"] else "")
+                      + (f"<a href='{escape(x['url'])}' style='font-size:13px'>Open the filing</a>" if x["url"] else "") + "</div>" for x in c.get("news", []))
             + (f"<p style='margin:8px 0 0;color:#8f4700;font-size:13px'><b>Check:</b> {escape(flags)}</p>" if flags else "")
             + "</div>")
     foot = (f"{passing} stocks currently pass your fundamental filter. Prices, accounts and descriptions are from Yahoo Finance, "
-            "and shareholding and results dates from NSE; check them before acting. A trigger is not a buy recommendation.")
+            "and shareholding, announcements and results dates from NSE; check them before acting. A trigger is not a buy recommendation.")
     extra = " ".join(notes)
     link = f"<p><a href='{escape(dashboard_url)}'>Open the dashboard</a></p>" if dashboard_url else ""
     html = ("<div style='font-family:Arial,sans-serif;color:#17201d;max-width:600px;margin:0 auto'>"

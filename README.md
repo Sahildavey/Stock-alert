@@ -69,6 +69,15 @@ Average daily volume of the last 5 sessions is compared with the average of the 
 - A stake can also change through a new share issue, a buyback or reclassification, not only by buying in the market.
 - Companies that file only on BSE have no figures here. A filing whose totals do not add up is ignored.
 
+## Company news
+
+- Announcements are read from NSE each evening. NSE's own category is used first (*Commencement of commercial production*, *Capacity addition*, *Bagging of orders*, *Postponement*), then the wording.
+- For stocks that pass the filter, the attached PDF is opened to look for an amount or capacity. The email quotes the words it relied on and links to the filing, so check it there.
+- An order counts when it is at least 10% of the last year's sales. If its size cannot be read, the alert is still sent and says so.
+- Announcements up to 7 days old can trigger an alert, once each.
+- Capital work-in-progress triggers when it is up at least 50% on a year ago (six months ago if that is missing) and is at least 10% of fixed assets. Balance sheets come twice a year.
+- A new plant takes time to fill, so none of this promises higher revenue.
+
 ## Extra facts in the email
 
 - Returns are price changes over calendar months, without dividends, beside the Nifty 50 for the same dates.

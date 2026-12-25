@@ -51,6 +51,8 @@ def inr(v, decimals=0):
     return ("-" if v < 0 else "") + tail + ("." + frac if frac else "")
 
 
+NEWS = {"live": {}, "order": {"min_pct": (0, 1000)}, "capex": {}, "delay": {},
+        "cwip": {"min_rise": (0, 10000), "min_share": (0, 100)}}
 OWNERS = {"fii": "FII", "dii": "DII", "both": "FII + DII"}
 
 
@@ -86,6 +88,12 @@ def validate(cfg):
     for o in cfg.get("ownership", []):
         if o["who"] not in OWNERS or not _num(o["min_change"]) or not 0 <= o["min_change"] <= 100:
             raise ValueError("FII/DII rule: choose fii, dii or both, and a rise between 0 and 100 points")
+    for n in cfg.get("news", []):
+        if n["type"] not in NEWS:
+            raise ValueError(f"Unknown news trigger: {n['type']}")
+        for f, (lo, hi) in NEWS[n["type"]].items():
+            if not _num(n[f]) or not lo <= n[f] <= hi:
+                raise ValueError(f"{n['type']}: {f} must be between {lo} and {hi}")
     if not any(t["enabled"] for t in cfg["technical"]):
         raise ValueError("At least one technical trigger must be switched on")
 
@@ -184,6 +192,23 @@ def unchecked(metrics, rules):
     """Rules that could not be tested because the figure is missing."""
     return [r["metric"] for r in rules
             if r["enabled"] and r.get("if_missing") == "warn" and metrics.get(r["metric"]) is None]
+
+
+def news_hits(cfg, news, cwip):
+    """[(kind, date)] of the announcements and balance sheet changes that count.
+    An order whose size could not be read is kept rather than missed."""
+    out = []
+    for n in cfg.get("news", []):
+        if not n["enabled"]:
+            continue
+        if n["type"] == "cwip":
+            if cwip and cwip["rise"] >= n["min_rise"] and cwip["share"] >= n["min_share"]:
+                out.append(("cwip", cwip["date"]))
+            continue
+        for x in news or []:
+            if x["kind"] == n["type"] and (x["kind"] != "order" or x.get("pct") is None or x["pct"] >= n["min_pct"]):
+                out.append((x["kind"], x["date"]))
+    return out
 
 
 def ownership_hits(cfg, own):

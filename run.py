@@ -6,11 +6,12 @@ import os
 import sys
 from pathlib import Path
 
-from screener import data, engine, extras, holdings, notify
+from screener import data, engine, extras, holdings, news, notify
 
 ROOT = Path(__file__).parent
 CACHE = ROOT / "data/fundamentals.json"
 UNIVERSE = ROOT / "data/universe.json"
+NEWS = ROOT / "data/announcements.json"
 EXTENDED = ROOT / "data/extended.json"
 PROFILES = ROOT / "data/profiles.json"
 HOLDINGS = ROOT / "data/shareholding.json"
@@ -105,6 +106,7 @@ def add_extended(cfg, stocks, universe, today):
     for sym, s in stocks.items():
         entry = cache.get(sym, {})
         s["quarter"] = entry.get("quarter")
+        s["cwip"] = extras.cwip_change(entry.get("cwip"), today)
         set_late(s, extras.late_metrics(entry, s["years"], today))
     return sum(k in cache for k in stocks)
 
@@ -124,6 +126,57 @@ def add_holdings(cfg, stocks, today):
     if error:
         print(f"NSE shareholding problem: {error}")
     return error
+
+
+def add_news(cfg, stocks, passed, today):
+    """Attach company announcements. Opens PDFs only for stocks that pass the filter."""
+    cache = data.load_cache(NEWS)
+    try:
+        error = news.refresh(cache, stocks, today)
+        news.read_details([x for k in passed for x in cache["items"].get(k, [])])
+    except Exception as e:
+        error = f"{type(e).__name__}: {e}"
+    NEWS.write_text(json.dumps(cache, indent=0, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+    for sym, s in stocks.items():
+        sales = s["years"][0]["sales"] if s["years"] and s["currency"] == "INR" else None
+        s["news"] = news.attach(cache.get("items", {}).get(sym, []), sales)
+    if error:
+        print(f"NSE announcements problem: {error}")
+    return error
+
+
+def news_label(x):
+    size = ""
+    if x["kind"] == "order":
+        size = (f" of ₹{engine.inr(x['amount'])} cr, {x['pct']:.0f}% of annual sales" if x.get("pct") is not None
+                else " (size could not be read, please check)")
+    return f"{news.KINDS[x['kind']]}{size}: {x['text']}"
+
+
+def news_alerts(cfg, stocks, already, today):
+    """Announcements of the last 7 days, and a jump in capital work-in-progress."""
+    out, recent = [], (today - dt.timedelta(days=7)).isoformat()
+    sent = {(sym, date, label.split(":")[0].split(" of ₹")[0].split(" (")[0]) for sym, date, label in already}
+    for sym, s in stocks.items():
+        if not engine.check_fundamentals(s["metrics"], cfg["fundamental"])[0]:
+            continue
+        for kind, date in engine.news_hits(cfg, s.get("news"), s.get("cwip")):
+            if kind == "cwip":
+                w = s["cwip"]
+                label = (f"Capital work-in-progress: up {w['rise']:.0f}% in {w['months']} months to ₹{engine.inr(w['now'] / 1e7)} cr, "
+                         f"{w['share']:.0f}% of fixed assets")
+                when = f"balance sheet of {date}"
+            else:
+                label = news_label(next(x for x in s["news"] if (x["kind"], x["date"]) == (kind, date)))
+                when = f"announced {date}"
+                if date < recent:
+                    continue
+            # Compare the kind and date only, so a reworded filing is not sent twice.
+            if (sym, date, label.split(":")[0].split(" of ₹")[0].split(" (")[0]) in sent:
+                continue
+            out.append({"symbol": sym, "name": s["name"], "date": date, "labels": [label], "when": when,
+                        "close": [c for c in s["close"] if c is not None][-1], "metrics": s["metrics"], "flags": s["flags"]})
+    return out
 
 
 def add_details(cfg, alerts, stocks, universe, dates, today):
@@ -152,6 +205,8 @@ def add_details(cfg, alerts, stocks, universe, dates, today):
         before = closes[-2] if same_day and len(closes) > 1 else closes[-1]
         a["day_change"] = (a["price"] / before - 1) * 100 if before else None
         a["profile"] = s.get("profile")
+        a["news"] = [{"date": x["date"], "text": news_label(x), "quote": x.get("quote"), "url": (x["urls"] or [""])[0]}
+                     for x in s.get("news", []) if x["date"] >= (today - dt.timedelta(days=60)).isoformat()][:6]
         earlier = [f"{r['trigger']} ({r['sent_at'][:10]})" for r in past if r["symbol"] == a["symbol"]][-3:]
         a["facts"] = extras.facts(cfg, a["symbol"], s, q, a["price"], dates, got, earlier, today)
         a["rules"] = [(engine.METRICS[r["metric"]][0], show(r["metric"], s["metrics"][r["metric"]]),
@@ -285,13 +340,15 @@ def main():
     print("\n".join(notes))
     extended = add_extended(cfg, stocks, universe, today)
     nse_error = add_holdings(cfg, stocks, today)
+    passed = [k for k, s in stocks.items() if engine.check_fundamentals(s["metrics"], cfg["fundamental"])[0]]
+    news_error = add_news(cfg, stocks, passed, today)
+    nse_error = "; ".join(x for x in (nse_error, news_error) if x)
     if nse_error:
         since = state.setdefault("nse_failing_since", today.isoformat())
-        notes.append(f"NSE shareholding filings could not all be read (since {since}); FII/DII alerts may be late.")
+        notes.append(f"NSE filings could not all be read (since {since}); FII/DII and company news alerts may be late.")
     else:
         state.pop("nse_failing_since", None)
         state.pop("nse_warned", None)
-    passed = [k for k, s in stocks.items() if engine.check_fundamentals(s["metrics"], cfg["fundamental"])[0]]
     for k in passed:
         gaps = engine.unchecked(stocks[k]["metrics"], cfg["fundamental"])
         if gaps:
@@ -308,6 +365,7 @@ def main():
 
     log = read_log()
     alerts = new_alerts(cfg, stocks, dates, state.get("last_session"), log) + ownership_alerts(cfg, stocks, log)
+    alerts += news_alerts(cfg, stocks, log, today)
     add_details(cfg, alerts, stocks, universe, dates, today)
     passing = len(passed)
     for k in passed:
@@ -317,7 +375,7 @@ def main():
         notify.send(*alert_email_args(alerts, dates[-1], passing, notes))
         write_log(alerts)          # only after the email has gone, so a failure is retried
     elif "--sample-email" in sys.argv:
-        sample = add_details(cfg, ownership_alerts(cfg, stocks, set())[:3], stocks, universe, dates, today)
+        sample = add_details(cfg, (news_alerts(cfg, stocks, set(), today) + ownership_alerts(cfg, stocks, set()))[:3], stocks, universe, dates, today)
         subject, text, html = alert_email_args(sample, dates[-1], passing, notes)
         notify.send("[Sample, not a new alert] " + subject, text, html)
         print(text)
@@ -325,7 +383,7 @@ def main():
         notify.send("Stock alerts: check ran on incomplete data", " ".join(notes) +
                     " This is normal for the first few days while accounts load; if it continues, Yahoo is limiting access.")
     if nse_error and not state.get("nse_warned") and (today - dt.date.fromisoformat(state["nse_failing_since"])).days >= 5:
-        notify.send("Stock alerts: FII/DII data is not updating", " ".join(notes) + f"\n\n{nse_error}")
+        notify.send("Stock alerts: NSE data is not updating", " ".join(notes) + f"\n\n{nse_error}")
         state["nse_warned"] = True
     state["last_session"], state["completed_at"] = dates[-1], now.isoformat(timespec="seconds")
     STATE.write_text(json.dumps(state) + "\n")
