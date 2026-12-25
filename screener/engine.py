@@ -35,6 +35,8 @@ TRIGGERS = {  # type -> numeric fields with (min, max)
     "volume_spike": {"period": (5, 50), "multiple": (1, 100)},
 }
 
+OWNERS = {"fii": "FII", "dii": "DII", "both": "FII + DII"}
+
 
 def validate(cfg):
     """Raise ValueError with a readable message if the criteria file is wrong."""
@@ -61,6 +63,9 @@ def validate(cfg):
             raise ValueError("sma_cross: fast must be smaller than slow")
         if t.get("direction", "above") not in ("above", "below"):
             raise ValueError("direction must be 'above' or 'below'")
+    for o in cfg.get("ownership", []):
+        if o["who"] not in OWNERS or not _num(o["min_change"]) or not 0 <= o["min_change"] <= 100:
+            raise ValueError("FII/DII rule: choose fii, dii or both, and a rise between 0 and 100 points")
     if not any(t["enabled"] for t in cfg["technical"]):
         raise ValueError("At least one technical trigger must be switched on")
 
@@ -151,6 +156,12 @@ def check_fundamentals(metrics, rules):
         elif not OPS[r["op"]](v, r["value"]):
             failed.append(r["metric"])
     return not failed and not missing, failed, missing
+
+
+def ownership_hits(cfg, own):
+    """Which FII/DII rules are met, in percentage points of the company's shares."""
+    return [o["who"] for o in cfg.get("ownership", [])
+            if own and o["enabled"] and own[o["who"] + "_chg"] > o["min_change"]]
 
 
 # ---------- technicals ----------

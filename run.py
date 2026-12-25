@@ -6,10 +6,11 @@ import os
 import sys
 from pathlib import Path
 
-from screener import data, engine, notify
+from screener import data, engine, holdings, notify
 
 ROOT = Path(__file__).parent
 CACHE = ROOT / "data/fundamentals.json"
+HOLDINGS = ROOT / "data/shareholding.json"
 LOG = ROOT / "data/alerts_log.csv"
 STATE = ROOT / "data/state.json"
 SITE = ROOT / "site/index.html"
@@ -58,6 +59,42 @@ def new_alerts(cfg, stocks, dates, last_seen, already):
                 out.append({"symbol": sym, "name": s["name"], "date": date, "labels": labels,
                             "close": s["close"][dates.index(date)], "metrics": s["metrics"], "flags": s["flags"]})
     return sorted(out, key=lambda a: (a["date"], a["symbol"]), reverse=True)
+
+
+def ownership_alerts(cfg, stocks, already):
+    """Stocks that pass the filter and whose latest filing shows FII or DII buying.
+    Sent once per stock and quarter."""
+    out = []
+    for sym, s in stocks.items():
+        own = s.get("own")
+        if not own or not engine.check_fundamentals(s["metrics"], cfg["fundamental"])[0]:
+            continue
+        quarter = dt.date.fromisoformat(own["quarter"]).strftime("%b %Y")
+        labels = [f"{engine.OWNERS[w]} stake up {own[w + '_chg']:.2f} points to {own[w]:.2f}% ({quarter} quarter)"
+                  for w in engine.ownership_hits(cfg, own)]
+        labels = [x for x in labels if (sym, own["filed"], x) not in already]
+        if labels:
+            out.append({"symbol": sym, "name": s["name"], "date": own["filed"], "labels": labels, "filing": True,
+                        "close": [c for c in s["close"] if c is not None][-1], "metrics": s["metrics"], "flags": s["flags"]})
+    return out
+
+
+def add_holdings(cfg, stocks, today):
+    """Attach the latest FII/DII figures. Never stops the run; returns an error text or ''."""
+    cache = data.load_cache(HOLDINGS)
+    def rank(sym):
+        _, failed, missing = engine.check_fundamentals(stocks[sym]["metrics"], cfg["fundamental"])
+        return len(failed) + len(missing), -(stocks[sym]["metrics"]["market_cap_cr"] or 0)
+    try:
+        error = holdings.refresh(cache, sorted(stocks, key=rank), today)
+    except Exception as e:
+        error = f"{type(e).__name__}: {e}"
+    HOLDINGS.write_text(json.dumps(cache, indent=0, sort_keys=True) + "\n")
+    for sym, s in stocks.items():
+        s["own"] = holdings.latest_change(cache.get("stocks", {}).get(sym, {}), today)
+    if error:
+        print(f"NSE shareholding problem: {error}")
+    return error
 
 
 def build_dashboard(cfg, stocks, dates, info, out=None, demo=False):
@@ -128,11 +165,22 @@ def main():
     if (today - dt.date.fromisoformat(dates[-1])).days > 5:
         notes.append(f"Prices look stale: the last session is {dates[-1]}.")
     print("\n".join(notes))
-    info = {"universe": len(universe), "no_prices": len(universe) - len(stocks), "notes": notes}
+    state = json.loads(STATE.read_text()) if STATE.exists() else {}
+    nse_error = add_holdings(cfg, stocks, today)
+    if nse_error:
+        since = state.setdefault("nse_failing_since", today.isoformat())
+        notes.append(f"NSE shareholding filings could not all be read (since {since}); FII/DII alerts may be late.")
+    else:
+        state.pop("nse_failing_since", None)
+        state.pop("nse_warned", None)
+    info = {"universe": len(universe), "no_prices": len(universe) - len(stocks), "notes": notes,
+            "holdings": sum(s["own"] is not None for s in stocks.values())}
     build_dashboard(cfg, stocks, dates, info)
 
-    state = json.loads(STATE.read_text()) if STATE.exists() else {}
-    alerts = new_alerts(cfg, stocks, dates, state.get("last_session"), read_log())
+    log = read_log()
+    alerts = new_alerts(cfg, stocks, dates, state.get("last_session"), log) + ownership_alerts(cfg, stocks, log)
+    for a in alerts:
+        a["own"] = stocks[a["symbol"]]["own"]
     passed = [k for k, s in stocks.items() if engine.check_fundamentals(s["metrics"], cfg["fundamental"])[0]]
     passing = len(passed)
     for k in passed:
@@ -144,7 +192,11 @@ def main():
     elif no_accounts > 0.25 * len(universe):
         notify.send("Stock alerts: check ran on incomplete data", " ".join(notes) +
                     " This is normal for the first few days while accounts load; if it continues, Yahoo is limiting access.")
-    STATE.write_text(json.dumps({"last_session": dates[-1]}) + "\n")
+    if nse_error and not state.get("nse_warned") and (today - dt.date.fromisoformat(state["nse_failing_since"])).days >= 5:
+        notify.send("Stock alerts: FII/DII data is not updating", " ".join(notes) + f"\n\n{nse_error}")
+        state["nse_warned"] = True
+    state["last_session"] = dates[-1]
+    STATE.write_text(json.dumps(state) + "\n")
 
 
 def alert_email_args(alerts, as_of, passing, notes):

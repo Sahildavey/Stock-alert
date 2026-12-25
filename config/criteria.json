@@ -17,5 +17,9 @@
   "technical": [
     {"type": "sma_cross", "fast": 50, "slow": 200, "direction": "above", "enabled": true},
     {"type": "rsi_cross", "period": 14, "level": 60, "direction": "above", "enabled": true}
+  ],
+  "ownership": [
+    {"who": "fii", "min_change": 1, "enabled": true},
+    {"who": "dii", "min_change": 1, "enabled": true}
   ]
 }

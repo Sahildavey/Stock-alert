@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT))
 import pandas as pd
 import demo
 import run
-from screener import data, engine, notify
+from screener import data, engine, holdings, notify
 
 CFG = json.loads((ROOT / "config/criteria.json").read_text())
 CR = 1e7
@@ -98,21 +98,26 @@ class DashboardMatchesPython(unittest.TestCase):
                  {"type": "high_breakout", "days": 60, "enabled": True},
                  {"type": "volume_spike", "period": 20, "multiple": 2, "enabled": True}]
         stocks = run.assemble(uni, cache, {}, dates, closes, vols, dt.date(2026, 12, 25))
+        r = random.Random(2)
+        for s in stocks.values():
+            s["own"] = {w + "_chg": round(r.gauss(0, 2), 2) for w in engine.OWNERS} if r.random() > .1 else None
         for s in stocks.values():                          # the page only carries recent volume
             s["vol"] = [None] * (len(dates) - 80) + s["vol"][-80:]
         cfgs = []
         for mode in ("any", "all"):
             for tech in (CFG["technical"], CFG["technical"] + extra):
                 c = json.loads(json.dumps(CFG)); c["settings"]["trigger_mode"] = mode; c["technical"] = tech
+                c["ownership"].append({"who": "both", "min_change": 2, "enabled": mode == "any"})
                 cfgs.append(c)
         py = [{k: [engine.check_fundamentals(s["metrics"], c["fundamental"])[0],
-                   [[d, l] for d, l in engine.find_events(c, dates, s["close"], s["vol"])]]
+                   [[d, l] for d, l in engine.find_events(c, dates, s["close"], s["vol"])],
+                   engine.ownership_hits(c, s["own"])]
                for k, s in stocks.items()} for c in cfgs]
         html = (ROOT / "dashboard/template.html").read_text()
         logic = re.search(r"/\* ---- rule logic.*?/\* ---- end rule logic ---- \*/", html, re.S).group(0)
         js = ("const {D,cfgs}=JSON.parse(require('fs').readFileSync(0));" + logic +
               "console.log(JSON.stringify(cfgs.map(c=>Object.fromEntries(Object.entries(D.stocks).map(([k,s])=>"
-              "[k,[checkF(s.metrics,c.fundamental).ok,findEvents(c,s).map(e=>[e.date,e.labels])]])))))")
+              "[k,[checkF(s.metrics,c.fundamental).ok,findEvents(c,s).map(e=>[e.date,e.labels]),ownHits(c,s.own)]])))))")
         res = subprocess.run(["node", "-e", js], input=json.dumps({"D": {"dates": dates, "stocks": stocks}, "cfgs": cfgs}),
                              capture_output=True, text=True, check=True)
         self.assertEqual(json.loads(res.stdout), py)
@@ -126,9 +131,10 @@ class FullRun(unittest.TestCase):
         self.tmp = Path(tempfile.mkdtemp()); self.sent = []
         self.u, self.c, self.dates, self.cl, self.vo = demo.make()
         (self.tmp / "cache.json").write_text(json.dumps(self.c))
-        for name, f in dict(CACHE="cache.json", LOG="log.csv", STATE="state.json", SITE="site/index.html").items():
+        for name, f in dict(CACHE="cache.json", LOG="log.csv", STATE="state.json", HOLDINGS="hold.json", SITE="site/index.html").items():
             p = mock.patch.object(run, name, self.tmp / f); p.start(); self.addCleanup(p.stop)
-        for target, fn in [(data, dict(fetch_universe=lambda f: self.u, refresh_statements=lambda u, c, t: c,
+        self.own = {}
+        for target, fn in [(holdings, dict(refresh=lambda c, s, t: c.update(stocks=self.own) or "")), (data, dict(fetch_universe=lambda f: self.u, refresh_statements=lambda u, c, t: c,
                                        fetch_prices=lambda u: (self.dates, self.cl, self.vo))),
                            (notify, dict(send=lambda *a: self.sent.append(a)))]:
             for k, v in fn.items():
@@ -142,6 +148,32 @@ class FullRun(unittest.TestCase):
         run.main()
         self.assertEqual(len(self.sent), 1)                # nothing repeated
 
+    def test_fii_buying_alerts_once_a_quarter_and_only_after_the_filter(self):
+        (self.tmp / "state.json").write_text(json.dumps({"last_session": self.dates[-1]}))
+        run.main(); before = len(self.sent)
+        m = {s: engine.compute_metrics(self.u[s], self.c[s]["years"]) for s in self.u}
+        ok = [s for s in m if engine.check_fundamentals(m[s], CFG["fundamental"])[0]]
+        no = [s for s in m if s not in ok]
+        f = lambda a, b: {"2026-09-30": {"filed": "2026-10-15T10:00:00", "fii": a, "dii": 5.0},
+                          "2026-06-30": {"filed": "2026-07-15T10:00:00", "fii": b, "dii": 5.0}}
+        self.own = {ok[0]: f(12.01, 11), ok[1]: f(12, 11), no[0]: f(20, 11)}   # over, exactly 1, fails filter
+        run.main()
+        self.assertEqual(len(self.sent), before + 1)
+        text = self.sent[-1][1]
+        self.assertIn(f"({ok[0]})", text); self.assertIn("FII stake up 1.01 points to 12.01%", text)
+        self.assertNotIn(f"({ok[1]})", text); self.assertNotIn(f"({no[0]})", text)
+        run.main()
+        self.assertEqual(len(self.sent), before + 1)
+
+    def test_nse_failure_does_not_stop_the_run_and_is_reported(self):
+        with mock.patch.object(holdings, "refresh", side_effect=OSError("blocked")):
+            run.main()
+            st = json.loads((self.tmp / "state.json").read_text())
+            self.assertIn("nse_failing_since", st)
+            st["nse_failing_since"] = "2026-01-01"; (self.tmp / "state.json").write_text(json.dumps(st))
+            n = len(self.sent); run.main(); run.main()
+        self.assertEqual([x[0] for x in self.sent[n:]], ["Stock alerts: FII/DII data is not updating"])
+
     def test_failed_email_is_retried(self):
         (self.tmp / "state.json").write_text(json.dumps({"last_session": self.dates[-11]}))
         with mock.patch.object(notify, "send", side_effect=OSError("mail down")):
@@ -152,6 +184,49 @@ class FullRun(unittest.TestCase):
     def test_missing_prices_stop_the_run(self):
         self.cl = dict(list(self.cl.items())[:10])
         with self.assertRaises(RuntimeError): run.main()
+
+
+class Shareholding(unittest.TestCase):
+    @staticmethod
+    def filing(**pct):
+        name = {"fii": "InstitutionsForeign", "dii": "InstitutionsDomestic", "public": "PublicShareholding", "others": "NonInstitutions"}
+        ctx = "".join(f'<x:context id="{k}"><x:scenario><d:explicitMember dimension="a">s:{name[k]}Member</d:explicitMember></x:scenario></x:context>' for k in pct)
+        val = "".join(f'<s:ShareholdingAsAPercentageOfTotalNumberOfShares contextRef="{k}">{v}</s:ShareholdingAsAPercentageOfTotalNumberOfShares>' for k, v in pct.items())
+        return f'<x:xbrl xmlns:x="u:x" xmlns:d="u:d" xmlns:s="u:s">{ctx}{val}</x:xbrl>'.encode()
+
+    def test_parse(self):
+        p = holdings.parse_filing
+        self.assertEqual(p(self.filing(fii=.1896, dii=.2871, others=.2383, public=.715)), {"fii": 18.96, "dii": 28.71})
+        self.assertEqual(p(self.filing(fii=18.96, dii=28.71, public=71.5)), {"fii": 18.96, "dii": 28.71})
+        self.assertEqual(p(self.filing(dii=.1, public=.4)), {"fii": 0.0, "dii": 10.0})
+        self.assertIsNone(p(self.filing(fii=.5, dii=.3, public=.6)))       # does not add up
+        self.assertIsNone(p(self.filing(fii=.5)))
+
+    def test_only_consecutive_quarters_are_compared(self):
+        f = lambda x: {"filed": "2026-10-15T00:00:00", "fii": x, "dii": 1.0}
+        t = dt.date(2026, 12, 25)
+        self.assertEqual(holdings.latest_change({"2026-09-30": f(5), "2026-06-30": f(3.5)}, t)["fii_chg"], 1.5)
+        self.assertIsNone(holdings.latest_change({"2026-09-30": f(5), "2026-03-31": f(3)}, t))
+        self.assertIsNone(holdings.latest_change({"2026-09-30": {"filed": "x", "url": "u"}, "2026-06-30": f(3), "2026-03-31": f(1)}, t))
+        self.assertIsNone(holdings.latest_change({"2026-03-31": f(5), "2025-12-31": f(3)}, t))   # too old
+
+    def test_refresh_uses_revised_filing_and_stops_when_refused(self):
+        row = lambda s, d, b, u: {"symbol": s, "date": d, "broadcastDate": b, "xbrl": f"https://nsearchives.nseindia.in/{u}.xml"}
+        rows = [row("A", "30-SEP-2026", "13-OCT-2026 18:39:57", "old"), row("A", "30-SEP-2026", "20-OCT-2026 09:00:00", "new"),
+                row("A", "30-JUN-2026", "18-JUL-2026 11:21:01", "jun"), row("A", "12-AUG-2026", "13-AUG-2026 11:21:01", "mid"),
+                row("Z", "30-SEP-2026", "13-OCT-2026 18:39:57", "z")]
+        got = []
+        def get(url):
+            got.append(url)
+            return json.dumps(rows).encode() if "api" in url else self.filing(fii=.2 if "new" in url else .1, dii=.1, public=.5)
+        c = {}
+        with mock.patch.object(holdings, "_get", get):
+            self.assertEqual(holdings.refresh(c, ["A"], dt.date(2026, 12, 25)), "")
+        self.assertEqual([u for u in got if "api" not in u], ["https://nsearchives.nseindia.in/new.xml", "https://nsearchives.nseindia.in/jun.xml"])
+        self.assertEqual(holdings.latest_change(c["stocks"]["A"], dt.date(2026, 12, 25))["fii_chg"], 10.0)
+        with mock.patch.object(holdings, "_get", side_effect=OSError("403")):
+            self.assertIn("403", holdings.refresh(c, ["A"], dt.date(2026, 12, 26)))
+        self.assertIn("fii", c["stocks"]["A"]["2026-09-30"])
 
 
 class YahooShapes(unittest.TestCase):

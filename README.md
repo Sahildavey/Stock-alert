@@ -46,6 +46,15 @@ Edit any rule on the dashboard and the results change at once. To use the new ru
 - Growth from a loss or zero is left blank because the percentage has no meaning.
 - Annual accounts are re-read weekly. Market cap, P/E and prices are read every run.
 
+## FII and DII buying (optional signal)
+
+- The stakes come from each company's quarterly shareholding filing on NSE: *Institutions (Foreign)* for FII and *Institutions (Domestic)* for DII. DII includes mutual funds, insurers, banks and pension funds.
+- The change is in percentage points of the company's shares, latest quarter less the quarter before. A move from 17.87% to 18.96% is +1.09 points.
+- It is never required. It sends an alert of its own, once per stock and quarter, for stocks that pass the fundamental filter.
+- Companies file within 21 days of the quarter end, so new figures arrive mostly in January, April, July and October. There is no monthly figure for FII and DII together.
+- A stake can also change through a new share issue, a buyback or reclassification, not only by buying in the market.
+- Companies that file only on BSE have no figures here. A filing whose totals do not add up is ignored.
+
 ## Correct a wrong figure
 
 Add a line to `data/overrides.csv`, for example `TCS,roce,64.2,FY26 annual report`. The metric names are at the top of `screener/engine.py`. A corrected stock is marked **check** on the dashboard. Remove the line when newer accounts are out.
@@ -60,7 +69,8 @@ Add a line to `data/overrides.csv`, for example `TCS,roce,64.2,FY26 annual repor
 
 ## Limits
 
-- Data comes from Yahoo Finance through the unofficial `yfinance` library, for personal use. It can be wrong, late or unavailable, and Yahoo can change it without notice.
+- Shareholding figures come from NSE's website, which can change or refuse automated requests.
+- Prices and accounts come from Yahoo Finance through the unofficial `yfinance` library, for personal use. It can be wrong, late or unavailable, and Yahoo can change it without notice.
 - Alerts are based on closing prices, not live ones.
 - This is a screening tool, not investment advice.
 
