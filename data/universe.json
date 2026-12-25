@@ -27,7 +27,7 @@
 "market_cap_cr": 30714.2131712,
 "name": "3M India Limited",
 "pb": 19.31347,
-"pe": 55.540844,
+"pe": 56.373413,
 "ticker": "3MINDIA.NS"
 },
 "AADHARHFC": {
@@ -42,7 +42,7 @@
 "market_cap_cr": 17681.69472,
 "name": "Aadhar Housing Finance Limited",
 "pb": 2.1506038,
-"pe": 15.089921,
+"pe": 15.106902,
 "ticker": "AADHARHFC.NS"
 },
 "AARTIIND": {
@@ -61,7 +61,7 @@
 "ticker": "AARTIIND.NS"
 },
 "AARTIPHARM": {
-"dividend_yield": 0.34,
+"dividend_yield": 0.33,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 1244.8,
@@ -226,7 +226,7 @@
 "ticker": "ACE.NS"
 },
 "ACI": {
-"dividend_yield": 0.44,
+"dividend_yield": 0.45,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 639.8,
@@ -267,7 +267,7 @@
 "market_cap_cr": 37169.4895104,
 "name": "Acutaas Chemicals Limited",
 "pb": 20.009167,
-"pe": 85.25822,
+"pe": 84.9869,
 "ticker": "ACUTAAS.NS"
 },
 "ADANIENSOL": {
@@ -372,7 +372,7 @@
 "market_cap_cr": 35333.849088,
 "name": "Aegis Vopak Terminals Limited",
 "pb": 7.9510317,
-"pe": 125.05882,
+"pe": 124.57031,
 "ticker": "AEGISVOPAK.NS"
 },
 "AEQUS": {
@@ -402,7 +402,7 @@
 "market_cap_cr": 7028.0863744,
 "name": "Aeroflex Industries Limited",
 "pb": 14.142677,
-"pe": 73.86648,
+"pe": 77.87389,
 "ticker": "AEROFLEX.NS"
 },
 "AETHER": {
@@ -447,7 +447,7 @@
 "market_cap_cr": 21828.026368,
 "name": "Affle 3i Limited",
 "pb": 5.0513015,
-"pe": 43.557915,
+"pe": 43.34665,
 "ticker": "AFFLE.NS"
 },
 "AGARWALEYE": {
@@ -586,7 +586,7 @@
 "ticker": "ALKYLAMINE.NS"
 },
 "ALTIUSINVIT": {
-"dividend_yield": 8.73,
+"dividend_yield": 8.75,
 "exchange": "BSE",
 "fin_currency": "INR",
 "high52": 180.0,
@@ -702,7 +702,7 @@
 "market_cap_cr": 60219.6672512,
 "name": "Anthem Biosciences Limited",
 "pb": 18.359,
-"pe": 98.99907,
+"pe": 98.72458,
 "ticker": "ANTHEM.NS"
 },
 "ANURAS": {
@@ -751,7 +751,7 @@
 "ticker": "APLAPOLLO.NS"
 },
 "APLLTD": {
-"dividend_yield": 1.0,
+"dividend_yield": 1.02,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 1205.0,
@@ -867,7 +867,7 @@
 "market_cap_cr": 29138.1805056,
 "name": "Asahi India Glass Limited",
 "pb": 6.9433055,
-"pe": 51.93094,
+"pe": 53.138073,
 "ticker": "ASAHIINDIA.NS"
 },
 "ASHOKLEY": {
@@ -912,11 +912,11 @@
 "market_cap_cr": 12020.7695872,
 "name": "ASK Automotive Limited",
 "pb": 8.227967,
-"pe": 34.763397,
+"pe": 35.553936,
 "ticker": "ASKAUTOLTD.NS"
 },
 "ASMTEC": {
-"dividend_yield": 0.38,
+"dividend_yield": 0.39,
 "exchange": "BSE",
 "fin_currency": "INR",
 "high52": 7748.8,
@@ -931,7 +931,7 @@
 "ticker": "ASMTEC.BO"
 },
 "ASTERDM": {
-"dividend_yield": 0.35,
+"dividend_yield": 0.34,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 901.3,
@@ -957,7 +957,7 @@
 "market_cap_cr": 30411.2009216,
 "name": "Astral Limited",
 "pb": 7.1812377,
-"pe": 55.246464,
+"pe": 53.54778,
 "ticker": "ASTRAL.NS"
 },
 "ASTRAMICRO": {
@@ -1077,7 +1077,7 @@
 "market_cap_cr": 77294.3904768,
 "name": "AU Small Finance Bank Limited",
 "pb": 3.2726023,
-"pe": 22.87362,
+"pe": 22.835213,
 "ticker": "AUBANK.NS"
 },
 "AUGMONT": {
@@ -1096,7 +1096,7 @@
 "ticker": "AUGMONT.BO"
 },
 "AUROPHARMA": {
-"dividend_yield": 0.72,
+"dividend_yield": 0.73,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 1978.0,
@@ -1141,7 +1141,7 @@
 "ticker": "AVANTIFEED.NS"
 },
 "AVL": {
-"dividend_yield": 0.26,
+"dividend_yield": 0.27,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 705.0,
@@ -1167,7 +1167,7 @@
 "market_cap_cr": 19742.8494336,
 "name": "AWL Agri Business Limited",
 "pb": 1.8134679,
-"pe": 17.30804,
+"pe": 17.152637,
 "ticker": "AWL.NS"
 },
 "AXISBANK": {
@@ -1216,7 +1216,7 @@
 "ticker": "AZAD.NS"
 },
 "BAGMANE": {
-"dividend_yield": 5.74,
+"dividend_yield": 5.75,
 "exchange": "BSE",
 "fin_currency": "INR",
 "high52": 112.0,
@@ -1242,7 +1242,7 @@
 "market_cap_cr": 285148.971008,
 "name": "Bajaj Auto Limited",
 "pb": 7.823459,
-"pe": 22.227217,
+"pe": 22.152304,
 "ticker": "BAJAJ-AUTO.NS"
 },
 "BAJAJFINSV": {
@@ -1396,7 +1396,7 @@
 "ticker": "BANCOINDIA.NS"
 },
 "BANDHANBNK": {
-"dividend_yield": 0.99,
+"dividend_yield": 0.98,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 220.76,
@@ -1422,7 +1422,7 @@
 "market_cap_cr": 152296.620032,
 "name": "Bank of Baroda Limited",
 "pb": 0.871227,
-"pe": 7.7033744,
+"pe": 7.6973343,
 "ticker": "BANKBARODA.NS"
 },
 "BANKINDIA": {
@@ -1437,7 +1437,7 @@
 "market_cap_cr": 73844.2674176,
 "name": "Bank of India",
 "pb": 0.784997,
-"pe": 5.996303,
+"pe": 5.9024744,
 "ticker": "BANKINDIA.NS"
 },
 "BASF": {
@@ -1482,11 +1482,11 @@
 "market_cap_cr": 15461.4284288,
 "name": "Bayer CropScience Limited",
 "pb": 4.855642,
-"pe": 20.580881,
+"pe": 20.737192,
 "ticker": "BAYERCROP.NS"
 },
 "BBOX": {
-"dividend_yield": 0.09,
+"dividend_yield": 0.1,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 1165.0,
@@ -1512,7 +1512,7 @@
 "market_cap_cr": 8389.373952,
 "name": "The Bombay Burmah Trading Corporation Limited",
 "pb": 1.0916708,
-"pe": 6.4534135,
+"pe": 6.4700823,
 "ticker": "BBTC.NS"
 },
 "BDL": {
@@ -1572,11 +1572,11 @@
 "market_cap_cr": 28496.166912,
 "name": "Belrise Industries Limited",
 "pb": 3.9982631,
-"pe": 49.938984,
+"pe": 48.222588,
 "ticker": "BELRISE.NS"
 },
 "BEML": {
-"dividend_yield": 0.7,
+"dividend_yield": 0.72,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 2607.0,
@@ -1602,7 +1602,7 @@
 "market_cap_cr": 5729.318912,
 "name": "Bengal & Assam Company Limited",
 "pb": 0.5233591,
-"pe": 8.756733,
+"pe": 8.637349,
 "ticker": "BENGALASM.NS"
 },
 "BERGEPAINT": {
@@ -1617,7 +1617,7 @@
 "market_cap_cr": 49578.442752,
 "name": "Berger Paints India Limited",
 "pb": 7.0047116,
-"pe": 39.33395,
+"pe": 40.379868,
 "ticker": "BERGEPAINT.NS"
 },
 "BHARATCOAL": {
@@ -1651,7 +1651,7 @@
 "ticker": "BHARATFORG.NS"
 },
 "BHARTIARTL": {
-"dividend_yield": 1.21,
+"dividend_yield": 1.24,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 2172.9,
@@ -1707,7 +1707,7 @@
 "market_cap_cr": 11755.7764096,
 "name": "Bikaji Foods International Limited",
 "pb": 6.89313,
-"pe": 47.16801,
+"pe": 46.65174,
 "ticker": "BIKAJI.NS"
 },
 "BIOCON": {
@@ -1722,7 +1722,7 @@
 "market_cap_cr": 68605.5161856,
 "name": "Biocon Limited",
 "pb": 1.986127,
-"pe": 143.4589,
+"pe": 140.57047,
 "ticker": "BIOCON.NS"
 },
 "BIRET": {
@@ -1812,7 +1812,7 @@
 "market_cap_cr": 10784.58368,
 "name": "Blue Dart Express Limited",
 "pb": 5.746744,
-"pe": 34.83903,
+"pe": 35.867268,
 "ticker": "BLUEDART.NS"
 },
 "BLUEJET": {
@@ -1827,7 +1827,7 @@
 "market_cap_cr": 8379.2470016,
 "name": "Blue Jet Healthcare Limited",
 "pb": 3.9457777,
-"pe": 30.304266,
+"pe": 30.13412,
 "ticker": "BLUEJET.NS"
 },
 "BLUESTARCO": {
@@ -1891,7 +1891,7 @@
 "ticker": "BORORENEW.NS"
 },
 "BOSCHLTD": {
-"dividend_yield": 0.41,
+"dividend_yield": 0.47,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 3275.0,
@@ -1932,7 +1932,7 @@
 "market_cap_cr": 17725.2941824,
 "name": "Brigade Enterprises Limited",
 "pb": 2.475595,
-"pe": 24.986208,
+"pe": 24.435701,
 "ticker": "BRIGADE.NS"
 },
 "BRITANNIA": {
@@ -1951,7 +1951,7 @@
 "ticker": "BRITANNIA.NS"
 },
 "BSE": {
-"dividend_yield": 0.23,
+"dividend_yield": 0.24,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 4446.8,
@@ -1977,11 +1977,11 @@
 "market_cap_cr": 7417.6380928,
 "name": "Birlasoft Limited",
 "pb": 1.7112241,
-"pe": 12.073282,
+"pe": 12.139588,
 "ticker": "BSOFT.NS"
 },
 "CAMPUS": {
-"dividend_yield": 0.69,
+"dividend_yield": 0.68,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 284.75,
@@ -1992,7 +1992,7 @@
 "market_cap_cr": 6730.67008,
 "name": "Campus Activewear Limited",
 "pb": 7.4183764,
-"pe": 42.17816,
+"pe": 42.58607,
 "ticker": "CAMPUS.NS"
 },
 "CAMS": {
@@ -2007,7 +2007,7 @@
 "market_cap_cr": 17915.3895424,
 "name": "Computer Age Management Services Limited",
 "pb": 12.40146,
-"pe": 34.473686,
+"pe": 35.094982,
 "ticker": "CAMS.NS"
 },
 "CANBK": {
@@ -2022,7 +2022,7 @@
 "market_cap_cr": 112240.2435072,
 "name": "Canara Bank",
 "pb": 0.8771781,
-"pe": 5.3313227,
+"pe": 5.506898,
 "ticker": "CANBK.NS"
 },
 "CANFINHOME": {
@@ -2037,7 +2037,7 @@
 "market_cap_cr": 10064.4896768,
 "name": "Can Fin Homes Limited",
 "pb": 1.5686383,
-"pe": 8.803284,
+"pe": 8.729068,
 "ticker": "CANFINHOME.NS"
 },
 "CANHLIFE": {
@@ -2082,7 +2082,7 @@
 "market_cap_cr": 14928.6977536,
 "name": "Caplin Point Laboratories Limited",
 "pb": 3.8984344,
-"pe": 21.434029,
+"pe": 21.725664,
 "ticker": "CAPLIPOINT.NS"
 },
 "CARBORUNIV": {
@@ -2146,7 +2146,7 @@
 "ticker": "CASTROLIND.NS"
 },
 "CCL": {
-"dividend_yield": 0.61,
+"dividend_yield": 0.62,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 1242.2,
@@ -2172,7 +2172,7 @@
 "market_cap_cr": 28591.2006656,
 "name": "Central Depository Services (India) Limited",
 "pb": 14.411225,
-"pe": 57.118996,
+"pe": 56.622517,
 "ticker": "CDSL.NS"
 },
 "CEATLTD": {
@@ -2187,7 +2187,7 @@
 "market_cap_cr": 14221.6216576,
 "name": "CEAT Limited",
 "pb": 2.8660023,
-"pe": 27.866508,
+"pe": 27.585424,
 "ticker": "CEATLTD.NS"
 },
 "CEIGALL": {
@@ -2236,7 +2236,7 @@
 "ticker": "CEMPRO.NS"
 },
 "CENTRALBK": {
-"dividend_yield": 2.52,
+"dividend_yield": 2.51,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 40.92,
@@ -2277,11 +2277,11 @@
 "market_cap_cr": 13081.5451136,
 "name": "Century Plyboards (India) Limited",
 "pb": 4.729507,
-"pe": 39.331997,
+"pe": 40.55096,
 "ticker": "CENTURYPLY.NS"
 },
 "CERA": {
-"dividend_yield": 1.63,
+"dividend_yield": 1.61,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 6740.0,
@@ -2296,7 +2296,7 @@
 "ticker": "CERA.NS"
 },
 "CESC": {
-"dividend_yield": 4.65,
+"dividend_yield": 4.71,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 204.5,
@@ -2307,7 +2307,7 @@
 "market_cap_cr": 16869.2088832,
 "name": "CESC Limited",
 "pb": 1.3492224,
-"pe": 10.923606,
+"pe": 10.886229,
 "ticker": "CESC.NS"
 },
 "CGCL": {
@@ -2322,7 +2322,7 @@
 "market_cap_cr": 24252.08832,
 "name": "Capri Global Capital Limited",
 "pb": 2.6115751,
-"pe": 16.635874,
+"pe": 15.924835,
 "ticker": "CGCL.NS"
 },
 "CGPOWER": {
@@ -2341,7 +2341,7 @@
 "ticker": "CGPOWER.NS"
 },
 "CHALET": {
-"dividend_yield": 0.21,
+"dividend_yield": 0.22,
 "exchange": "BSE",
 "fin_currency": "INR",
 "high52": 945.0,
@@ -2352,7 +2352,7 @@
 "market_cap_cr": 20270.096384,
 "name": "Chalet Hotels Limited",
 "pb": 5.0903854,
-"pe": 34.02941,
+"pe": 34.40892,
 "ticker": "CHALET.BO"
 },
 "CHAMBLFERT": {
@@ -2446,7 +2446,7 @@
 "ticker": "CHOLAHLDNG.NS"
 },
 "CIEINDIA": {
-"dividend_yield": 1.85,
+"dividend_yield": 1.82,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 526.0,
@@ -2472,7 +2472,7 @@
 "market_cap_cr": 124140.6767104,
 "name": "Cipla Limited",
 "pb": 3.5071542,
-"pe": 43.653408,
+"pe": 42.873882,
 "ticker": "CIPLA.NS"
 },
 "CITIUSINVT": {
@@ -2491,7 +2491,7 @@
 "ticker": "CITIUSINVT.BO"
 },
 "CLEAN": {
-"dividend_yield": 0.99,
+"dividend_yield": 0.96,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 899.6,
@@ -2536,7 +2536,7 @@
 "ticker": "CMPDI.BO"
 },
 "COALINDIA": {
-"dividend_yield": 10.72,
+"dividend_yield": 10.71,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 491.25,
@@ -2551,7 +2551,7 @@
 "ticker": "COALINDIA.NS"
 },
 "COCHINSHIP": {
-"dividend_yield": 1.11,
+"dividend_yield": 1.13,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 1842.8,
@@ -2626,7 +2626,7 @@
 "ticker": "CONCOR.NS"
 },
 "CONCORDBIO": {
-"dividend_yield": 0.68,
+"dividend_yield": 0.67,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 807.5,
@@ -2697,7 +2697,7 @@
 "market_cap_cr": 53900.9581056,
 "name": "Aditya Infotech Limited",
 "pb": 14.180455,
-"pe": 88.17579,
+"pe": 87.386635,
 "ticker": "CPPLUS.NS"
 },
 "CRAFTSMAN": {
@@ -2712,7 +2712,7 @@
 "market_cap_cr": 34675.5465216,
 "name": "Craftsman Automation Limited",
 "pb": 6.2920666,
-"pe": 61.7484,
+"pe": 61.849224,
 "ticker": "CRAFTSMAN.NS"
 },
 "CREDITACC": {
@@ -2727,7 +2727,7 @@
 "market_cap_cr": 13883.6688896,
 "name": "CreditAccess Grameen Limited",
 "pb": 1.5577763,
-"pe": 8.626631,
+"pe": 8.786772,
 "ticker": "CREDITACC.NS"
 },
 "CRISIL": {
@@ -2746,7 +2746,7 @@
 "ticker": "CRISIL.NS"
 },
 "CROMPTON": {
-"dividend_yield": 1.37,
+"dividend_yield": 1.39,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 310.5,
@@ -2776,7 +2776,7 @@
 "ticker": "CUB.NS"
 },
 "CUBEINVIT": {
-"dividend_yield": 9.85,
+"dividend_yield": 9.7,
 "exchange": "BSE",
 "fin_currency": "INR",
 "high52": 162.0,
@@ -2802,7 +2802,7 @@
 "market_cap_cr": 116970.094592,
 "name": "Cummins India Limited",
 "pb": 14.090937,
-"pe": 52.230476,
+"pe": 51.941166,
 "ticker": "CUMMINSIND.NS"
 },
 "CUPID": {
@@ -2821,7 +2821,7 @@
 "ticker": "CUPID.NS"
 },
 "CYIENT": {
-"dividend_yield": 1.58,
+"dividend_yield": 1.63,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 1543.0,
@@ -2851,7 +2851,7 @@
 "ticker": "CYIENTDLM.NS"
 },
 "DABUR": {
-"dividend_yield": 2.33,
+"dividend_yield": 2.37,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 534.0,
@@ -2859,7 +2859,7 @@
 "last_time": 1798106887.0,
 "last_volume": 1389782.0,
 "low52": 354.3,
-"market_cap_cr": 67467.6932608,
+"market_cap_cr": 67480.7611392,
 "name": "Dabur India Limited",
 "pb": 5.8693705,
 "pe": 33.388935,
@@ -2956,7 +2956,7 @@
 "ticker": "DEEPAKFERT.NS"
 },
 "DEEPAKNTR": {
-"dividend_yield": 0.47,
+"dividend_yield": 0.48,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 1897.9,
@@ -3012,7 +3012,7 @@
 "market_cap_cr": 39179.4622464,
 "name": "Dhoot Transmission Limited",
 "pb": 9.328953,
-"pe": 87.79358,
+"pe": 90.49173,
 "ticker": "DHOOTTRANS.NS"
 },
 "DIACABS": {
@@ -3061,7 +3061,7 @@
 "ticker": "DIXON.NS"
 },
 "DLF": {
-"dividend_yield": 1.01,
+"dividend_yield": 1.03,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 816.0,
@@ -3121,7 +3121,7 @@
 "ticker": "DOMS.NS"
 },
 "DRREDDY": {
-"dividend_yield": 0.59,
+"dividend_yield": 0.6,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 1452.3,
@@ -3222,7 +3222,7 @@
 "market_cap_cr": 228835.4328576,
 "name": "Eicher Motors Limited",
 "pb": 8.820983,
-"pe": 38.015965,
+"pe": 38.33065,
 "ticker": "EICHERMOT.NS"
 },
 "EIDPARRY": {
@@ -3252,7 +3252,7 @@
 "market_cap_cr": 21743.9125504,
 "name": "EIH Limited",
 "pb": 4.0047917,
-"pe": 29.416245,
+"pe": 29.317034,
 "ticker": "EIHOTEL.NS"
 },
 "ELANTAS": {
@@ -3271,7 +3271,7 @@
 "ticker": "ELANTAS.NS"
 },
 "ELECON": {
-"dividend_yield": 0.48,
+"dividend_yield": 0.49,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 579.0,
@@ -3301,7 +3301,7 @@
 "ticker": "ELGIEQUIP.NS"
 },
 "EMAMILTD": {
-"dividend_yield": 2.7,
+"dividend_yield": 2.77,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 540.0,
@@ -3357,7 +3357,7 @@
 "market_cap_cr": 42420.7187968,
 "name": "Emcure Pharmaceuticals Limited",
 "pb": 7.9371333,
-"pe": 38.79403,
+"pe": 37.931793,
 "ticker": "EMCURE.NS"
 },
 "EMMVEE": {
@@ -3402,7 +3402,7 @@
 "market_cap_cr": 40183.1559168,
 "name": "Endurance Technologies Limited",
 "pb": 5.562435,
-"pe": 38.787506,
+"pe": 39.51722,
 "ticker": "ENDURANCE.NS"
 },
 "ENERGY": {
@@ -3411,7 +3411,7 @@
 "fin_currency": "INR",
 "high52": 10981.6,
 "last_price": 11026.8,
-"last_time": 1797588746.0,
+"last_time": 1798106394.0,
 "last_volume": 109014.0,
 "low52": 32.35,
 "market_cap_cr": null,
@@ -3421,7 +3421,7 @@
 "ticker": "ENERGY.BO"
 },
 "ENGINERSIN": {
-"dividend_yield": 1.69,
+"dividend_yield": 1.65,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 342.8,
@@ -3507,11 +3507,11 @@
 "market_cap_cr": 18219.1489024,
 "name": "Eris Lifesciences Limited",
 "pb": 4.3926344,
-"pe": 25.161907,
+"pe": 25.5387,
 "ticker": "ERIS.NS"
 },
 "ESABINDIA": {
-"dividend_yield": 1.89,
+"dividend_yield": 1.91,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 7319.5,
@@ -3627,7 +3627,7 @@
 "market_cap_cr": 34828.7500288,
 "name": "Exide Industries Limited",
 "pb": 2.5119545,
-"pe": 32.623405,
+"pe": 33.285946,
 "ticker": "EXIDEIND.NS"
 },
 "FACT": {
@@ -3687,11 +3687,11 @@
 "market_cap_cr": 84284.8600064,
 "name": "The Federal Bank Limited",
 "pb": 1.9697748,
-"pe": 16.655273,
+"pe": 16.639025,
 "ticker": "FEDERALBNK.NS"
 },
 "FIEMIND": {
-"dividend_yield": 1.94,
+"dividend_yield": 1.96,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 2674.8,
@@ -3747,7 +3747,7 @@
 "market_cap_cr": 8083.836928,
 "name": "Finolex Industries Limited",
 "pb": 1.0702446,
-"pe": 13.450618,
+"pe": 13.313646,
 "ticker": "FINPIPE.NS"
 },
 "FIRSTCRY": {
@@ -3766,7 +3766,7 @@
 "ticker": "FIRSTCRY.NS"
 },
 "FIVESTAR": {
-"dividend_yield": 0.58,
+"dividend_yield": 0.57,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 575.6,
@@ -3807,7 +3807,7 @@
 "market_cap_cr": 34950.0342272,
 "name": "Force Motors Limited",
 "pb": 7.536111,
-"pe": 29.032223,
+"pe": 29.245731,
 "ticker": "FORCEMOT.NS"
 },
 "FORTIS": {
@@ -3852,11 +3852,11 @@
 "market_cap_cr": 20265.2991488,
 "name": "Firstsource Solutions Limited",
 "pb": 4.148725,
-"pe": 27.789373,
+"pe": 28.492218,
 "ticker": "FSL.NS"
 },
 "GABRIEL": {
-"dividend_yield": 0.36,
+"dividend_yield": 0.37,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 1690.0,
@@ -3991,7 +3991,7 @@
 "ticker": "GICRE.NS"
 },
 "GILLETTE": {
-"dividend_yield": 2.44,
+"dividend_yield": 2.45,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 8925.0,
@@ -4047,11 +4047,11 @@
 "market_cap_cr": 92930.9392896,
 "name": "Glenmark Pharmaceuticals Limited",
 "pb": 8.288195,
-"pe": 64.755165,
+"pe": 64.0498,
 "ticker": "GLENMARK.NS"
 },
 "GMDCLTD": {
-"dividend_yield": 2.21,
+"dividend_yield": 2.06,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 771.9,
@@ -4137,7 +4137,7 @@
 "market_cap_cr": 25298.9652992,
 "name": "Godfrey Phillips India Limited",
 "pb": 4.1475635,
-"pe": 20.064325,
+"pe": 20.199251,
 "ticker": "GODFRYPHLP.NS"
 },
 "GODIGIT": {
@@ -4152,11 +4152,11 @@
 "market_cap_cr": 23258.1840896,
 "name": "Go Digit General Insurance Limited",
 "pb": 2.856526,
-"pe": 29.47245,
+"pe": 28.79725,
 "ticker": "GODIGIT.NS"
 },
 "GODREJAGRO": {
-"dividend_yield": 1.88,
+"dividend_yield": 1.91,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 698.4,
@@ -4171,7 +4171,7 @@
 "ticker": "GODREJAGRO.NS"
 },
 "GODREJCP": {
-"dividend_yield": 2.3,
+"dividend_yield": 2.36,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 1273.9,
@@ -4227,7 +4227,7 @@
 "market_cap_cr": 6847.0546432,
 "name": "Gokaldas Exports Limited",
 "pb": 2.9810727,
-"pe": 52.087513,
+"pe": 51.770084,
 "ticker": "GOKEX.NS"
 },
 "GOKULAGRO": {
@@ -4242,11 +4242,11 @@
 "market_cap_cr": 5436.6777344,
 "name": "Gokul Agro Resources Limited",
 "pb": 3.2140117,
-"pe": 11.682942,
+"pe": 11.653384,
 "ticker": "GOKULAGRO.NS"
 },
 "GOODLUCK": {
-"dividend_yield": 0.39,
+"dividend_yield": 0.38,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 615.0,
@@ -4276,7 +4276,7 @@
 "ticker": "GPIL.NS"
 },
 "GPPL": {
-"dividend_yield": 3.78,
+"dividend_yield": 3.77,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 200.09,
@@ -4317,7 +4317,7 @@
 "market_cap_cr": 15308.6541824,
 "name": "Graphite India Limited",
 "pb": 2.566332,
-"pe": 66.741905,
+"pe": 65.844536,
 "ticker": "GRAPHITE.NS"
 },
 "GRASIM": {
@@ -4336,7 +4336,7 @@
 "ticker": "GRASIM.NS"
 },
 "GRAVITA": {
-"dividend_yield": 0.57,
+"dividend_yield": 0.56,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 1913.6,
@@ -4512,7 +4512,7 @@
 "market_cap_cr": 103647.6350464,
 "name": "GE Vernova T&D India Limited",
 "pb": 31.474024,
-"pe": 73.01588,
+"pe": 71.82399,
 "ticker": "GVT&D.NS"
 },
 "HAL": {
@@ -4527,7 +4527,7 @@
 "market_cap_cr": 379730.4213504,
 "name": "Hindustan Aeronautics Limited",
 "pb": 8.631396,
-"pe": 39.94934,
+"pe": 39.606586,
 "ticker": "HAL.NS"
 },
 "HAPPYFORGE": {
@@ -4561,7 +4561,7 @@
 "ticker": "HATSUN.NS"
 },
 "HAVELLS": {
-"dividend_yield": 1.16,
+"dividend_yield": 1.18,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 1514.7,
@@ -4587,7 +4587,7 @@
 "market_cap_cr": 20128.5107712,
 "name": "HBL Engineering Limited",
 "pb": 8.083872,
-"pe": 34.995182,
+"pe": 34.31711,
 "ticker": "HBLENGINE.NS"
 },
 "HCG": {
@@ -4621,7 +4621,7 @@
 "ticker": "HCLTECH.NS"
 },
 "HDBFS": {
-"dividend_yield": 0.8,
+"dividend_yield": 0.81,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 788.95,
@@ -4636,7 +4636,7 @@
 "ticker": "HDBFS.NS"
 },
 "HDFCAMC": {
-"dividend_yield": 2.02,
+"dividend_yield": 2.06,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 2901.5,
@@ -4722,11 +4722,11 @@
 "market_cap_cr": 11070.1568,
 "name": "HEG LIMITED",
 "pb": 0.00061471283,
-"pe": 18.3568,
+"pe": 18.228474,
 "ticker": "HEGRAPHITE.NS"
 },
 "HEROMOTOCO": {
-"dividend_yield": 3.52,
+"dividend_yield": 3.54,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 6049.0,
@@ -4741,7 +4741,7 @@
 "ticker": "HEROMOTOCO.NS"
 },
 "HEXT": {
-"dividend_yield": 3.78,
+"dividend_yield": 3.82,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 769.9,
@@ -4801,7 +4801,7 @@
 "ticker": "HINDCOPPER.NS"
 },
 "HINDPETRO": {
-"dividend_yield": 4.92,
+"dividend_yield": 4.9,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 508.45,
@@ -4861,7 +4861,7 @@
 "ticker": "HNDFDS.NS"
 },
 "HOMEFIRST": {
-"dividend_yield": 0.57,
+"dividend_yield": 0.54,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 1317.7,
@@ -4936,7 +4936,7 @@
 "ticker": "HSCL.NS"
 },
 "HUDCO": {
-"dividend_yield": 3.67,
+"dividend_yield": 3.69,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 235.5,
@@ -5022,7 +5022,7 @@
 "market_cap_cr": 83071.762432,
 "name": "ICICI Lombard General Insurance Company Limited",
 "pb": 3.9758172,
-"pe": 32.6942,
+"pe": 32.655666,
 "ticker": "ICICIGI.NS"
 },
 "ICICILIFE": {
@@ -5052,7 +5052,7 @@
 "market_cap_cr": 13504.3342336,
 "name": "Indo Count Industries Limited",
 "pb": 5.2964153,
-"pe": 55.434956,
+"pe": 55.389923,
 "ticker": "ICIL.NS"
 },
 "IDBI": {
@@ -5082,7 +5082,7 @@
 "market_cap_cr": 117335.5102208,
 "name": "Vodafone Idea Limited",
 "pb": -2.6557136,
-"pe": 3.185294,
+"pe": 3.175953,
 "ticker": "IDEA.NS"
 },
 "IDFCFIRSTB": {
@@ -5101,7 +5101,7 @@
 "ticker": "IDFCFIRSTB.NS"
 },
 "IEX": {
-"dividend_yield": 3.72,
+"dividend_yield": 3.73,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 160.27,
@@ -5131,7 +5131,7 @@
 "ticker": "IFCI.NS"
 },
 "IGIL": {
-"dividend_yield": 1.07,
+"dividend_yield": 1.1,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 507.35,
@@ -5146,7 +5146,7 @@
 "ticker": "IGIL.NS"
 },
 "IGL": {
-"dividend_yield": 3.24,
+"dividend_yield": 3.26,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 199.2,
@@ -5157,11 +5157,11 @@
 "market_cap_cr": 20427.4221056,
 "name": "Indraprastha Gas Limited",
 "pb": 2.042356,
-"pe": 20.550705,
+"pe": 20.321728,
 "ticker": "IGL.NS"
 },
 "IIFL": {
-"dividend_yield": 0.85,
+"dividend_yield": 0.84,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 705.0,
@@ -5187,7 +5187,7 @@
 "market_cap_cr": 12021.80096,
 "name": "IIFL Capital Services Limited",
 "pb": 2.9034698,
-"pe": 17.479673,
+"pe": 17.329391,
 "ticker": "IIFLCAPS.NS"
 },
 "IKS": {
@@ -5247,7 +5247,7 @@
 "market_cap_cr": 17010.23744,
 "name": "Indegene Limited",
 "pb": 5.0562444,
-"pe": 40.46705,
+"pe": 41.53824,
 "ticker": "INDGN.NS"
 },
 "INDHOTEL": {
@@ -5292,7 +5292,7 @@
 "market_cap_cr": 8695.9874048,
 "name": "IndiaMART InterMESH Limited",
 "pb": 3.754128,
-"pe": 17.527273,
+"pe": 17.386078,
 "ticker": "INDIAMART.NS"
 },
 "INDIANB": {
@@ -5367,7 +5367,7 @@
 "market_cap_cr": 15615.393792,
 "name": "Indigrid Infrastructure Trust",
 "pb": 2.7830973,
-"pe": 25.454967,
+"pe": 25.415503,
 "ticker": "INDIGRID.BO"
 },
 "INDOMIM": {
@@ -5401,7 +5401,7 @@
 "ticker": "INDUSINDBK.NS"
 },
 "INDUSINVIT": {
-"dividend_yield": 10.97,
+"dividend_yield": 10.84,
 "exchange": "BSE",
 "fin_currency": "INR",
 "high52": 138.99,
@@ -5416,7 +5416,7 @@
 "ticker": "INDUSINVIT.BO"
 },
 "INDUSTOWER": {
-"dividend_yield": 3.77,
+"dividend_yield": 3.87,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 481.5,
@@ -5487,7 +5487,7 @@
 "market_cap_cr": 5111.5978752,
 "name": "Inox Green Energy Services Limited",
 "pb": 2.3386896,
-"pe": 33.74515,
+"pe": 35.310143,
 "ticker": "INOXGREEN.NS"
 },
 "INOXINDIA": {
@@ -5536,7 +5536,7 @@
 "ticker": "INTEGRIS.BO"
 },
 "INTELLECT": {
-"dividend_yield": 0.8,
+"dividend_yield": 0.83,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 1018.0,
@@ -5671,7 +5671,7 @@
 "ticker": "IRCTC.NS"
 },
 "IREDA": {
-"dividend_yield": 1.28,
+"dividend_yield": 1.3,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 149.48,
@@ -5697,7 +5697,7 @@
 "market_cap_cr": 100679.7717504,
 "name": "Indian Railway Finance Corporation Limited",
 "pb": 1.6605953,
-"pe": 13.611308,
+"pe": 13.6595745,
 "ticker": "IRFC.NS"
 },
 "ISGEC": {
@@ -5712,7 +5712,7 @@
 "market_cap_cr": 7227.9506944,
 "name": "Isgec Heavy Engineering Limited",
 "pb": 2.6114655,
-"pe": 30.613516,
+"pe": 30.680399,
 "ticker": "ISGEC.NS"
 },
 "ITC": {
@@ -5779,7 +5779,7 @@
 "dividend_yield": 0.0,
 "exchange": "NSE",
 "fin_currency": "INR",
-"high52": 264.15,
+"high52": 263.7,
 "last_price": 153.87,
 "last_time": 1798106401.0,
 "last_volume": 721275.0,
@@ -5832,7 +5832,7 @@
 "market_cap_cr": 10041.9977216,
 "name": "Jain Resource Recycling Limited",
 "pb": 5.8497167,
-"pe": 27.170868,
+"pe": 28.197676,
 "ticker": "JAINREC.NS"
 },
 "JAYNECOIND": {
@@ -5941,7 +5941,7 @@
 "ticker": "JKLAKSHMI.NS"
 },
 "JKPAPER": {
-"dividend_yield": 1.15,
+"dividend_yield": 1.1,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 442.0,
@@ -5967,7 +5967,7 @@
 "market_cap_cr": 9686.5271808,
 "name": "JK Tyre & Industries Limited",
 "pb": 1.5747147,
-"pe": 19.101763,
+"pe": 19.343695,
 "ticker": "JKTYRE.NS"
 },
 "JLHL": {
@@ -5986,7 +5986,7 @@
 "ticker": "JLHL.NS"
 },
 "JMFINANCIL": {
-"dividend_yield": 3.17,
+"dividend_yield": 3.18,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 151.9,
@@ -6012,7 +6012,7 @@
 "market_cap_cr": 14366.9673984,
 "name": "Juniper Green Energy Limited",
 "pb": 2.5972142,
-"pe": 132.18324,
+"pe": 133.58202,
 "ticker": "JNPR.NS"
 },
 "JOJO": {
@@ -6042,7 +6042,7 @@
 "market_cap_cr": 1254177.9509248,
 "name": "Jio Platforms Limited",
 "pb": 3.4572659,
-"pe": 39.49826,
+"pe": 39.532658,
 "ticker": "JPL.NS"
 },
 "JPPOWER": {
@@ -6076,7 +6076,7 @@
 "ticker": "JSL.NS"
 },
 "JSWCEMENT": {
-"dividend_yield": 0.4,
+"dividend_yield": 0.41,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 143.4,
@@ -6102,11 +6102,11 @@
 "market_cap_cr": 11464.773632,
 "name": "JSW Dulux Limited",
 "pb": 0.49339816,
-"pe": 32.358612,
+"pe": 32.6524,
 "ticker": "JSWDULUX.NS"
 },
 "JSWENERGY": {
-"dividend_yield": 0.41,
+"dividend_yield": 0.42,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 617.35,
@@ -6192,7 +6192,7 @@
 "market_cap_cr": 10449.9265536,
 "name": "Jubilant Ingrevia Limited",
 "pb": 3.1480048,
-"pe": 26.089012,
+"pe": 29.97285,
 "ticker": "JUBLINGREA.NS"
 },
 "JUBLPHARMA": {
@@ -6241,7 +6241,7 @@
 "ticker": "JWL.NS"
 },
 "JYOTHYLAB": {
-"dividend_yield": 1.68,
+"dividend_yield": 1.72,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 287.45,
@@ -6271,7 +6271,7 @@
 "ticker": "JYOTICNC.NS"
 },
 "KAJARIACER": {
-"dividend_yield": 1.6,
+"dividend_yield": 1.61,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 1275.0,
@@ -6297,7 +6297,7 @@
 "market_cap_cr": 74082.8577792,
 "name": "Kalyan Jewellers India Limited",
 "pb": 11.147546,
-"pe": 46.21778,
+"pe": 46.307297,
 "ticker": "KALYANKJIL.NS"
 },
 "KAMAHOLD": {
@@ -6342,7 +6342,7 @@
 "market_cap_cr": 14458.6866688,
 "name": "Kansai Nerolac Paints Limited",
 "pb": 2.0984235,
-"pe": 23.64418,
+"pe": 23.27474,
 "ticker": "KANSAINER.NS"
 },
 "KARAMTARA": {
@@ -6406,7 +6406,7 @@
 "ticker": "KDDL.NS"
 },
 "KEC": {
-"dividend_yield": 1.75,
+"dividend_yield": 1.78,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 759.0,
@@ -6417,7 +6417,7 @@
 "market_cap_cr": 8248.2069504,
 "name": "KEC International Limited",
 "pb": 1.3507034,
-"pe": 19.78608,
+"pe": 19.511965,
 "ticker": "KEC.NS"
 },
 "KEI": {
@@ -6447,11 +6447,11 @@
 "market_cap_cr": 7166.8842496,
 "name": "Kennametal India Limited",
 "pb": 8.395078,
-"pe": 26.421164,
+"pe": 26.33581,
 "ticker": "KENNAMET.NS"
 },
 "KFINTECH": {
-"dividend_yield": 1.21,
+"dividend_yield": 1.24,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 1108.0,
@@ -6507,7 +6507,7 @@
 "market_cap_cr": 19706.3294976,
 "name": "KIOCL Limited",
 "pb": 11.407212,
-"pe": 324.25,
+"pe": 344.9468,
 "ticker": "KIOCL.NS"
 },
 "KIRLFER": {
@@ -6522,7 +6522,7 @@
 "market_cap_cr": 5786.6358784,
 "name": "Kirloskar Ferrous Industries Limited",
 "pb": 1.4529096,
-"pe": 16.389797,
+"pe": 16.252901,
 "ticker": "KIRLFER.NS"
 },
 "KIRLOSBROS": {
@@ -6627,7 +6627,7 @@
 "market_cap_cr": 8089.6139264,
 "name": "Kovai Medical Center and Hospital Limited",
 "pb": 5.571822,
-"pe": 29.937235,
+"pe": 29.876743,
 "ticker": "KOVAI.NS"
 },
 "KPIGREEN": {
@@ -6642,7 +6642,7 @@
 "market_cap_cr": 5853.9753472,
 "name": "KPI Green Energy Limited",
 "pb": 1.7211046,
-"pe": 13.013857,
+"pe": 12.954023,
 "ticker": "KPIGREEN.NS"
 },
 "KPIL": {
@@ -6672,7 +6672,7 @@
 "market_cap_cr": 14918.0530688,
 "name": "KPIT Technologies Limited",
 "pb": 4.0466695,
-"pe": 28.102564,
+"pe": 27.859684,
 "ticker": "KPITTECH.NS"
 },
 "KPRMILL": {
@@ -6736,7 +6736,7 @@
 "ticker": "KRN.NS"
 },
 "KRT": {
-"dividend_yield": 6.19,
+"dividend_yield": 6.18,
 "exchange": "BSE",
 "fin_currency": "INR",
 "high52": 128.0,
@@ -6777,11 +6777,11 @@
 "market_cap_cr": 7934.2444544,
 "name": "KSH International Limited",
 "pb": 8.819163,
-"pe": 50.909092,
+"pe": 52.531418,
 "ticker": "KSHINTL.NS"
 },
 "KTKBANK": {
-"dividend_yield": 1.81,
+"dividend_yield": 1.84,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 370.8,
@@ -6867,7 +6867,7 @@
 "market_cap_cr": 32458.9453312,
 "name": "Dr. Lal PathLabs Limited",
 "pb": 11.810946,
-"pe": 55.717564,
+"pe": 55.669632,
 "ticker": "LALPATHLAB.NS"
 },
 "LAURUSLABS": {
@@ -6882,7 +6882,7 @@
 "market_cap_cr": 157555.032064,
 "name": "Laurus Labs Limited",
 "pb": 25.99927,
-"pe": 116.267944,
+"pe": 117.675545,
 "ticker": "LAURUSLABS.NS"
 },
 "LEAPIND": {
@@ -6957,7 +6957,7 @@
 "market_cap_cr": 31463.6009472,
 "name": "LIC Housing Finance Limited",
 "pb": 0.7169663,
-"pe": 5.042313,
+"pe": 5.3363185,
 "ticker": "LICHSGFIN.NS"
 },
 "LICI": {
@@ -7047,7 +7047,7 @@
 "market_cap_cr": 19901.3613568,
 "name": "LMW Limited",
 "pb": 6.5468626,
-"pe": 97.03615,
+"pe": 97.04121,
 "ticker": "LMW.NS"
 },
 "LODHA": {
@@ -7077,7 +7077,7 @@
 "market_cap_cr": 10834.5163776,
 "name": "Sri Lotus Developers and Realty Limited",
 "pb": 5.322945,
-"pe": 36.462173,
+"pe": 37.010017,
 "ticker": "LOTUSDEV.NS"
 },
 "LT": {
@@ -7089,7 +7089,7 @@
 "last_time": 1798106887.0,
 "last_volume": 1031417.0,
 "low52": 3288.1,
-"market_cap_cr": 580624.4233216,
+"market_cap_cr": 580636.5868032,
 "name": "Larsen & Toubro Limited",
 "pb": 5.136832,
 "pe": 32.506546,
@@ -7126,7 +7126,7 @@
 "ticker": "LTFOODS.NS"
 },
 "LTM": {
-"dividend_yield": 1.87,
+"dividend_yield": 1.9,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 6429.5,
@@ -7186,7 +7186,7 @@
 "ticker": "LUMAXTECH.NS"
 },
 "LUPIN": {
-"dividend_yield": 0.84,
+"dividend_yield": 0.85,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 2529.5,
@@ -7216,7 +7216,7 @@
 "ticker": "M&M.NS"
 },
 "M&MFIN": {
-"dividend_yield": 2.91,
+"dividend_yield": 2.94,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 415.0,
@@ -7261,7 +7261,7 @@
 "ticker": "MAHACOAL.BO"
 },
 "MAHLIFE": {
-"dividend_yield": 1.22,
+"dividend_yield": 1.23,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 408.0,
@@ -7291,7 +7291,7 @@
 "ticker": "MAHSEAMLES.NS"
 },
 "MANAPPURAM": {
-"dividend_yield": 1.16,
+"dividend_yield": 1.15,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 381.55,
@@ -7317,7 +7317,7 @@
 "market_cap_cr": 105072.3221504,
 "name": "Manipal Health Enterprises Limited",
 "pb": 6.027815,
-"pe": 168.87949,
+"pe": 166.76408,
 "ticker": "MANIPALHOS.NS"
 },
 "MANKIND": {
@@ -7351,7 +7351,7 @@
 "ticker": "MANORAMA.NS"
 },
 "MANYAVAR": {
-"dividend_yield": 1.62,
+"dividend_yield": 1.63,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 604.0,
@@ -7452,7 +7452,7 @@
 "market_cap_cr": 106641.129472,
 "name": "Max Healthcare Institute Limited",
 "pb": 9.413706,
-"pe": 78.50896,
+"pe": 77.50884,
 "ticker": "MAXHEALTH.NS"
 },
 "MAZDOCK": {
@@ -7512,7 +7512,7 @@
 "market_cap_cr": 42043.949056,
 "name": "Global Health Limited",
 "pb": 9.721479,
-"pe": 68.85513,
+"pe": 68.04613,
 "ticker": "MEDANTA.NS"
 },
 "MEDPLUS": {
@@ -7557,7 +7557,7 @@
 "market_cap_cr": 22029.5299072,
 "name": "Metro Brands Limited",
 "pb": 10.523366,
-"pe": 52.84686,
+"pe": 53.23006,
 "ticker": "METROBRAND.NS"
 },
 "METROPOLIS": {
@@ -7572,7 +7572,7 @@
 "market_cap_cr": 13115.4378752,
 "name": "Metropolis Healthcare Limited",
 "pb": 7.9660077,
-"pe": 58.66295,
+"pe": 55.961025,
 "ticker": "METROPOLIS.NS"
 },
 "MFSL": {
@@ -7602,11 +7602,11 @@
 "market_cap_cr": 11039.404032,
 "name": "Mahanagar Gas Limited",
 "pb": 1.6780326,
-"pe": 16.601307,
+"pe": 16.73555,
 "ticker": "MGL.NS"
 },
 "MIDHANI": {
-"dividend_yield": 0.64,
+"dividend_yield": 0.63,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 482.4,
@@ -7707,7 +7707,7 @@
 "market_cap_cr": 17253.7315328,
 "name": "Molbio Diagnostics Limited",
 "pb": 11.817916,
-"pe": 110.6578,
+"pe": 110.9037,
 "ticker": "MOLBIO.NS"
 },
 "MONEYVIEW": {
@@ -7741,7 +7741,7 @@
 "ticker": "MOTHERSON.NS"
 },
 "MOTILALOFS": {
-"dividend_yield": 0.46,
+"dividend_yield": 0.47,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 1330.0,
@@ -7767,7 +7767,7 @@
 "market_cap_cr": 43305.0288128,
 "name": "Mphasis Limited",
 "pb": 4.0090194,
-"pe": 22.503475,
+"pe": 21.639938,
 "ticker": "MPHASIS.NS"
 },
 "MPIMANIPAL": {
@@ -7797,7 +7797,7 @@
 "market_cap_cr": 55340.5513728,
 "name": "MRF Limited",
 "pb": 2.54162,
-"pe": 24.325111,
+"pe": 24.3102,
 "ticker": "MRF.NS"
 },
 "MRPL": {
@@ -7861,7 +7861,7 @@
 "ticker": "MTARTECH.NS"
 },
 "MUTHOOTFIN": {
-"dividend_yield": 1.22,
+"dividend_yield": 1.21,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 4149.5,
@@ -7902,11 +7902,11 @@
 "market_cap_cr": 16934.1976576,
 "name": "NATCO Pharma Limited",
 "pb": 1.583634,
-"pe": 18.766304,
+"pe": 18.811289,
 "ticker": "NATCOPHARM.NS"
 },
 "NATIONALUM": {
-"dividend_yield": 4.1,
+"dividend_yield": 4.11,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 445.15,
@@ -8067,7 +8067,7 @@
 "market_cap_cr": 247113.4756864,
 "name": "Nestl\u00e9 India Limited",
 "pb": 42.739464,
-"pe": 59.995316,
+"pe": 60.59102,
 "ticker": "NESTLEIND.NS"
 },
 "NETWEB": {
@@ -8101,7 +8101,7 @@
 "ticker": "NEULANDLAB.NS"
 },
 "NEWGEN": {
-"dividend_yield": 1.61,
+"dividend_yield": 1.63,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 851.45,
@@ -8142,11 +8142,11 @@
 "market_cap_cr": 76824.4252672,
 "name": "NHPC Limited",
 "pb": 1.7588079,
-"pe": 17.911009,
+"pe": 17.786047,
 "ticker": "NHPC.NS"
 },
 "NIACL": {
-"dividend_yield": 1.09,
+"dividend_yield": 1.1,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 242.6,
@@ -8206,7 +8206,7 @@
 "ticker": "NLCINDIA.NS"
 },
 "NMDC": {
-"dividend_yield": 5.35,
+"dividend_yield": 5.38,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 97.49,
@@ -8232,7 +8232,7 @@
 "market_cap_cr": 14910.9997568,
 "name": "National Securities Depository Limited",
 "pb": 5.9418683,
-"pe": 37.05517,
+"pe": 36.636364,
 "ticker": "NSDL.BO"
 },
 "NSE": {
@@ -8266,7 +8266,7 @@
 "ticker": "NSLNISP.NS"
 },
 "NTPC": {
-"dividend_yield": 2.9,
+"dividend_yield": 2.93,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 414.4,
@@ -8322,7 +8322,7 @@
 "market_cap_cr": 11704.0078848,
 "name": "Nuvoco Vistas Corporation Limited",
 "pb": 1.235648,
-"pe": 28.770851,
+"pe": 28.25,
 "ticker": "NUVOCO.NS"
 },
 "NXST": {
@@ -8337,7 +8337,7 @@
 "market_cap_cr": 24892.964864,
 "name": "Nexus Select Trust",
 "pb": 1.9261247,
-"pe": 43.583553,
+"pe": 42.789062,
 "ticker": "NXST.BO"
 },
 "NYKAA": {
@@ -8371,7 +8371,7 @@
 "ticker": "OBEROIRLTY.NS"
 },
 "OFSS": {
-"dividend_yield": 2.78,
+"dividend_yield": 2.89,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 12540.0,
@@ -8517,7 +8517,7 @@
 "market_cap_cr": 5490.8502016,
 "name": "Orchid Pharma Limited",
 "pb": 3.9758642,
-"pe": 144.53938,
+"pe": 144.15445,
 "ticker": "ORCHPHARMA.NS"
 },
 "ORKLAINDIA": {
@@ -8547,11 +8547,11 @@
 "market_cap_cr": 32903.9282176,
 "name": "Page Industries Limited",
 "pb": 21.819769,
-"pe": 43.089596,
+"pe": 43.09023,
 "ticker": "PAGEIND.NS"
 },
 "PAISALO": {
-"dividend_yield": 0.14,
+"dividend_yield": 0.13,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 94.88,
@@ -8577,7 +8577,7 @@
 "market_cap_cr": 15050.235904,
 "name": "Paradeep Phosphates Limited",
 "pb": 2.1159294,
-"pe": 17.980148,
+"pe": 17.69475,
 "ticker": "PARADEEP.NS"
 },
 "PARAS": {
@@ -8592,7 +8592,7 @@
 "market_cap_cr": 12708.6215168,
 "name": "Paras Defence and Space Technologies Limited",
 "pb": 16.493574,
-"pe": 118.660645,
+"pe": 122.05882,
 "ticker": "PARAS.NS"
 },
 "PARASHLTH": {
@@ -8637,7 +8637,7 @@
 "market_cap_cr": 32354.9069312,
 "name": "Patanjali Foods Limited",
 "pb": 2.405005,
-"pe": 17.237682,
+"pe": 17.277746,
 "ticker": "PATANJALI.NS"
 },
 "PAYTM": {
@@ -8656,7 +8656,7 @@
 "ticker": "PAYTM.NS"
 },
 "PCBL": {
-"dividend_yield": 1.87,
+"dividend_yield": 1.84,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 374.0,
@@ -8701,7 +8701,7 @@
 "ticker": "PDSL.NS"
 },
 "PERSISTENT": {
-"dividend_yield": 0.58,
+"dividend_yield": 0.6,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 6598.0,
@@ -8712,7 +8712,7 @@
 "market_cap_cr": 99331.7552128,
 "name": "Persistent Systems Limited",
 "pb": 11.083624,
-"pe": 54.49702,
+"pe": 52.790413,
 "ticker": "PERSISTENT.NS"
 },
 "PETRONET": {
@@ -8757,7 +8757,7 @@
 "market_cap_cr": 16938.0970496,
 "name": "Pfizer Limited",
 "pb": 3.8625648,
-"pe": 22.585861,
+"pe": 22.238573,
 "ticker": "PFIZER.NS"
 },
 "PFOCUS": {
@@ -8772,7 +8772,7 @@
 "market_cap_cr": 19878.305792,
 "name": "Prime Focus Limited",
 "pb": 9.002401,
-"pe": 105.380165,
+"pe": 110.878265,
 "ticker": "PFOCUS.NS"
 },
 "PGEL": {
@@ -8787,7 +8787,7 @@
 "market_cap_cr": 15464.8035328,
 "name": "PG Electroplast Limited",
 "pb": 4.9815717,
-"pe": 71.335976,
+"pe": 70.86728,
 "ticker": "PGEL.NS"
 },
 "PGHH": {
@@ -8802,7 +8802,7 @@
 "market_cap_cr": 21487.3849856,
 "name": "Procter & Gamble Hygiene and Health Care Limited",
 "pb": 24.30503,
-"pe": 27.665398,
+"pe": 27.472506,
 "ticker": "PGHH.NS"
 },
 "PGHL": {
@@ -8832,7 +8832,7 @@
 "market_cap_cr": 16001.892352,
 "name": "Pearl Global Industries Limited",
 "pb": 9.591593,
-"pe": 44.27182,
+"pe": 44.260487,
 "ticker": "PGIL.NS"
 },
 "PGINVIT": {
@@ -8847,7 +8847,7 @@
 "market_cap_cr": 8366.5330176,
 "name": "Powergrid Infrastructure Investment Trust",
 "pb": 1.1094619,
-"pe": 9.982628,
+"pe": 9.875402,
 "ticker": "PGINVIT.BO"
 },
 "PHOENIXLTD": {
@@ -8881,7 +8881,7 @@
 "ticker": "PIDILITIND.NS"
 },
 "PIIND": {
-"dividend_yield": 1.16,
+"dividend_yield": 1.17,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 3400.0,
@@ -8907,11 +8907,11 @@
 "market_cap_cr": 18239.5256832,
 "name": "Pine Labs Limited",
 "pb": 3.0647354,
-"pe": 117.79104,
+"pe": 113.553955,
 "ticker": "PINELABS.NS"
 },
 "PIRAMALFIN": {
-"dividend_yield": 0.6,
+"dividend_yield": 0.61,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 2326.4,
@@ -8937,11 +8937,11 @@
 "market_cap_cr": 163762.9427712,
 "name": "Punjab National Bank",
 "pb": 1.0177058,
-"pe": 7.171112,
+"pe": 7.1783376,
 "ticker": "PNB.NS"
 },
 "PNBHOUSING": {
-"dividend_yield": 0.73,
+"dividend_yield": 0.74,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 1226.3,
@@ -9027,7 +9027,7 @@
 "market_cap_cr": 50196.5553664,
 "name": "Poonawalla Fincorp Limited",
 "pb": 3.396819,
-"pe": 42.30525,
+"pe": 41.610634,
 "ticker": "POONAWALLA.NS"
 },
 "POWERGRID": {
@@ -9177,7 +9177,7 @@
 "market_cap_cr": 16080.1619968,
 "name": "Privi Speciality Chemicals Limited",
 "pb": 10.208257,
-"pe": 42.298603,
+"pe": 43.11374,
 "ticker": "PRIVISCL.NS"
 },
 "PRUDENT": {
@@ -9222,7 +9222,7 @@
 "market_cap_cr": 40371.2311296,
 "name": "PTC Industries Limited",
 "pb": 25.658878,
-"pe": 281.69247,
+"pe": 271.51083,
 "ticker": "PTCIL.NS"
 },
 "PVRINOX": {
@@ -9252,7 +9252,7 @@
 "market_cap_cr": 41658.4564736,
 "name": "Physicswallah Limited",
 "pb": 9.069252,
-"pe": 511.2143,
+"pe": 493.5862,
 "ticker": "PWL.NS"
 },
 "QPOWER": {
@@ -9286,7 +9286,7 @@
 "ticker": "RADICO.NS"
 },
 "RAILTEL": {
-"dividend_yield": 1.37,
+"dividend_yield": 1.38,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 391.0,
@@ -9312,7 +9312,7 @@
 "market_cap_cr": 13277.7836544,
 "name": "Rainbow Children's Medicare Limited",
 "pb": 7.7607155,
-"pe": 45.47817,
+"pe": 45.572918,
 "ticker": "RAINBOW.NS"
 },
 "RAMCOCEM": {
@@ -9406,7 +9406,7 @@
 "ticker": "RBLBANK.NS"
 },
 "RCF": {
-"dividend_yield": 2.35,
+"dividend_yield": 2.37,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 150.95,
@@ -9436,7 +9436,7 @@
 "ticker": "RECLTD.NS"
 },
 "REDINGTON": {
-"dividend_yield": 1.87,
+"dividend_yield": 1.93,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 419.5,
@@ -9522,11 +9522,11 @@
 "market_cap_cr": 6588.7719424,
 "name": "RENTOMOJO LIMITED",
 "pb": 6.3365645,
-"pe": 65.02059,
+"pe": 63.008976,
 "ticker": "RENTOMOJO.NS"
 },
 "RHIM": {
-"dividend_yield": 0.72,
+"dividend_yield": 0.73,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 499.6,
@@ -9571,7 +9571,7 @@
 "ticker": "RITES.NS"
 },
 "RKFORGE": {
-"dividend_yield": 0.45,
+"dividend_yield": 0.46,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 930.9,
@@ -9807,7 +9807,7 @@
 "market_cap_cr": 5265.969152,
 "name": "Sanathan Textiles Limited",
 "pb": 2.6702676,
-"pe": 52.472668,
+"pe": 51.690144,
 "ticker": "SANATHAN.NS"
 },
 "SANDUMA": {
@@ -9826,7 +9826,7 @@
 "ticker": "SANDUMA.NS"
 },
 "SANOFI": {
-"dividend_yield": 3.67,
+"dividend_yield": 3.68,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 4241.0,
@@ -9897,7 +9897,7 @@
 "market_cap_cr": 15871.2528896,
 "name": "Sarda Energy & Minerals Limited",
 "pb": 1.9665203,
-"pe": 14.066208,
+"pe": 14.27123,
 "ticker": "SARDAEN.NS"
 },
 "SAREGAMA": {
@@ -9912,7 +9912,7 @@
 "market_cap_cr": 10858.1888,
 "name": "Saregama India Limited",
 "pb": 5.955339,
-"pe": 43.51154,
+"pe": 44.96423,
 "ticker": "SAREGAMA.NS"
 },
 "SBCL": {
@@ -9927,7 +9927,7 @@
 "market_cap_cr": 6660.1979904,
 "name": "Shivalik Bimetal Controls Limited",
 "pb": 12.417037,
-"pe": 57.43666,
+"pe": 57.867867,
 "ticker": "SBCL.NS"
 },
 "SBFC": {
@@ -9946,7 +9946,7 @@
 "ticker": "SBFC.NS"
 },
 "SBICARD": {
-"dividend_yield": 0.47,
+"dividend_yield": 0.46,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 906.4,
@@ -10152,7 +10152,7 @@
 "market_cap_cr": 17792.8454144,
 "name": "Shaily Engineering Plastics Limited",
 "pb": 21.315649,
-"pe": 96.130714,
+"pe": 95.58438,
 "ticker": "SHAILY.NS"
 },
 "SHARDACROP": {
@@ -10167,7 +10167,7 @@
 "market_cap_cr": 5640.5856256,
 "name": "Sharda Cropchem Limited",
 "pb": 1.7361796,
-"pe": 8.780899,
+"pe": 8.763667,
 "ticker": "SHARDACROP.NS"
 },
 "SHARDAMOTR": {
@@ -10197,7 +10197,7 @@
 "market_cap_cr": 18682.953728,
 "name": "Shilpa Medicare Limited",
 "pb": 6.7722774,
-"pe": 56.423508,
+"pe": 55.927986,
 "ticker": "SHILPAMED.NS"
 },
 "SHIPROCKET": {
@@ -10242,7 +10242,7 @@
 "market_cap_cr": 15286.6193408,
 "name": "Shreeji Shipping Global Limited",
 "pb": 17.45512,
-"pe": 96.433716,
+"pe": 99.29101,
 "ticker": "SHREEJISPG.NS"
 },
 "SHRIPISTON": {
@@ -10407,7 +10407,7 @@
 "market_cap_cr": 5904.2512896,
 "name": "Skipper Limited",
 "pb": 2.9649508,
-"pe": 22.340574,
+"pe": 22.496511,
 "ticker": "SKIPPER.NS"
 },
 "SKYGOLD": {
@@ -10437,7 +10437,7 @@
 "market_cap_cr": 5504.2584576,
 "name": "Smartworks Coworking Spaces Limited",
 "pb": 9.646767,
-"pe": 48.606064,
+"pe": 48.557014,
 "ticker": "SMARTWORKS.NS"
 },
 "SMLMAH": {
@@ -10467,11 +10467,11 @@
 "market_cap_cr": 6644.649984,
 "name": "Sahajanand Medical Technologies Limited",
 "pb": 8.694554,
-"pe": 89.79395,
+"pe": 90.29006,
 "ticker": "SMT.NS"
 },
 "SOBHA": {
-"dividend_yield": 0.49,
+"dividend_yield": 0.5,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 1601.8,
@@ -10516,7 +10516,7 @@
 "ticker": "SONACOMS.NS"
 },
 "SONATSOFTW": {
-"dividend_yield": 2.36,
+"dividend_yield": 2.38,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 374.5,
@@ -10542,7 +10542,7 @@
 "market_cap_cr": 12307.2405504,
 "name": "The South Indian Bank Limited",
 "pb": 1.0154238,
-"pe": 7.758677,
+"pe": 7.771523,
 "ticker": "SOUTHBANK.NS"
 },
 "SPARC": {
@@ -10587,11 +10587,11 @@
 "market_cap_cr": 11687.7099008,
 "name": "Supreme Petrochem Limited",
 "pb": 4.570153,
-"pe": 21.329788,
+"pe": 21.931898,
 "ticker": "SPLPETRO.NS"
 },
 "SRF": {
-"dividend_yield": 0.4,
+"dividend_yield": 0.41,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 3143.0,
@@ -10617,7 +10617,7 @@
 "market_cap_cr": 7483.4599936,
 "name": "Steel Strips Wheels Limited",
 "pb": 3.770722,
-"pe": 27.222542,
+"pe": 25.514746,
 "ticker": "SSWL.NS"
 },
 "STAR": {
@@ -10632,11 +10632,11 @@
 "market_cap_cr": 8875.7714944,
 "name": "Strides Pharma Science Limited",
 "pb": 2.598789,
-"pe": 14.163113,
+"pe": 14.39172,
 "ticker": "STAR.NS"
 },
 "STARCEMENT": {
-"dividend_yield": 1.33,
+"dividend_yield": 1.34,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 243.44,
@@ -10677,7 +10677,7 @@
 "market_cap_cr": 29685.2946944,
 "name": "Sterlite Technologies Limited",
 "pb": 6.531259,
-"pe": 40.733944,
+"pe": 41.978184,
 "ticker": "STLTECH.NS"
 },
 "STYLAMIND": {
@@ -10741,7 +10741,7 @@
 "ticker": "SUDEEPPHRM.NS"
 },
 "SUMICHEM": {
-"dividend_yield": 0.37,
+"dividend_yield": 0.38,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 572.05,
@@ -10756,7 +10756,7 @@
 "ticker": "SUMICHEM.NS"
 },
 "SUNDARMFIN": {
-"dividend_yield": 0.97,
+"dividend_yield": 0.99,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 5642.0,
@@ -10831,7 +10831,7 @@
 "ticker": "SUNTECK.NS"
 },
 "SUNTV": {
-"dividend_yield": 2.68,
+"dividend_yield": 2.71,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 713.85,
@@ -10872,7 +10872,7 @@
 "market_cap_cr": 36750.7832832,
 "name": "The Supreme Industries Limited",
 "pb": 5.7455573,
-"pe": 32.69531,
+"pe": 31.835094,
 "ticker": "SUPREMEIND.NS"
 },
 "SUPRIYA": {
@@ -10947,7 +10947,7 @@
 "market_cap_cr": 13520.347136,
 "name": "Swan Defence and Heavy Industries Limited",
 "pb": 5.977185,
-"pe": 40.409386,
+"pe": 38.67973,
 "ticker": "SWANDEF.NS"
 },
 "SWIGGY": {
@@ -11022,11 +11022,11 @@
 "market_cap_cr": 7547.2175104,
 "name": "Tanfac Industries Limited",
 "pb": 9.895134,
-"pe": 98.09346,
+"pe": 98.03725,
 "ticker": "TANFACIND.BO"
 },
 "TANLA": {
-"dividend_yield": 2.21,
+"dividend_yield": 2.23,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 738.95,
@@ -11052,7 +11052,7 @@
 "market_cap_cr": 8188.5233152,
 "name": "Transformers and Rectifiers (India) Limited",
 "pb": 4.951807,
-"pe": 26.95652,
+"pe": 26.876846,
 "ticker": "TARIL.NS"
 },
 "TATACAP": {
@@ -11101,7 +11101,7 @@
 "ticker": "TATACOMM.NS"
 },
 "TATACONSUM": {
-"dividend_yield": 0.86,
+"dividend_yield": 0.88,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 1282.7,
@@ -11127,7 +11127,7 @@
 "market_cap_cr": 23296.1900544,
 "name": "Tata Elxsi Limited",
 "pb": 7.9955435,
-"pe": 34.803127,
+"pe": 34.472614,
 "ticker": "TATAELXSI.NS"
 },
 "TATAINVEST": {
@@ -11176,7 +11176,7 @@
 "ticker": "TATASTEEL.NS"
 },
 "TATATECH": {
-"dividend_yield": 1.27,
+"dividend_yield": 1.28,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 891.0,
@@ -11236,7 +11236,7 @@
 "ticker": "TCS.NS"
 },
 "TDPOWERSYS": {
-"dividend_yield": 0.2,
+"dividend_yield": 0.21,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 856.1,
@@ -11277,7 +11277,7 @@
 "market_cap_cr": 10776.9004032,
 "name": "Techno Electric & Engineering Company Limited",
 "pb": 2.4864295,
-"pe": 22.147467,
+"pe": 21.696325,
 "ticker": "TECHNOE.NS"
 },
 "TEGA": {
@@ -11322,7 +11322,7 @@
 "market_cap_cr": 5063.0754304,
 "name": "TEMPSENS INSTRUMENTS (INDIA) L",
 "pb": 7.9630556,
-"pe": 69.90162,
+"pe": 69.820816,
 "ticker": "TEMPSENS.BO"
 },
 "TENNIND": {
@@ -11382,7 +11382,7 @@
 "market_cap_cr": 24903.2409088,
 "name": "Leela Palaces Hotels & Resorts Limited",
 "pb": 3.801314,
-"pe": 39.08281,
+"pe": 40.069855,
 "ticker": "THELEELA.NS"
 },
 "THERMAX": {
@@ -11397,11 +11397,11 @@
 "market_cap_cr": 30163.9335936,
 "name": "Thermax Limited",
 "pb": 5.49882,
-"pe": 51.296932,
+"pe": 50.848843,
 "ticker": "THERMAX.NS"
 },
 "THOMASCOOK": {
-"dividend_yield": 0.4,
+"dividend_yield": 0.42,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 155.0,
@@ -11416,7 +11416,7 @@
 "ticker": "THOMASCOOK.NS"
 },
 "THYROCARE": {
-"dividend_yield": 1.44,
+"dividend_yield": 1.46,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 662.0,
@@ -11446,7 +11446,7 @@
 "ticker": "TI.NS"
 },
 "TIIL": {
-"dividend_yield": 0.75,
+"dividend_yield": 0.74,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 3565.3,
@@ -11476,7 +11476,7 @@
 "ticker": "TIINDIA.NS"
 },
 "TIMETECHNO": {
-"dividend_yield": 0.76,
+"dividend_yield": 0.73,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 218.6,
@@ -11521,7 +11521,7 @@
 "ticker": "TIMKEN.NS"
 },
 "TIPSMUSIC": {
-"dividend_yield": 1.49,
+"dividend_yield": 1.48,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 849.9,
@@ -11577,7 +11577,7 @@
 "market_cap_cr": 11131.482112,
 "name": "Tamilnad Mercantile Bank Limited",
 "pb": 1.0336026,
-"pe": 7.146706,
+"pe": 7.0541897,
 "ticker": "TMB.NS"
 },
 "TMCINDIA": {
@@ -11596,7 +11596,7 @@
 "ticker": "TMCINDIA.BO"
 },
 "TMCV": {
-"dividend_yield": 0.98,
+"dividend_yield": 1.0,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 509.0,
@@ -11697,7 +11697,7 @@
 "market_cap_cr": 14388.3567104,
 "name": "Travel Food Services Limited",
 "pb": 9.072181,
-"pe": 28.300077,
+"pe": 27.377789,
 "ticker": "TRAVELFOOD.NS"
 },
 "TRENT": {
@@ -11742,7 +11742,7 @@
 "market_cap_cr": 15744.2916352,
 "name": "Triveni Turbine Limited",
 "pb": 10.500149,
-"pe": 53.598488,
+"pe": 52.798508,
 "ticker": "TRITURBINE.NS"
 },
 "TRIVENI": {
@@ -11787,11 +11787,11 @@
 "market_cap_cr": 9933.3398528,
 "name": "TSF Investments Limited",
 "pb": 1.5643247,
-"pe": 18.614557,
+"pe": 18.637682,
 "ticker": "TSFINV.NS"
 },
 "TTKPRESTIG": {
-"dividend_yield": 1.53,
+"dividend_yield": 1.48,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 742.9,
@@ -11809,7 +11809,7 @@
 "dividend_yield": 0.0,
 "exchange": "NSE",
 "fin_currency": "INR",
-"high52": 50.97,
+"high52": 50.68,
 "last_price": 29.48,
 "last_time": 1798106403.0,
 "last_volume": 1691676.0,
@@ -11862,7 +11862,7 @@
 "market_cap_cr": 32249.495552,
 "name": "United Breweries Limited",
 "pb": 7.0675282,
-"pe": 68.36883,
+"pe": 66.57751,
 "ticker": "UBL.NS"
 },
 "UCOBANK": {
@@ -11877,7 +11877,7 @@
 "market_cap_cr": 28339.4048,
 "name": "UCO Bank",
 "pb": 0.81506056,
-"pe": 9.535866,
+"pe": 9.495798,
 "ticker": "UCOBANK.NS"
 },
 "UJJIVANSFB": {
@@ -11896,7 +11896,7 @@
 "ticker": "UJJIVANSFB.NS"
 },
 "ULTRACEMCO": {
-"dividend_yield": 2.01,
+"dividend_yield": 2.03,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 13110.0,
@@ -11926,7 +11926,7 @@
 "ticker": "UNIMECH.NS"
 },
 "UNIONBANK": {
-"dividend_yield": 2.54,
+"dividend_yield": 2.55,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 219.72,
@@ -11971,7 +11971,7 @@
 "ticker": "UNOMINDA.NS"
 },
 "UPL": {
-"dividend_yield": 1.23,
+"dividend_yield": 1.24,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 812.2,
@@ -12001,7 +12001,7 @@
 "ticker": "URBANCO.NS"
 },
 "USHAMART": {
-"dividend_yield": 0.86,
+"dividend_yield": 0.88,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 542.6,
@@ -12046,7 +12046,7 @@
 "ticker": "UTLSOLAR.NS"
 },
 "VADILALIND": {
-"dividend_yield": 0.54,
+"dividend_yield": 0.55,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 8447.0,
@@ -12061,7 +12061,7 @@
 "ticker": "VADILALIND.NS"
 },
 "VAML": {
-"dividend_yield": 4.52,
+"dividend_yield": 4.57,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 537.0,
@@ -12166,7 +12166,7 @@
 "ticker": "VESUVIUS.NS"
 },
 "VGUARD": {
-"dividend_yield": 0.54,
+"dividend_yield": 0.55,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 356.45,
@@ -12177,7 +12177,7 @@
 "market_cap_cr": 11892.174848,
 "name": "V-Guard Industries Limited",
 "pb": 4.669034,
-"pe": 29.586958,
+"pe": 29.143469,
 "ticker": "VGUARD.NS"
 },
 "VIJAYA": {
@@ -12192,7 +12192,7 @@
 "market_cap_cr": 16564.4877824,
 "name": "Vijaya Diagnostic Centre Limited",
 "pb": 15.649389,
-"pe": 83.71161,
+"pe": 81.42278,
 "ticker": "VIJAYA.NS"
 },
 "VIKRAMSOLR": {
@@ -12282,7 +12282,7 @@
 "market_cap_cr": 38753.5273984,
 "name": "Vishal Mega Mart Limited",
 "pb": 4.863864,
-"pe": 45.19672,
+"pe": 43.531578,
 "ticker": "VMM.NS"
 },
 "VOGL": {
@@ -12342,7 +12342,7 @@
 "market_cap_cr": 5135.1781376,
 "name": "VRL Logistics Limited",
 "pb": 4.0800157,
-"pe": 16.876024,
+"pe": 16.69368,
 "ticker": "VRLLOG.NS"
 },
 "VTL": {
@@ -12507,7 +12507,7 @@
 "market_cap_cr": 9524.1027584,
 "name": "Whirlpool of India Limited",
 "pb": 2.250291,
-"pe": 40.606064,
+"pe": 40.562164,
 "ticker": "WHIRLPOOL.NS"
 },
 "WIPRO": {
@@ -12567,7 +12567,7 @@
 "market_cap_cr": 61811.8971392,
 "name": "Yes Bank Limited",
 "pb": 1.1426417,
-"pe": 13.96454,
+"pe": 14.916666,
 "ticker": "YESBANK.NS"
 },
 "ZEEL": {
@@ -12586,7 +12586,7 @@
 "ticker": "ZEEL.NS"
 },
 "ZENSARTECH": {
-"dividend_yield": 2.74,
+"dividend_yield": 2.73,
 "exchange": "NSE",
 "fin_currency": "INR",
 "high52": 741.5,
@@ -12672,9 +12672,9 @@
 "market_cap_cr": 13809.7655808,
 "name": "Zydus Wellness Limited",
 "pb": 2.341912,
-"pe": 55.29299,
+"pe": 56.07881,
 "ticker": "ZYDUSWELL.NS"
 }
 },
-"saved": "2026-12-25"
+"saved": "2026-12-26"
 }
