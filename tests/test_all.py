@@ -407,6 +407,7 @@ class News(unittest.TestCase):
             ("capex", "Capacity addition", x + "Capacity addition"),
             ("capex", "General Updates", x + "the approval of Capital Expenditure (CAPEX) by AE Components Private Limited"),
             (None, "Investor Presentation", x + "capacity expansion presentation"),
+            (None, "Awarding of order(s)/contract(s)", x + "Awarding of order(s)/contract(s)"),
             (None, "Dividend", x + "Dividend")]:
             self.assertEqual(news.classify(desc, text), want, text)
 
@@ -418,6 +419,13 @@ class News(unittest.TestCase):
         self.assertEqual(f("The order is in the normal course.", "order"), (None, None))
         amount, quote = f("The line adds 300 MW of modules at Surat. It starts today.", "live")
         self.assertIsNone(amount); self.assertIn("300 MW", quote)
+
+    def test_vague_titles_use_the_filing(self):
+        text = "To BSE Limited Subject: Receipt of orders from GETCO for supply of Transformers aggregating to ₹ 296.54 crores Ref: Regulation 30 SEBI (Listing Obligations) Regulations, 2015"
+        amount, quote = news.find_amount(text, "order")
+        self.assertEqual(amount, 296.54); self.assertTrue(quote.endswith("aggregating to ₹ 296.54 crores"), quote)
+        self.assertEqual(news.summary({"text": "Bagging/Receiving of orders/contracts", "quote": quote}), quote)
+        self.assertEqual(news.summary({"text": "Order from GETCO", "quote": quote}), "Order from GETCO")
 
     def test_same_day_filings_are_merged(self):
         row = lambda d, t, u: {"symbol": "A", "desc": d, "attchmntText": t, "an_dt": "25-Nov-2026 19:30:45", "attchmntFile": f"https://nsearchives.nseindia.in/{u}.pdf"}
@@ -475,6 +483,14 @@ class YahooShapes(unittest.TestCase):
             d, c, v = data.fetch_prices({"A": {"ticker": "A.NS"}, "B": {"ticker": "B.NS"}})
         self.assertEqual(d, ["2026-12-22", "2026-12-24"])
         self.assertEqual(c, {"A": [1.23, 3.0], "B": [2.0, None]})
+
+    def test_lost_price_is_asked_for_again(self):
+        idx = pd.to_datetime(["2026-12-23", "2026-12-24"])
+        full = lambda t, v: pd.DataFrame({("Close", t): [v, v], ("Volume", t): [1.0, 1.0]}, idx)
+        first = full("A.NS", 5.0).join(full("B.NS", float("nan")))
+        with mock.patch.object(data.yf, "download", side_effect=[first, full("B.NS", 7.0)]), mock.patch.object(data.time, "sleep"):
+            _, c, _ = data.fetch_prices({"A": {"ticker": "A.NS"}, "B": {"ticker": "B.NS"}})
+        self.assertEqual(c, {"A": [5.0, 5.0], "B": [7.0, 7.0]})
 
     def test_late_history_and_unfinished_day(self):
         cols = pd.MultiIndex.from_product([["Close", "Volume"], ["A.NS", "B.NS"]])

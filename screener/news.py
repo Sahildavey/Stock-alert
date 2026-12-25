@@ -14,7 +14,7 @@ MAX_READS = 60          # PDFs opened per run
 
 KINDS = {"live": "New plant or project goes live", "order": "Order won",
          "capex": "New capacity or capex plan", "delay": "Project delayed"}
-SKIP = re.compile(r"presentation|newspaper|analyst|credit rating|trading window|esop|clarification|spurt in volume|monitoring agency|shareholders meeting", re.I)
+SKIP = re.compile(r"awarding of order|presentation|newspaper|analyst|credit rating|trading window|esop|clarification|spurt in volume|monitoring agency|shareholders meeting", re.I)
 DELAY = re.compile(r"(?:postpone|delay|defer)\w*.{0,60}(?:commission|production|operation|project|plant|capex|expansion)|(?:commission|production|project|plant)\w*.{0,40}(?:postpone|delay|defer)", re.I)
 LIVE = re.compile(r"commenc\w* (?:of )?(?:the )?(?:commercial |trial )?(?:production|operations?\b)|commission(?:ed|ing)\b|commercial (?:production|operation)|commences (?:commercial )?production", re.I)
 NOT_LIVE = re.compile(r"branch|certificate of (?:registration|incorporation)|securities and exchange commission|trade commission|commission(?:ed|ing)? (?:a )?(?:report|study|survey)", re.I)
@@ -27,6 +27,14 @@ MONEY = re.compile(r"(?:₹|\bRs\.?|\bINR|\bRupees)\s*\.?\s*([\d,]+(?:\.\d+)?)\s
 CAPACITY = re.compile(r"\b[\d,]+(?:\.\d+)?\s*(?:MWh?|GWh?|MWp|MTPA|TPA|TPD|MT|KL|KLPD|lakh units|million units|units per)\b")
 NEAR_ORDER = re.compile(r"order|contract|worth|aggregat|consideration|award", re.I)
 NOT_THIS = re.compile(r"order ?book|turnover|revenue|net worth|paid[- ]up|authori[sz]ed|market cap", re.I)
+
+
+GENERIC = re.compile(r"^(?:bagging/receiving of orders?/contracts?|commencement of commercial production/operations?|capacity (?:addition|expansion)|postponement of commercial production/operations?|general updates|press release on receipt of order|receiving of order|awarding of order\(s\)/contract\(s\)|see the announcement)\W*$", re.I)
+
+
+def summary(x):
+    """The announcement's own words, or the filing's when the title says nothing."""
+    return x["quote"] if GENERIC.match(x["text"]) and x.get("quote") else x["text"]
 
 
 def classify(desc, text):
@@ -98,6 +106,8 @@ def refresh(cache, symbols, today):
         add_rows(items, rows, symbols)
         cache["listed_to"] = day.isoformat()
         day += dt.timedelta(days=1)
+    for v in items.values():        # contracts given out to others, kept by an earlier version
+        v[:] = [x for x in v if not x["text"].lower().startswith("awarding of order")]
     old = (today - dt.timedelta(days=KEEP_DAYS)).isoformat()
     for sym in list(items):
         items[sym] = sorted((x for x in items[sym] if x["date"] >= old), key=lambda x: x["date"], reverse=True)
@@ -112,6 +122,11 @@ def _sentence(text, start, end):
     a = max(text.rfind(". ", 0, start) + 2 if ". " in text[:start] else 0, start - 130)
     b = text.find(". ", end)
     b = min(b + 1 if b >= 0 else len(text), end + 90)
+    if a and text[a - 1:a] != " ":
+        a = text.find(" ", a) + 1
+    cut = re.search(r"\s*(?:Ref(?:erence)?\s*:|(?:Intimation )?under Regulation 30|Regulation 30\b|Dear Sir|Sub(?:ject)?\s*:)", text[end:b])
+    if cut:
+        return ("..." if a else "") + text[a:end + cut.start()].strip(" -,;")
     return ("..." if a and text[a - 2:a] != ". " else "") + text[a:b].strip() + ("..." if b < len(text) and text[b - 1] != "." else "")
 
 

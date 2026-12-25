@@ -211,6 +211,12 @@ def fetch_prices(universe, now=None):
                                         group_by="column", progress=False, threads=4, timeout=30))
         if df is None or df.empty:
             continue
+        lost = [t for t in chunk if ("Close", t) not in df.columns or not df[("Close", t)].notna().any()]
+        if lost and len(lost) < len(chunk):       # usually a passing glitch: ask once more, one by one
+            again = yf.download(lost, period="2y", interval="1d", auto_adjust=False, group_by="column",
+                                progress=False, threads=False, timeout=30)
+            if again is not None and not again.empty:
+                df = df.drop(columns=[c for c in df.columns if c[1] in lost]).join(again, how="outer")
         for t in chunk:
             if ("Close", t) in df.columns and df[("Close", t)].notna().any():
                 closes[tickers[t]] = df[("Close", t)]

@@ -150,7 +150,7 @@ def news_label(x):
     if x["kind"] == "order":
         size = (f" of ₹{engine.inr(x['amount'])} cr, {x['pct']:.0f}% of annual sales" if x.get("pct") is not None
                 else " (size could not be read, please check)")
-    return f"{news.KINDS[x['kind']]}{size}: {x['text']}"
+    return f"{news.KINDS[x['kind']]}{size}: {news.summary(x)}"
 
 
 def news_alerts(cfg, stocks, already, today):
