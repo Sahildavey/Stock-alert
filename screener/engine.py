@@ -33,6 +33,7 @@ TRIGGERS = {  # type -> numeric fields with (min, max)
     "price_sma_cross": {"period": (2, 300)},
     "high_breakout": {"days": (5, 300)},
     "volume_spike": {"period": (5, 50), "multiple": (1, 100)},
+    "volume_surge": {"recent": (1, 20), "base": (20, 180), "multiple": (1, 100)},
 }
 
 OWNERS = {"fii": "FII", "dii": "DII", "both": "FII + DII"}
@@ -61,6 +62,8 @@ def validate(cfg):
                 raise ValueError(f"{t['type']}: {f} must be a whole number")
         if t["type"] == "sma_cross" and t["fast"] >= t["slow"]:
             raise ValueError("sma_cross: fast must be smaller than slow")
+        if t["type"] == "volume_surge" and t.get("price", "up") not in ("up", "any"):
+            raise ValueError("volume_surge: price must be 'up' or 'any'")
         if t.get("direction", "above") not in ("above", "below"):
             raise ValueError("direction must be 'above' or 'below'")
     for o in cfg.get("ownership", []):
@@ -211,6 +214,23 @@ def _crosses(a, b, above):
     return hits
 
 
+def _volume_surge(t, close, vol):
+    """Average volume of the last few sessions against the average of the sessions
+    before them. Fires on the day the condition becomes true, not every day after."""
+    r, b, need_up = int(t["recent"]), int(t["base"]), t.get("price", "up") == "up"
+    hits, was = [], None
+    for i in range(r + b - 1, len(close)):
+        new, old = vol[i - r + 1:i + 1], [x for x in vol[i - r - b + 1:i - r + 1] if x is not None]
+        if None in new or len(old) < 0.8 * b or sum(old) == 0:
+            was = None
+            continue
+        now = sum(new) / r >= t["multiple"] * (sum(old) / len(old)) and (not need_up or close[i] > close[i - r])
+        if now and was is False:
+            hits.append(i)
+        was = now
+    return hits
+
+
 def trigger_hits(t, close, vol):
     n, kind = len(close), t["type"]
     above = t.get("direction", "above") == "above"
@@ -223,6 +243,8 @@ def trigger_hits(t, close, vol):
     if kind == "high_breakout":
         d = int(t["days"])
         return [i for i in range(d, n) if close[i] > max(close[i - d:i])]
+    if kind == "volume_surge":
+        return _volume_surge(t, close, vol)
     p = int(t["period"])  # volume_spike: today against the average of the previous p days
     hits = []
     for i in range(p, n):
@@ -239,6 +261,8 @@ def trigger_label(t):
         "rsi_cross": lambda: f"RSI({t['period']}) crossed {d} {t['level']}",
         "price_sma_cross": lambda: f"Price crossed {d} {t['period']} DMA",
         "high_breakout": lambda: f"New {t['days']}-day closing high",
+        "volume_surge": lambda: (f"Volume surge: {t['recent']}-day average at least {t['multiple']}x the previous "
+                                 f"{t['base']}-day average" + (", price rising" if t.get("price", "up") == "up" else "")),
         "volume_spike": lambda: f"Volume {t['multiple']}x its {t['period']}-day average",
     }[t["type"]]()
 

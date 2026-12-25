@@ -14,6 +14,7 @@ HOLDINGS = ROOT / "data/shareholding.json"
 LOG = ROOT / "data/alerts_log.csv"
 STATE = ROOT / "data/state.json"
 SITE = ROOT / "site/index.html"
+VOLUME_SESSIONS = 270
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 
 
@@ -103,8 +104,8 @@ def build_dashboard(cfg, stocks, dates, info, out=None, demo=False):
         "demo": demo, "built": dt.datetime.now(IST).strftime("%d %b %Y, %H:%M IST"),
         "repo": os.environ.get("GITHUB_REPOSITORY", ""), "branch": os.environ.get("GITHUB_REF_NAME", "main"),
         "criteria": cfg, "dates": dates, "info": info, "metrics": engine.METRICS, "triggers": engine.TRIGGERS,
-        # Only recent volume is needed by the volume rule; this keeps the page small.
-        "stocks": {k: {**s, "vol": s["vol"][-80:]} for k, s in stocks.items()},
+        # Enough volume for the longest volume rule over the longest period shown.
+        "stocks": {k: {**s, "vol": s["vol"][-VOLUME_SESSIONS:]} for k, s in stocks.items()},
     }
     blob = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     html = (ROOT / "dashboard/template.html").read_text(encoding="utf-8").replace("/*DATA*/null", blob)

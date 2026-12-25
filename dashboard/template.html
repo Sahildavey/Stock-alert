@@ -67,7 +67,7 @@ a{color:var(--accent)}
   <div style="border:0;margin:0;padding:4px 0 0" id="fund"></div>
   <button id="addF">Add a fundamental rule</button>
   <div><h2>Technical trigger</h2>
-    <p class="mute row">Alert when <select id="mode" aria-label="Trigger mode"><option value="any">any one trigger fires</option><option value="all">all triggers fire together</option></select></p>
+    <p class="mute row">Alert when <select id="mode" aria-label="Trigger mode"><option value="any">any one trigger fires (recommended)</option><option value="all">all triggers fire together</option></select></p>
     <p class="mute row" id="winrow">within <input type="number" id="win" min="1" max="60" step="1" aria-label="Sessions"> trading sessions</p>
     <div id="tech"></div><button id="addT">Add a technical trigger</button></div>
   <div><h2>FII / DII buying</h2><p class="mute">Optional. A stock never needs this to pass. If a stock that passes the filter shows it in its latest quarterly filing, you get an alert.</p>
@@ -96,13 +96,17 @@ function checkF(m,rules){const failed=[],missing=[];for(const r of rules){if(!r.
 function sma(x,n){const o=Array(x.length).fill(null);let t=0;for(let i=0;i<x.length;i++){t+=x[i];if(i>=n)t-=x[i-n];if(i>=n-1)o[i]=t/n}return o}
 function rsi(x,n){const o=Array(x.length).fill(null);if(x.length<=n)return o;let g=0,l=0;for(let i=1;i<x.length;i++){const d=x[i]-x[i-1],u=Math.max(d,0),w=Math.max(-d,0);if(i<=n){g+=u/n;l+=w/n}else{g=(g*(n-1)+u)/n;l=(l*(n-1)+w)/n}if(i>=n)o[i]=g+l===0?50:100*g/(g+l)}return o}
 function crosses(a,b,up){const h=[];for(let i=1;i<a.length;i++){if(a[i]==null||b[i]==null||a[i-1]==null||b[i-1]==null)continue;const w=a[i]-b[i],p=a[i-1]-b[i-1],E=1e-7;if(up?(w>E&&p<=E):(w<-E&&p>=-E))h.push(i)}return h}
-function hitsOf(t,c,v){const n=c.length,up=(t.direction||'above')==='above',h=[];
+function volSurge(t,c,v){const r=t.recent,b=t.base,up=(t.price||'up')==='up',h=[],S=a=>a.reduce((x,y)=>x+y,0);let was=null;
+ for(let i=r+b-1;i<c.length;i++){const n=v.slice(i-r+1,i+1),o=v.slice(i-r-b+1,i-r+1).filter(x=>x!=null);if(n.some(x=>x==null)||o.length<.8*b||S(o)===0){was=null;continue}
+  const now=S(n)/r>=t.multiple*(S(o)/o.length)&&(!up||c[i]>c[i-r]);if(now&&was===false)h.push(i);was=now}return h}
+function hitsOf(t,c,v){if(t.type==='volume_surge')return volSurge(t,c,v);
+ const n=c.length,up=(t.direction||'above')==='above',h=[];
  if(t.type==='sma_cross')return crosses(sma(c,t.fast),sma(c,t.slow),up);
  if(t.type==='rsi_cross')return crosses(rsi(c,t.period),Array(n).fill(t.level),up);
  if(t.type==='price_sma_cross')return crosses(c,sma(c,t.period),up);
  if(t.type==='high_breakout'){for(let i=t.days;i<n;i++)if(c[i]>Math.max(...c.slice(i-t.days,i)))h.push(i);return h}
  for(let i=t.period;i<n;i++){const w=v.slice(i-t.period,i+1);if(w.some(x=>x==null))continue;const s=w.slice(0,-1).reduce((a,b)=>a+b,0);if(s>0&&w[w.length-1]>=t.multiple*s/t.period)h.push(i)}return h}
-function label(t){const d=t.direction||'above';return{sma_cross:`${t.fast} DMA crossed ${d} ${t.slow} DMA`,rsi_cross:`RSI(${t.period}) crossed ${d} ${t.level}`,price_sma_cross:`Price crossed ${d} ${t.period} DMA`,high_breakout:`New ${t.days}-day closing high`,volume_spike:`Volume ${t.multiple}x its ${t.period}-day average`}[t.type]}
+function label(t){const d=t.direction||'above';return{sma_cross:`${t.fast} DMA crossed ${d} ${t.slow} DMA`,rsi_cross:`RSI(${t.period}) crossed ${d} ${t.level}`,price_sma_cross:`Price crossed ${d} ${t.period} DMA`,high_breakout:`New ${t.days}-day closing high`,volume_surge:`Volume surge: ${t.recent}-day average at least ${t.multiple}x the previous ${t.base}-day average${(t.price||'up')==='up'?', price rising':''}`,volume_spike:`Volume ${t.multiple}x its ${t.period}-day average`}[t.type]}
 function series(s){const pad=s.close.length-s.vol.length,d=[],c=[],v=[];s.close.forEach((x,i)=>{if(x==null)return;d.push(D.dates[i]);c.push(x);v.push(i<pad?null:s.vol[i-pad])});return{d,c,v}}
 function findEvents(cfg,s){const{d,c,v}=series(s),hits=cfg.technical.filter(t=>t.enabled).map(t=>[label(t),hitsOf(t,c,v)]);let by={};
  for(const[l,idx]of hits)for(const i of idx)(by[i]=by[i]||[]).push(l);
@@ -112,9 +116,9 @@ function ownHits(cfg,o){return(cfg.ownership||[]).filter(r=>o&&r.enabled&&o[r.wh
 /* ---- end rule logic ---- */
 if(D&&typeof document!=='undefined')start();
 function start(){
-const M=D.metrics,T=D.triggers,TN={sma_cross:'Moving averages cross',rsi_cross:'RSI crosses a level',price_sma_cross:'Price crosses a moving average',high_breakout:'New closing high',volume_spike:'Volume spike'};
-const TD={sma_cross:{fast:50,slow:200,direction:'above'},rsi_cross:{period:14,level:60,direction:'above'},price_sma_cross:{period:200,direction:'above'},high_breakout:{days:250},volume_spike:{period:20,multiple:2}};
-const FN={fast:'',slow:'DMA vs',period:'period',level:'level',days:'days',multiple:'times average'};
+const M=D.metrics,T=D.triggers,TN={sma_cross:'Moving averages cross',rsi_cross:'RSI crosses a level',price_sma_cross:'Price crosses a moving average',high_breakout:'New closing high',volume_surge:'Volume surge (average)',volume_spike:'Volume spike (one day)'};
+const TD={sma_cross:{fast:50,slow:200,direction:'above'},rsi_cross:{period:14,level:60,direction:'above'},price_sma_cross:{period:200,direction:'above'},high_breakout:{days:250},volume_surge:{recent:5,base:90,multiple:2,price:'up'},volume_spike:{period:20,multiple:2}};
+const FN={fast:'',slow:'DMA vs',period:'period',level:'level',days:'days',multiple:'at least',recent:'last',base:'days vs previous'};
 D.criteria.ownership=D.criteria.ownership||[];const ON={fii:'FII stake',dii:'DII stake',both:'FII + DII stake together'};
 let cfg=clone(D.criteria),tab='alerts',look=5,open=null,sort={k:null,dir:-1},rows=[];
 const KEY='criteria-draft:'+D.repo;
@@ -128,7 +132,7 @@ const names=Object.fromEntries(Object.entries(M).map(([k,v])=>[k,v[0]]));
 function drawRules(){
  $('fund').innerHTML=cfg.fundamental.map((r,i)=>{const n=list.filter(([,s])=>s.metrics[r.metric]!=null&&OPS[r.op](s.metrics[r.metric],r.value)).length;
   return`<div class="rule${r.enabled?'':' off'}" data-l="fundamental" data-i="${i}"><input type="checkbox" data-f="enabled" aria-label="Use this rule"${r.enabled?' checked':''}><select data-f="metric" aria-label="Metric">${opts(names,r.metric)}</select><button class="x" data-del aria-label="Remove ${esc(names[r.metric])}">×</button><div class="fields"><select data-f="op" aria-label="Condition">${opts({'>':'above','>=':'at least','<':'below','<=':'at most'},r.op)}</select><input type="number" step="any" data-f="value" value="${r.value}" aria-label="Value"> ${unit(r.metric)}<span class="count">${n} of ${list.length} pass</span></div></div>`}).join('');
- $('tech').innerHTML=cfg.technical.map((t,i)=>`<div class="rule${t.enabled?'':' off'}" data-l="technical" data-i="${i}"><input type="checkbox" data-f="enabled" aria-label="Use this trigger"${t.enabled?' checked':''}><select data-f="type" aria-label="Trigger">${opts(TN,t.type)}</select><button class="x" data-del aria-label="Remove ${esc(label(t))}">×</button><div class="fields">${Object.entries(T[t.type]).map(([f,[lo,hi]])=>`${FN[f]} <input type="number" data-f="${f}" min="${lo}" max="${hi}" step="${f==='level'||f==='multiple'?'any':1}" value="${t[f]}" aria-label="${f}">`).join(' ')}${t.type==='sma_cross'?' DMA':''}${'direction'in TD[t.type]?` <select data-f="direction" aria-label="Direction">${opts({above:'crosses above',below:'crosses below'},t.direction||'above')}</select>`:''}</div></div>`).join('');
+ $('tech').innerHTML=cfg.technical.map((t,i)=>`<div class="rule${t.enabled?'':' off'}" data-l="technical" data-i="${i}"><input type="checkbox" data-f="enabled" aria-label="Use this trigger"${t.enabled?' checked':''}><select data-f="type" aria-label="Trigger">${opts(TN,t.type)}</select><button class="x" data-del aria-label="Remove ${esc(label(t))}">×</button><div class="fields">${Object.entries(T[t.type]).map(([f,[lo,hi]])=>`${FN[f]} <input type="number" data-f="${f}" min="${lo}" max="${hi}" step="${f==='level'||f==='multiple'?'any':1}" value="${t[f]}" aria-label="${f}">${f==='base'?' days,':f==='multiple'?' times':''}`).join(' ')}${t.type==='volume_surge'?` <select data-f="price" aria-label="Price condition">${opts({up:'only if price is rising',any:'whatever the price does'},t.price||'up')}</select>`:''}${t.type==='sma_cross'?' DMA':''}${'direction'in TD[t.type]?` <select data-f="direction" aria-label="Direction">${opts({above:'crosses above',below:'crosses below'},t.direction||'above')}</select>`:''}</div></div>`).join('');
  $('own').innerHTML=cfg.ownership.map((r,i)=>`<div class="rule${r.enabled?'':' off'}" data-l="ownership" data-i="${i}"><input type="checkbox" data-f="enabled" aria-label="Use this rule"${r.enabled?' checked':''}><select data-f="who" aria-label="Holder">${opts(ON,r.who)}</select><button class="x" data-del aria-label="Remove ${ON[r.who]}">×</button><div class="fields">up by more than <input type="number" data-f="min_change" min="0" max="100" step="any" value="${r.min_change}" aria-label="Points"> points in a quarter</div></div>`).join('');
  $('ownnote').textContent=`Quarterly figures loaded for ${D.info.holdings||0} of ${list.length} companies.`;
  $('mode').value=cfg.settings.trigger_mode;$('win').value=cfg.settings.all_window_sessions;$('winrow').hidden=cfg.settings.trigger_mode!=='all';$('winrow').style.display=$('winrow').hidden?'none':'';

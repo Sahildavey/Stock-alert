@@ -46,6 +46,14 @@ Edit any rule on the dashboard and the results change at once. To use the new ru
 - Growth from a loss or zero is left blank because the percentage has no meaning.
 - Annual accounts are re-read weekly. Market cap, P/E and prices are read every run.
 
+## When an alert is sent
+
+A stock must meet **every** fundamental rule that is switched on. After that, **any one** technical trigger or FII/DII rule is enough. They do not have to happen together.
+
+## Volume surge
+
+Average daily volume of the last 5 sessions is compared with the average of the 90 sessions before them. The trigger fires on the day it first reaches 2 times, and only if the price is higher than 5 sessions ago. Every share bought is also sold, so volume alone cannot show buying; the price condition is what points to buying pressure. All four settings can be changed.
+
 ## FII and DII buying (optional signal)
 
 - The stakes come from each company's quarterly shareholding filing on NSE: *Institutions (Foreign)* for FII and *Institutions (Domestic)* for DII. DII includes mutual funds, insurers, banks and pension funds.

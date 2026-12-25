@@ -81,6 +81,19 @@ class Technicals(unittest.TestCase):
         for a, b in zip(engine.rsi(x, 14)[14:], 100 - 100 / (1 + g / l)):
             self.assertAlmostEqual(a, b, places=8)
 
+    def test_volume_surge(self):
+        t = {"type": "volume_surge", "recent": 5, "base": 90, "multiple": 2, "price": "up", "enabled": True}
+        close = [100.0] * 120 + [100.0 + i for i in range(1, 11)]
+        vol = [1000] * 120 + [3000] * 10
+        # 5-day average: 1400, 1800, 2200 -> crosses twice the 90-day 1000 on the third heavy day, once.
+        self.assertEqual(engine.trigger_hits(t, close, vol), [122])
+        self.assertEqual(engine.trigger_hits(t, close, [1000] * 120 + [1900] * 10), [])
+        falling = [100.0] * 120 + [100.0 - i for i in range(1, 11)]
+        self.assertEqual(engine.trigger_hits(t, falling, vol), [])
+        self.assertEqual(engine.trigger_hits({**t, "price": "any"}, falling, vol), [122])
+        gaps = list(vol); gaps[60:65] = [None] * 5
+        self.assertEqual(engine.trigger_hits(t, close, gaps), [122])
+
     def test_flat_prices_never_trigger(self):
         for t in CFG["technical"]:
             self.assertEqual(engine.trigger_hits(t, [100.1] * 320, [1] * 320), [])
@@ -96,13 +109,14 @@ class DashboardMatchesPython(unittest.TestCase):
         closes["DEMO02"][50:53] = [None] * 3; vols["DEMO02"][50:53] = [None] * 3
         extra = [{"type": "price_sma_cross", "period": 100, "direction": "below", "enabled": True},
                  {"type": "high_breakout", "days": 60, "enabled": True},
-                 {"type": "volume_spike", "period": 20, "multiple": 2, "enabled": True}]
+                 {"type": "volume_spike", "period": 20, "multiple": 2, "enabled": True},
+                 {"type": "volume_surge", "recent": 2, "base": 30, "multiple": 1.3, "price": "any", "enabled": True}]
         stocks = run.assemble(uni, cache, {}, dates, closes, vols, dt.date(2026, 12, 25))
         r = random.Random(2)
         for s in stocks.values():
             s["own"] = {w + "_chg": round(r.gauss(0, 2), 2) for w in engine.OWNERS} if r.random() > .1 else None
         for s in stocks.values():                          # the page only carries recent volume
-            s["vol"] = [None] * (len(dates) - 80) + s["vol"][-80:]
+            s["vol"] = [None] * (len(dates) - 270) + s["vol"][-270:]
         cfgs = []
         for mode in ("any", "all"):
             for tech in (CFG["technical"], CFG["technical"] + extra):
@@ -147,6 +161,30 @@ class FullRun(unittest.TestCase):
         self.assertIn("triggered", self.sent[0][0])
         run.main()
         self.assertEqual(len(self.sent), 1)                # nothing repeated
+
+    def test_all_fundamentals_and_any_single_trigger(self):
+        """Each trigger is made to fire alone. It must alert, but never for a stock failing one rule."""
+        n = 400
+        drop = [300 - .5 * i for i in range(n - 1)]                     # RSI at 0, 50 DMA below 200 DMA
+        cases = {"DMA": None, "RSI": (drop + [drop[-1] + 40], [1000] * n),
+                 "Volume surge": (drop + [drop[-1] + 4], [1000] * (n - 1) + [9000])}
+        for k in range(1, n):                                          # a rise that crosses exactly on the last day
+            c = [300 - .3 * i for i in range(n - k)] + [300 - .3 * (n - k - 1) + 1.0 * i for i in range(1, k + 1)]
+            if n - 1 in engine.trigger_hits(CFG["technical"][0], c, [1000] * n):
+                cases["DMA"] = (c, [1000] * n); break
+        good = dict(market_cap_cr=20000, sales_growth_yoy=20, sales_cagr_3y=20, profit_growth_yoy=25, profit_cagr_3y=25,
+                    peg=.9, roe_min_3y=20, roce=20, roe=20)
+        dates = [f"{i:04d}" for i in range(n)]
+        for name, (close, vol) in cases.items():
+            stock = lambda m: {"name": "x", "metrics": m, "flags": [], "close": close, "vol": vol}
+            got = run.new_alerts(CFG, {"OK": stock(good)}, dates, None, set())
+            self.assertEqual(len(got), 1, name)
+            self.assertEqual(len(got[0]["labels"]), 1, name)            # this one trigger and no other
+            self.assertIn(name, got[0]["labels"][0])
+            for rule in CFG["fundamental"]:
+                worse = 5 if rule["op"] == "<=" else 1
+                for bad in (worse, None):
+                    self.assertEqual(run.new_alerts(CFG, {"NO": stock({**good, rule["metric"]: bad})}, dates, None, set()), [])
 
     def test_fii_buying_alerts_once_a_quarter_and_only_after_the_filter(self):
         (self.tmp / "state.json").write_text(json.dumps({"last_session": self.dates[-1]}))
