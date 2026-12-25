@@ -77,6 +77,7 @@ def fetch_universe(floor_cr):
             "dividend_yield": _clean(q.get("dividendYield")),
             "fin_currency": q.get("financialCurrency") or "INR",
             "last_price": _clean(q.get("regularMarketPrice")),
+            "high52": _clean(q.get("fiftyTwoWeekHigh")), "low52": _clean(q.get("fiftyTwoWeekLow")),
             "last_volume": _clean(q.get("regularMarketVolume")),
             "last_time": _clean(q.get("regularMarketTime")),
         }

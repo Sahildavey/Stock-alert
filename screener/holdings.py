@@ -46,7 +46,7 @@ def is_quarter_end(d):
 
 
 def parse_filing(raw):
-    """Return {'fii': %, 'dii': %} from one filing, or None if it does not add up."""
+    """Return the FII, DII, promoter and pledged percentages, or None if they do not add up."""
     root = ET.fromstring(raw)
     local = lambda t: t.rsplit("}", 1)[-1].rsplit(":", 1)[-1]
     contexts = {}
@@ -54,8 +54,11 @@ def parse_filing(raw):
         if local(c.tag) == "context":
             members = [local((e.text or "").strip()) for e in c.iter() if local(e.tag) in ("explicitMember", "typedMember")]
             contexts[c.get("id")] = members[0] if len(members) == 1 else None
-    got = {}
+    got, pledge = {}, 0.0
     for e in root:
+        if (local(e.tag) == "EncumberedShareUnderPledgedAsPercentageOfTotalNumberOfShares"
+                and TOTALS.get(contexts.get(e.get("contextRef"))) == "promoter" and (e.text or "").strip()):
+            pledge = float(e.text)      # share of the promoters' own holding
         if local(e.tag) == "ShareholdingAsAPercentageOfTotalNumberOfShares":
             key = TOTALS.get(contexts.get(e.get("contextRef")))
             if key and (e.text or "").strip():
@@ -69,7 +72,8 @@ def parse_filing(raw):
     # Control total: institutions and the rest of the public cannot exceed the public total.
     if fii + dii + got.get("others", 0.0) > got["public"] + 0.1 or got["public"] > 100.1:
         return None
-    return {"fii": round(fii, 2), "dii": round(dii, 2)}
+    return {"fii": round(fii, 2), "dii": round(dii, 2),
+            "promoter": round(got.get("promoter", 0.0), 2), "pledge": round(pledge * scale, 2)}
 
 
 def _read_index(cache, symbols, start, end):
@@ -96,8 +100,9 @@ def _read_index(cache, symbols, start, end):
         start = stop + dt.timedelta(days=1)
 
 
-def refresh(cache, symbols, today, budget=BUDGET):
-    """symbols: most important first. Updates the cache and returns an error text or ''."""
+def refresh(cache, symbols, today, budget=BUDGET, detail=()):
+    """symbols: most important first. detail: those that also need promoter figures.
+    Updates the cache and returns an error text or ''."""
     cache.setdefault("stocks", {})
     known, failures, began = set(symbols), 0, time.monotonic()
     last = cache.get("listed_to")
@@ -115,7 +120,7 @@ def refresh(cache, symbols, today, budget=BUDGET):
         mine = cache["stocks"].get(sym, {})
         for quarter in sorted(mine, reverse=True)[:2]:
             f = mine[quarter]
-            if "fii" in f or f.get("bad"):
+            if f.get("bad") or ("fii" in f and ("promoter" in f or sym not in detail)):
                 continue
             if time.monotonic() - began > budget:
                 print(f"  Read {done} filings; the rest carry over to the next run")
@@ -158,5 +163,8 @@ def latest_change(filings, today):
     out = {"quarter": newest, "filed": a["filed"][:10], "fii": a["fii"], "dii": a["dii"],
            "both": round(a["fii"] + a["dii"], 2)}
     out["fii_chg"], out["dii_chg"] = round(a["fii"] - b["fii"], 2), round(a["dii"] - b["dii"], 2)
+    if "promoter" in a:
+        out["promoter"], out["pledge"] = a["promoter"], a["pledge"]
+        out["promoter_chg"] = round(a["promoter"] - b["promoter"], 2) if "promoter" in b else None
     out["both_chg"] = round(out["fii_chg"] + out["dii_chg"], 2)
     return out

@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT))
 import pandas as pd
 import demo
 import run
-from screener import data, engine, holdings, notify
+from screener import data, engine, extras, holdings, notify
 
 CFG = json.loads((ROOT / "config/criteria.json").read_text())
 CR = 1e7
@@ -148,7 +148,7 @@ class FullRun(unittest.TestCase):
         for name, f in dict(CACHE="cache.json", LOG="log.csv", STATE="state.json", HOLDINGS="hold.json", PROFILES="prof.json", UNIVERSE="uni.json", SITE="site/index.html").items():
             p = mock.patch.object(run, name, self.tmp / f); p.start(); self.addCleanup(p.stop)
         self.own = {}
-        for target, fn in [(holdings, dict(refresh=lambda c, s, t: c.update(stocks=self.own) or "")), (data, dict(fetch_universe=lambda f: self.u, refresh_statements=lambda u, c, t: c, refresh_profiles=lambda c, t, d: {k: {"industry": "Widgets", "sector": "Industrials", "about": "Makes widgets."} for k in t},
+        for target, fn in [(extras, dict(gather=lambda *a: {"nifty": [], "results": {}, "quarters": {}})), (holdings, dict(refresh=lambda c, s, t, detail=(): c.update(stocks=self.own) or "")), (data, dict(fetch_universe=lambda f: self.u, refresh_statements=lambda u, c, t: c, refresh_profiles=lambda c, t, d: {k: {"industry": "Widgets", "sector": "Industrials", "about": "Makes widgets."} for k in t},
                                        fetch_prices=lambda u: (self.dates, self.cl, self.vo))),
                            (notify, dict(send=lambda *a: self.sent.append(a)))]:
             for k, v in fn.items():
@@ -256,16 +256,19 @@ class FullRun(unittest.TestCase):
 class Shareholding(unittest.TestCase):
     @staticmethod
     def filing(**pct):
-        name = {"fii": "InstitutionsForeign", "dii": "InstitutionsDomestic", "public": "PublicShareholding", "others": "NonInstitutions"}
+        name = {"fii": "InstitutionsForeign", "dii": "InstitutionsDomestic", "public": "PublicShareholding", "others": "NonInstitutions", "promoter": "ShareholdingOfPromoterAndPromoterGroup"}
         ctx = "".join(f'<x:context id="{k}"><x:scenario><d:explicitMember dimension="a">s:{name[k]}Member</d:explicitMember></x:scenario></x:context>' for k in pct)
         val = "".join(f'<s:ShareholdingAsAPercentageOfTotalNumberOfShares contextRef="{k}">{v}</s:ShareholdingAsAPercentageOfTotalNumberOfShares>' for k, v in pct.items())
         return f'<x:xbrl xmlns:x="u:x" xmlns:d="u:d" xmlns:s="u:s">{ctx}{val}</x:xbrl>'.encode()
 
     def test_parse(self):
         p = holdings.parse_filing
-        self.assertEqual(p(self.filing(fii=.1896, dii=.2871, others=.2383, public=.715)), {"fii": 18.96, "dii": 28.71})
-        self.assertEqual(p(self.filing(fii=18.96, dii=28.71, public=71.5)), {"fii": 18.96, "dii": 28.71})
-        self.assertEqual(p(self.filing(dii=.1, public=.4)), {"fii": 0.0, "dii": 10.0})
+        self.assertEqual(p(self.filing(fii=.1896, dii=.2871, others=.2383, public=.715)), {"fii": 18.96, "dii": 28.71, "promoter": 0.0, "pledge": 0.0})
+        self.assertEqual(p(self.filing(fii=18.96, dii=28.71, public=71.5))["fii"], 18.96)
+        self.assertEqual(p(self.filing(dii=.1, public=.4))["fii"], 0.0)
+        tag = '<s:EncumberedShareUnderPledgedAsPercentageOfTotalNumberOfShares contextRef="promoter">0.2485</s:EncumberedShareUnderPledgedAsPercentageOfTotalNumberOfShares></x:xbrl>'
+        got = p(self.filing(promoter=.6285, public=.3715, fii=.1).replace(b"</x:xbrl>", tag.encode()))
+        self.assertEqual((got["promoter"], got["pledge"]), (62.85, 24.85))
         self.assertIsNone(p(self.filing(fii=.5, dii=.3, public=.6)))       # does not add up
         self.assertIsNone(p(self.filing(fii=.5)))
 
@@ -294,6 +297,44 @@ class Shareholding(unittest.TestCase):
         with mock.patch.object(holdings, "_get", side_effect=OSError("403")):
             self.assertIn("403", holdings.refresh(c, ["A"], dt.date(2026, 12, 26)))
         self.assertIn("fii", c["stocks"]["A"]["2026-09-30"])
+
+
+class Extras(unittest.TestCase):
+    def test_returns_and_dates(self):
+        s = [("2025-12-24", 80.0), ("2026-06-23", 90.0), ("2026-06-25", 95.0), ("2026-11-24", 100.0), ("2026-12-24", 110.0)]
+        self.assertAlmostEqual(extras.price_return(s, 1), 10.0)
+        self.assertAlmostEqual(extras.price_return(s, 6), (110 / 90 - 1) * 100)
+        self.assertAlmostEqual(extras.price_return(s, 12), 37.5)
+        self.assertIsNone(extras.price_return(s[1:], 12))
+        self.assertEqual(extras.months_back(dt.date(2026, 3, 31), 1), dt.date(2026, 2, 28))
+        d = extras.results_deadline
+        self.assertEqual(d(dt.date(2026, 12, 25)), dt.date(2027, 2, 14))
+        self.assertEqual(d(dt.date(2027, 1, 5)), dt.date(2027, 2, 14))
+        self.assertEqual(d(dt.date(2027, 2, 20)), dt.date(2027, 5, 30))
+
+    def test_quarter_growth(self):
+        cols = [pd.Timestamp(x) for x in ("2026-09-30", "2026-06-30", "2025-09-30")]
+        nan = float("nan")
+        q = extras.quarter_growth(pd.DataFrame([[872e7, 638e7, 1223e7], [193e7, 109e7, nan], [193e7, 109e7, 387e7]],
+                                               ["TotalRevenue", "NetIncomeCommonStockholders", "NetIncome"], cols))
+        self.assertAlmostEqual(q["sales_growth"], -28.7, places=1); self.assertAlmostEqual(q["profit_growth"], -50.1, places=1)
+        self.assertIsNone(extras.quarter_growth(pd.DataFrame([[1.0]], ["TotalRevenue"], cols[:1]))["sales_growth"])
+
+    def test_results_dates(self):
+        rows = [{"symbol": "A", "purpose": "Financial Results", "date": "28-Jan-2027"}, {"symbol": "A", "purpose": "Financial Results/Dividend", "date": "20-Jan-2027"},
+                {"symbol": "B", "purpose": "Fund Raising", "date": "20-Jan-2027"}, {"symbol": "C", "purpose": "Financial Results", "date": "01-Dec-2026"}]
+        with mock.patch.object(holdings, "_get", return_value=json.dumps(rows).encode()):
+            self.assertEqual(extras.results_dates(dt.date(2026, 12, 25)), {"A": dt.date(2027, 1, 20)})
+
+    def test_facts_survive_missing_sources(self):
+        uni, cache, dates, closes, vols = demo.make(3)
+        s = run.assemble(uni, cache, {}, dates, closes, vols, dt.date(2026, 12, 25))["DEMO01"]
+        with mock.patch.object(extras, "fetch_nifty", side_effect=OSError("x")), mock.patch.object(extras, "results_dates", side_effect=OSError("x")), \
+             mock.patch.object(extras.yf, "Ticker", side_effect=lambda t: mock.Mock(get_income_stmt=mock.Mock(side_effect=OSError("x")))), mock.patch.object(extras.time, "sleep"):
+            got = extras.gather([{"symbol": "DEMO01"}], uni, dates[-1], dt.date(2026, 12, 25))
+        f = dict(extras.facts(CFG, "DEMO01", s, {}, s["close"][-1], dates, got, [], dt.date(2026, 12, 25)))
+        self.assertEqual(f["Latest quarter"], [("Results", "not available")])
+        self.assertEqual(dict(f["What else to know"])["Next results"], "date not announced (due by 14 Feb 2027)")
 
 
 class YahooShapes(unittest.TestCase):
@@ -367,7 +408,7 @@ class YahooShapes(unittest.TestCase):
         m = {k: None for k in engine.METRICS}
         a = {"symbol": "M&M", "name": "A <b>", "date": "2026-12-24", "labels": ["RSI(14) crossed above 60"],
              "close": 10.0, "metrics": m, "flags": [], "price": 1234.5, "price_at": "24 Dec", "day_change": -1.5,
-             "rules": [("PEG ratio", "0.80", "at most 1.00")]}
+             "rules": [("PEG ratio", "0.80", "at most 1.00")], "facts": [("Price", [("52-week high", "₹2,000")])]}
         b = {**a, "labels": ["DII stake up"], "filing": True, "date": "2026-10-15"}
         with mock.patch.object(notify.smtplib, "SMTP_SSL") as S, \
              mock.patch.dict(os.environ, {"EMAIL_USER": "a@b.c", "EMAIL_APP_PASSWORD": "x y"}):

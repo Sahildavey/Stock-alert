@@ -63,6 +63,13 @@ Average daily volume of the last 5 sessions is compared with the average of the 
 - A stake can also change through a new share issue, a buyback or reclassification, not only by buying in the market.
 - Companies that file only on BSE have no figures here. A filing whose totals do not add up is ignored.
 
+## Extra facts in the email
+
+- Returns are price changes over calendar months, without dividends, beside the Nifty 50 for the same dates.
+- The latest quarter is compared with the same quarter a year earlier. Yahoo sometimes lacks the year-ago figure, and the email then says so.
+- Pledged shares are a percentage of the promoters' own holding, from the NSE shareholding filing.
+- The results date comes from NSE once the company announces it. Until then the email shows the last date allowed: 45 days after the quarter, or 60 after the March year end.
+
 ## Company descriptions
 
 Industry, sector and the short description come from Yahoo Finance. They are read once for each stock that passes the filter and renewed about every six months.

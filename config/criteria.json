@@ -16,7 +16,7 @@
   ],
   "technical": [
     {"type": "sma_cross", "fast": 50, "slow": 200, "direction": "above", "enabled": true},
-    {"type": "rsi_cross", "period": 14, "level": 60, "direction": "above", "enabled": true},
+    {"type": "rsi_cross", "period": 14, "level": 70, "direction": "above", "enabled": true},
     {"type": "volume_surge", "recent": 5, "base": 90, "multiple": 5, "price": "up", "enabled": true}
   ],
   "ownership": [
