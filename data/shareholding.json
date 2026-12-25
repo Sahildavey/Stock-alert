@@ -909,10 +909,14 @@
 },
 "AARTIPHARM": {
 "2026-06-30": {
+"dii": 7.22,
+"fii": 8.17,
 "filed": "2026-07-16T14:27:04",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1694024_16072026022654_WEB.xml"
 },
 "2026-09-30": {
+"dii": 8.4,
+"fii": 8.15,
 "filed": "2026-10-17T10:44:09",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1740546_17102026104401_WEB.xml"
 }
@@ -975,20 +979,28 @@
 },
 "ABLBL": {
 "2026-06-30": {
+"dii": 20.81,
+"fii": 12.69,
 "filed": "2026-07-21T17:25:07",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1698464_21072026052501_WEB.xml"
 },
 "2026-09-30": {
+"dii": 20.95,
+"fii": 12.29,
 "filed": "2026-10-19T18:28:29",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1741887_19102026062823_WEB.xml"
 }
 },
 "ABREL": {
 "2026-06-30": {
+"dii": 16.63,
+"fii": 9.26,
 "filed": "2026-07-20T17:01:34",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1697008_20072026050127_WEB.xml"
 },
 "2026-09-30": {
+"dii": 16.85,
+"fii": 8.99,
 "filed": "2026-10-19T21:08:11",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1742103_19102026090804_WEB.xml"
 }
@@ -1037,10 +1049,14 @@
 },
 "ACI": {
 "2026-06-30": {
+"dii": 24.18,
+"fii": 11.0,
 "filed": "2026-07-20T18:25:15",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1697306_20072026062511_WEB.xml"
 },
 "2026-09-30": {
+"dii": 21.33,
+"fii": 10.41,
 "filed": "2026-10-19T17:17:08",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1741704_19102026051702_WEB.xml"
 }
@@ -1215,10 +1231,14 @@
 },
 "AFCONS": {
 "2026-06-30": {
+"dii": 20.07,
+"fii": 12.14,
 "filed": "2026-07-21T14:27:37",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1698053_21072026022729_WEB.xml"
 },
 "2026-09-30": {
+"dii": 18.0,
+"fii": 10.92,
 "filed": "2026-10-21T14:13:35",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1742713_21102026021326_WEB.xml"
 }
@@ -1351,10 +1371,14 @@
 },
 "ALKYLAMINE": {
 "2026-06-30": {
+"dii": 3.11,
+"fii": 3.49,
 "filed": "2026-07-20T15:56:18",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1696827_20072026035613_WEB.xml"
 },
 "2026-09-30": {
+"dii": 3.26,
+"fii": 3.46,
 "filed": "2026-10-16T12:42:51",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1739621_16102026124246_WEB.xml"
 }
@@ -1571,10 +1595,14 @@
 },
 "ARE&M": {
 "2026-06-30": {
+"dii": 15.3,
+"fii": 17.34,
 "filed": "2026-07-20T15:59:21",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1696837_20072026035914_WEB.xml"
 },
 "2026-09-30": {
+"dii": 14.93,
+"fii": 17.24,
 "filed": "2026-10-15T17:34:44",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1739121_15102026053436_WEB.xml"
 }
@@ -1595,10 +1623,14 @@
 },
 "ASAHIINDIA": {
 "2026-06-30": {
+"dii": 5.26,
+"fii": 4.86,
 "filed": "2026-07-21T15:37:01",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1698182_21072026033651_WEB.xml"
 },
 "2026-09-30": {
+"dii": 5.17,
+"fii": 4.6,
 "filed": "2026-10-16T15:08:44",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1739818_16102026030835_WEB.xml"
 }
@@ -1865,10 +1897,14 @@
 },
 "AXISCADES": {
 "2026-06-30": {
+"dii": 1.97,
+"fii": 1.45,
 "filed": "2026-07-20T18:05:10",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1697237_20072026060506_WEB.xml"
 },
 "2026-09-30": {
+"dii": 10.18,
+"fii": 1.57,
 "filed": "2026-10-21T15:57:54",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1742924_21102026035749_WEB.xml"
 }
@@ -1973,20 +2009,28 @@
 },
 "BALAMINES": {
 "2026-06-30": {
+"dii": 1.59,
+"fii": 3.17,
 "filed": "2026-07-20T15:51:12",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1696811_20072026035106_WEB.xml"
 },
 "2026-09-30": {
+"dii": 1.5,
+"fii": 3.25,
 "filed": "2026-10-19T17:45:19",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1741779_19102026054513_WEB.xml"
 }
 },
 "BALKRISIND": {
 "2026-06-30": {
+"dii": 24.61,
+"fii": 10.32,
 "filed": "2026-07-20T18:13:32",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1697264_20072026061328_WEB.xml"
 },
 "2026-09-30": {
+"dii": 25.46,
+"fii": 9.07,
 "filed": "2026-10-16T18:25:51",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1740308_16102026062546_WEB.xml"
 }
@@ -2035,10 +2079,14 @@
 },
 "BANDHANBNK": {
 "2026-06-30": {
+"dii": 27.48,
+"fii": 18.65,
 "filed": "2026-07-21T20:25:57",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1698905_21072026082551_WEB.xml"
 },
 "2026-09-30": {
+"dii": 29.27,
+"fii": 17.16,
 "filed": "2026-10-16T13:22:33",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1739681_16102026012227_WEB.xml"
 }
@@ -2073,20 +2121,28 @@
 },
 "BASF": {
 "2026-06-30": {
+"dii": 6.29,
+"fii": 5.21,
 "filed": "2026-07-15T18:30:01",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1693542_15072026062954_WEB.xml"
 },
 "2026-09-30": {
+"dii": 5.94,
+"fii": 5.16,
 "filed": "2026-10-27T11:14:25",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1745811_26102026035641_WEB.xml"
 }
 },
 "BATAINDIA": {
 "2026-06-30": {
+"dii": 27.23,
+"fii": 6.38,
 "filed": "2026-07-17T12:55:03",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1694924_17072026125457_WEB.xml"
 },
 "2026-09-30": {
+"dii": 26.17,
+"fii": 5.75,
 "filed": "2026-10-19T13:47:05",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1741313_19102026014658_WEB.xml"
 }
@@ -2107,30 +2163,42 @@
 },
 "BBTC": {
 "2026-06-30": {
+"dii": 1.03,
+"fii": 9.46,
 "filed": "2026-07-21T11:49:48",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1697800_21072026114942_WEB.xml"
 },
 "2026-09-30": {
+"dii": 0.81,
+"fii": 9.61,
 "filed": "2026-10-19T19:10:44",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1741960_19102026071037_WEB.xml"
 }
 },
 "BDL": {
 "2026-06-30": {
+"dii": 11.53,
+"fii": 1.69,
 "filed": "2026-07-09T17:08:07",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1689883_09072026050801_WEB.xml"
 },
 "2026-09-30": {
+"dii": 10.8,
+"fii": 1.76,
 "filed": "2026-10-14T17:25:19",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1737916_14102026052513_WEB.xml"
 }
 },
 "BECTORFOOD": {
 "2026-06-30": {
+"dii": 25.95,
+"fii": 8.07,
 "filed": "2026-07-17T14:45:01",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1695047_17072026024457_WEB.xml"
 },
 "2026-09-30": {
+"dii": 25.62,
+"fii": 6.04,
 "filed": "2026-10-19T11:04:28",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1741140_19102026110422_WEB.xml"
 }
@@ -2165,10 +2233,14 @@
 },
 "BEML": {
 "2026-06-30": {
+"dii": 19.39,
+"fii": 5.48,
 "filed": "2026-07-17T14:25:17",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1695010_17072026022513_WEB.xml"
 },
 "2026-09-30": {
+"dii": 21.52,
+"fii": 5.26,
 "filed": "2026-10-14T15:07:21",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1737648_14102026030717_WEB.xml"
 }
@@ -2189,10 +2261,14 @@
 },
 "BHARATCOAL": {
 "2026-06-30": {
+"dii": 1.05,
+"fii": 0.38,
 "filed": "2026-07-13T17:12:54",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1691555_13072026051249_WEB.xml"
 },
 "2026-09-30": {
+"dii": 0.98,
+"fii": 0.06,
 "filed": "2026-10-17T14:19:13",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1740686_17102026021909_WEB.xml"
 }
@@ -2269,10 +2345,14 @@
 },
 "BIOCON": {
 "2026-06-30": {
+"dii": 23.38,
+"fii": 8.14,
 "filed": "2026-07-21T12:59:49",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1697926_21072026125942_WEB.xml"
 },
 "2026-09-30": {
+"dii": 29.3,
+"fii": 8.64,
 "filed": "2026-10-21T19:03:55",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1743438_21102026070347_WEB.xml"
 }
@@ -2539,10 +2619,14 @@
 },
 "CANHLIFE": {
 "2026-06-30": {
+"dii": 29.67,
+"fii": 5.43,
 "filed": "2026-07-20T16:51:18",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1696979_20072026045114_WEB.xml"
 },
 "2026-09-30": {
+"dii": 30.16,
+"fii": 4.92,
 "filed": "2026-10-19T17:57:22",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1741804_19102026055717_WEB.xml"
 }
@@ -2563,10 +2647,14 @@
 },
 "CARBORUNIV": {
 "2026-06-30": {
+"dii": 29.06,
+"fii": 11.13,
 "filed": "2026-07-21T11:13:43",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1697761_21072026111336_WEB.xml"
 },
 "2026-09-30": {
+"dii": 28.76,
+"fii": 11.1,
 "filed": "2026-10-20T17:01:37",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1742320_20102026050130_WEB.xml"
 }
@@ -2671,10 +2759,14 @@
 },
 "CELLO": {
 "2026-06-30": {
+"dii": 15.15,
+"fii": 3.24,
 "filed": "2026-12-09T11:54:35",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1761938_27112026063810_WEB.xml"
 },
 "2026-09-30": {
+"dii": 14.56,
+"fii": 2.03,
 "filed": "2026-10-13T18:24:27",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1737211_13102026062419_WEB.xml"
 }
@@ -2709,10 +2801,14 @@
 },
 "CENTUM": {
 "2026-06-30": {
+"dii": 19.67,
+"fii": 3.31,
 "filed": "2026-07-16T16:50:37",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1694314_16072026045035_WEB.xml"
 },
 "2026-09-30": {
+"dii": 19.97,
+"fii": 3.73,
 "filed": "2026-10-15T14:26:17",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1738718_15102026022613_WEB.xml"
 }
@@ -2733,20 +2829,28 @@
 },
 "CERA": {
 "2026-06-30": {
+"dii": 14.06,
+"fii": 15.43,
 "filed": "2026-07-13T15:46:22",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1691388_13072026034617_WEB.xml"
 },
 "2026-09-30": {
+"dii": 14.14,
+"fii": 15.55,
 "filed": "2026-10-15T17:13:36",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1739066_15102026051331_WEB.xml"
 }
 },
 "CESC": {
 "2026-06-30": {
+"dii": 26.14,
+"fii": 11.47,
 "filed": "2026-12-07T15:09:18",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1763676_07122026024434_WEB.xml"
 },
 "2026-09-30": {
+"dii": 24.94,
+"fii": 11.49,
 "filed": "2026-12-07T15:08:55",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1763673_07122026023949_WEB.xml"
 }
@@ -2809,10 +2913,14 @@
 },
 "CHEMPLASTS": {
 "2026-06-30": {
+"dii": 23.71,
+"fii": 12.02,
 "filed": "2026-07-17T17:31:38",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1695450_17072026053134_WEB.xml"
 },
 "2026-09-30": {
+"dii": 22.41,
+"fii": 10.66,
 "filed": "2026-10-20T18:03:38",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1742349_20102026060335_WEB.xml"
 }
@@ -2875,10 +2983,14 @@
 },
 "CIEINDIA": {
 "2026-06-30": {
+"dii": 20.65,
+"fii": 4.95,
 "filed": "2026-07-15T14:47:22",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1693049_15072026024717_WEB.xml"
 },
 "2026-09-30": {
+"dii": 20.75,
+"fii": 4.68,
 "filed": "2026-10-12T17:19:15",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1736250_12102026051909_WEB.xml"
 }
@@ -3005,10 +3117,14 @@
 },
 "CONCOR": {
 "2026-06-30": {
+"dii": 29.86,
+"fii": 7.85,
 "filed": "2026-07-21T13:28:07",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1697975_21072026012801_WEB.xml"
 },
 "2026-09-30": {
+"dii": 30.01,
+"fii": 8.08,
 "filed": "2026-10-19T16:51:20",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1741633_19102026045114_WEB.xml"
 }
@@ -3029,10 +3145,14 @@
 },
 "CORDELIA": {
 "2026-06-30": {
+"dii": 1.09,
+"fii": 6.41,
 "filed": "2026-07-18T16:30:51",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1696159_18072026043047_WEB.xml"
 },
 "2026-09-30": {
+"dii": 0.34,
+"fii": 2.73,
 "filed": "2026-10-12T19:25:28",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1736447_12102026072522_WEB.xml"
 }
@@ -3123,20 +3243,28 @@
 },
 "CROMPTON": {
 "2026-06-30": {
+"dii": 66.46,
+"fii": 19.89,
 "filed": "2026-07-20T11:56:53",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1696472_20072026115649_WEB.xml"
 },
 "2026-09-30": {
+"dii": 65.8,
+"fii": 19.2,
 "filed": "2026-10-21T17:44:26",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1743188_21102026054422_WEB.xml"
 }
 },
 "CUB": {
 "2026-06-30": {
+"dii": 44.85,
+"fii": 18.65,
 "filed": "2026-07-17T18:25:43",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1695604_17072026062538_WEB.xml"
 },
 "2026-09-30": {
+"dii": 47.99,
+"fii": 17.4,
 "filed": "2026-10-15T16:50:30",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1739010_15102026045025_WEB.xml"
 }
@@ -3171,20 +3299,28 @@
 },
 "CYIENT": {
 "2026-06-30": {
+"dii": 39.0,
+"fii": 14.52,
 "filed": "2026-08-04T15:26:28",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1707393_04082026012341_WEB.xml"
 },
 "2026-09-30": {
+"dii": 38.96,
+"fii": 14.71,
 "filed": "2026-10-21T16:42:45",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1743051_21102026044240_WEB.xml"
 }
 },
 "CYIENTDLM": {
 "2026-06-30": {
+"dii": 29.19,
+"fii": 0.25,
 "filed": "2026-07-20T19:27:26",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1697470_20072026072720_WEB.xml"
 },
 "2026-09-30": {
+"dii": 27.12,
+"fii": 2.43,
 "filed": "2026-10-08T15:06:52",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1734251_08102026030648_WEB.xml"
 }
@@ -3247,10 +3383,14 @@
 },
 "DCBBANK": {
 "2026-06-30": {
+"dii": 32.28,
+"fii": 13.48,
 "filed": "2026-07-17T17:18:07",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1695410_17072026051800_WEB.xml"
 },
 "2026-09-30": {
+"dii": 30.41,
+"fii": 15.47,
 "filed": "2026-10-16T12:33:51",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1739608_16102026123343_WEB.xml"
 }
@@ -3271,20 +3411,28 @@
 },
 "DEEPAKFERT": {
 "2026-06-30": {
+"dii": 14.69,
+"fii": 10.02,
 "filed": "2026-07-20T16:12:41",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1696870_20072026041237_WEB.xml"
 },
 "2026-09-30": {
+"dii": 14.47,
+"fii": 10.15,
 "filed": "2026-10-21T16:25:50",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1742995_21102026042546_WEB.xml"
 }
 },
 "DEEPAKNTR": {
 "2026-06-30": {
+"dii": 23.76,
+"fii": 6.25,
 "filed": "2026-07-21T11:05:35",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1697750_21072026110530_WEB.xml"
 },
 "2026-09-30": {
+"dii": 22.5,
+"fii": 6.4,
 "filed": "2026-10-15T18:12:22",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1739232_15102026061215_WEB.xml"
 }
@@ -3579,10 +3727,14 @@
 },
 "EMBDL": {
 "2026-06-30": {
+"dii": 3.02,
+"fii": 23.43,
 "filed": "2026-07-21T12:54:29",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1697919_21072026125425_WEB.xml"
 },
 "2026-09-30": {
+"dii": 3.03,
+"fii": 24.01,
 "filed": "2026-10-16T18:26:47",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1740310_16102026062643_WEB.xml"
 }
@@ -3687,10 +3839,14 @@
 },
 "EQUITASBNK": {
 "2026-06-30": {
+"dii": 51.26,
+"fii": 15.7,
 "filed": "2026-07-17T20:01:15",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1695755_17072026080109_WEB.xml"
 },
 "2026-09-30": {
+"dii": 52.24,
+"fii": 15.8,
 "filed": "2026-10-15T15:29:26",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1738817_15102026032922_WEB.xml"
 }
@@ -3789,10 +3945,14 @@
 },
 "EXIDEIND": {
 "2026-06-30": {
+"dii": 19.3,
+"fii": 10.63,
 "filed": "2026-07-20T17:45:02",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1697163_20072026054456_WEB.xml"
 },
 "2026-09-30": {
+"dii": 17.57,
+"fii": 13.21,
 "filed": "2026-10-13T16:17:34",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1736957_13102026041727_WEB.xml"
 }
@@ -3827,20 +3987,28 @@
 },
 "FDC": {
 "2026-06-30": {
+"dii": 6.31,
+"fii": 1.4,
 "filed": "2026-07-17T16:27:15",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1695266_17072026042710_WEB.xml"
 },
 "2026-09-30": {
+"dii": 6.59,
+"fii": 1.58,
 "filed": "2026-10-17T16:59:02",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1740864_17102026045856_WEB.xml"
 }
 },
 "FEDERALBNK": {
 "2026-06-30": {
+"dii": 49.28,
+"fii": 27.71,
 "filed": "2026-07-21T19:56:38",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1698856_21072026075633_WEB.xml"
 },
 "2026-09-30": {
+"dii": 49.28,
+"fii": 28.55,
 "filed": "2026-10-17T16:28:55",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1740825_17102026042848_WEB.xml"
 }
@@ -3903,10 +4071,14 @@
 },
 "FIRSTCRY": {
 "2026-06-30": {
+"dii": 22.71,
+"fii": 3.61,
 "filed": "2026-07-16T15:20:39",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1694104_16072026032035_WEB.xml"
 },
 "2026-09-30": {
+"dii": 22.07,
+"fii": 5.63,
 "filed": "2026-10-13T18:17:17",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1737199_13102026061712_WEB.xml"
 }
@@ -3927,10 +4099,14 @@
 },
 "FLUOROCHEM": {
 "2026-06-30": {
+"dii": 13.33,
+"fii": 4.41,
 "filed": "2026-07-13T15:40:33",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1691380_13072026034028_WEB.xml"
 },
 "2026-09-30": {
+"dii": 13.32,
+"fii": 4.53,
 "filed": "2026-10-09T15:16:30",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1734845_09102026031625_WEB.xml"
 }
@@ -4035,10 +4211,14 @@
 },
 "GALAXYSURF": {
 "2026-06-30": {
+"dii": 13.52,
+"fii": 3.82,
 "filed": "2026-07-13T16:31:03",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1691471_13072026043056_WEB.xml"
 },
 "2026-09-30": {
+"dii": 13.12,
+"fii": 3.94,
 "filed": "2026-10-14T17:55:14",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1737987_14102026055507_WEB.xml"
 }
@@ -4185,10 +4365,14 @@
 },
 "GMMPFAUDLR": {
 "2026-06-30": {
+"dii": 18.42,
+"fii": 14.39,
 "filed": "2026-07-21T19:10:25",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1698762_21072026071018_WEB.xml"
 },
 "2026-09-30": {
+"dii": 19.15,
+"fii": 13.22,
 "filed": "2026-12-10T20:02:31",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1749574_30102026114617_WEB.xml"
 }
@@ -4223,10 +4407,14 @@
 },
 "GNFC": {
 "2026-06-30": {
+"dii": 11.02,
+"fii": 13.11,
 "filed": "2026-07-06T15:58:30",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1688431_06072026035825_WEB.xml"
 },
 "2026-09-30": {
+"dii": 9.21,
+"fii": 13.7,
 "filed": "2026-10-13T09:00:42",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1736496_13102026090034_WEB.xml"
 }
@@ -4311,10 +4499,14 @@
 },
 "GOKEX": {
 "2026-06-30": {
+"dii": 43.41,
+"fii": 14.46,
 "filed": "2026-07-20T17:46:28",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1697165_20072026054623_WEB.xml"
 },
 "2026-09-30": {
+"dii": 44.78,
+"fii": 13.42,
 "filed": "2026-10-15T13:36:18",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1738665_15102026013613_WEB.xml"
 }
@@ -4391,10 +4583,14 @@
 },
 "GRAPHITE": {
 "2026-06-30": {
+"dii": 10.24,
+"fii": 6.03,
 "filed": "2026-07-20T11:59:46",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1696478_20072026115941_WEB.xml"
 },
 "2026-09-30": {
+"dii": 9.67,
+"fii": 8.11,
 "filed": "2026-10-16T13:44:59",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1739693_16102026014452_WEB.xml"
 }
@@ -4443,10 +4639,14 @@
 },
 "GREENLAM": {
 "2026-06-30": {
+"dii": 10.9,
+"fii": 1.47,
 "filed": "2026-07-21T13:08:50",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1697937_21072026010844_WEB.xml"
 },
 "2026-09-30": {
+"dii": 10.81,
+"fii": 1.35,
 "filed": "2026-10-18T17:53:36",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1741083_18102026055328_WEB.xml"
 }
@@ -4467,10 +4667,14 @@
 },
 "GRINFRA": {
 "2026-06-30": {
+"dii": 19.49,
+"fii": 2.45,
 "filed": "2026-07-15T19:28:41",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1693633_15072026072836_WEB.xml"
 },
 "2026-09-30": {
+"dii": 19.55,
+"fii": 2.31,
 "filed": "2026-10-19T17:10:59",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1741688_19102026051054_WEB.xml"
 }
@@ -4519,10 +4723,14 @@
 },
 "GSFC": {
 "2026-06-30": {
+"dii": 7.33,
+"fii": 12.36,
 "filed": "2026-07-16T14:18:06",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1694006_16072026021758_WEB.xml"
 },
 "2026-09-30": {
+"dii": 5.83,
+"fii": 12.52,
 "filed": "2026-10-13T16:27:48",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1736979_13102026042740_WEB.xml"
 }
@@ -4641,10 +4849,14 @@
 },
 "HCG": {
 "2026-06-30": {
+"dii": 19.2,
+"fii": 2.74,
 "filed": "2026-07-14T18:24:00",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1692539_14072026062355_WEB.xml"
 },
 "2026-09-30": {
+"dii": 20.77,
+"fii": 2.69,
 "filed": "2026-10-15T12:54:20",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1738611_15102026125414_WEB.xml"
 }
@@ -4665,10 +4877,14 @@
 },
 "HDBFS": {
 "2026-06-30": {
+"dii": 12.1,
+"fii": 3.55,
 "filed": "2026-07-15T17:18:28",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1693368_15072026051820_WEB.xml"
 },
 "2026-09-30": {
+"dii": 11.95,
+"fii": 4.04,
 "filed": "2026-10-15T14:30:33",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1738727_15102026023026_WEB.xml"
 }
@@ -4731,6 +4947,8 @@
 },
 "HEGRAPHITE": {
 "2026-09-30": {
+"dii": 9.0,
+"fii": 9.05,
 "filed": "2026-11-27T11:57:01",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1761708_27112026115651_WEB.xml"
 }
@@ -5025,10 +5243,14 @@
 },
 "ICIL": {
 "2026-06-30": {
+"dii": 5.82,
+"fii": 10.14,
 "filed": "2026-07-21T12:47:25",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1697898_21072026124719_WEB.xml"
 },
 "2026-09-30": {
+"dii": 6.08,
+"fii": 10.67,
 "filed": "2026-10-15T16:34:32",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1738966_15102026043426_WEB.xml"
 }
@@ -5063,10 +5285,14 @@
 },
 "IDFCFIRSTB": {
 "2026-06-30": {
+"dii": 24.37,
+"fii": 36.1,
 "filed": "2026-07-18T16:15:39",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1696139_18072026041535_WEB.xml"
 },
 "2026-09-30": {
+"dii": 25.42,
+"fii": 36.66,
 "filed": "2026-10-19T18:07:02",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1741831_19102026060659_WEB.xml"
 }
@@ -5087,10 +5313,14 @@
 },
 "IFCI": {
 "2026-06-30": {
+"dii": 1.66,
+"fii": 3.51,
 "filed": "2026-07-16T14:49:22",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1694043_16072026024916_WEB.xml"
 },
 "2026-09-30": {
+"dii": 1.66,
+"fii": 3.43,
 "filed": "2026-10-15T15:13:39",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1738784_15102026031334_WEB.xml"
 }
@@ -5209,10 +5439,14 @@
 },
 "INDIACEM": {
 "2026-06-30": {
+"dii": 12.6,
+"fii": 3.4,
 "filed": "2026-07-20T17:14:33",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1697048_20072026051425_WEB.xml"
 },
 "2026-09-30": {
+"dii": 12.43,
+"fii": 3.42,
 "filed": "2026-10-14T16:48:29",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1737848_14102026044821_WEB.xml"
 }
@@ -5275,10 +5509,14 @@
 },
 "INDIGOPNTS": {
 "2026-06-30": {
+"dii": 25.25,
+"fii": 5.73,
 "filed": "2026-07-21T22:36:49",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1698967_21072026103643_WEB.xml"
 },
 "2026-09-30": {
+"dii": 24.89,
+"fii": 5.7,
 "filed": "2026-10-21T18:27:40",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1743366_21102026062735_WEB.xml"
 }
@@ -5293,10 +5531,14 @@
 },
 "INDUSINDBK": {
 "2026-06-30": {
+"dii": 42.25,
+"fii": 29.16,
 "filed": "2026-07-17T16:55:08",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1695339_17072026045502_WEB.xml"
 },
 "2026-09-30": {
+"dii": 41.29,
+"fii": 30.47,
 "filed": "2026-10-16T15:31:52",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1739860_16102026033145_WEB.xml"
 }
@@ -5401,10 +5643,14 @@
 },
 "INTELLECT": {
 "2026-06-30": {
+"dii": 7.33,
+"fii": 23.51,
 "filed": "2026-07-16T15:13:38",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1694085_16072026031329_WEB.xml"
 },
 "2026-09-30": {
+"dii": 7.54,
+"fii": 21.4,
 "filed": "2026-10-14T16:31:56",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1737801_14102026043150_WEB.xml"
 }
@@ -5453,20 +5699,28 @@
 },
 "IRB": {
 "2026-06-30": {
+"dii": 10.15,
+"fii": 43.87,
 "filed": "2026-07-17T16:45:54",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1695315_17072026044548_WEB.xml"
 },
 "2026-09-30": {
+"dii": 10.18,
+"fii": 43.64,
 "filed": "2026-10-19T14:27:11",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1741352_19102026022706_WEB.xml"
 }
 },
 "IRCON": {
 "2026-06-30": {
+"dii": 1.79,
+"fii": 4.6,
 "filed": "2026-07-08T15:25:34",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1689236_08072026032530_WEB.xml"
 },
 "2026-09-30": {
+"dii": 1.81,
+"fii": 4.62,
 "filed": "2026-10-07T17:23:01",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1733881_07102026052257_WEB.xml"
 }
@@ -5515,10 +5769,14 @@
 },
 "ISGEC": {
 "2026-06-30": {
+"dii": 10.23,
+"fii": 3.76,
 "filed": "2026-07-17T16:26:04",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1695264_17072026042558_WEB.xml"
 },
 "2026-09-30": {
+"dii": 9.98,
+"fii": 3.86,
 "filed": "2026-10-15T14:30:19",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1738726_15102026023013_WEB.xml"
 }
@@ -5665,10 +5923,14 @@
 },
 "JINDALSAW": {
 "2026-06-30": {
+"dii": 8.37,
+"fii": 13.08,
 "filed": "2026-07-17T15:47:57",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1695162_17072026034750_WEB.xml"
 },
 "2026-09-30": {
+"dii": 10.89,
+"fii": 11.32,
 "filed": "2026-10-21T14:35:24",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1742735_21102026023519_WEB.xml"
 }
@@ -5717,20 +5979,28 @@
 },
 "JKLAKSHMI": {
 "2026-06-30": {
+"dii": 26.58,
+"fii": 8.64,
 "filed": "2026-07-20T11:57:21",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1696474_20072026115715_WEB.xml"
 },
 "2026-09-30": {
+"dii": 25.38,
+"fii": 8.67,
 "filed": "2026-10-16T12:21:36",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1739588_16102026122129_WEB.xml"
 }
 },
 "JKPAPER": {
 "2026-06-30": {
+"dii": 6.27,
+"fii": 11.4,
 "filed": "2026-07-20T15:04:59",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1696718_20072026030453_WEB.xml"
 },
 "2026-09-30": {
+"dii": 5.46,
+"fii": 11.67,
 "filed": "2026-10-19T17:43:33",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1741774_19102026054325_WEB.xml"
 }
@@ -5815,10 +6085,14 @@
 },
 "JSWCEMENT": {
 "2026-06-30": {
+"dii": 11.49,
+"fii": 3.71,
 "filed": "2026-07-21T13:41:08",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1697999_21072026014101_WEB.xml"
 },
 "2026-09-30": {
+"dii": 12.28,
+"fii": 4.59,
 "filed": "2026-10-21T18:34:57",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1743380_21102026063448_WEB.xml"
 }
@@ -5853,10 +6127,14 @@
 },
 "JSWHL": {
 "2026-06-30": {
+"dii": 0.18,
+"fii": 22.28,
 "filed": "2026-07-16T16:43:48",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1694296_16072026044342_WEB.xml"
 },
 "2026-09-30": {
+"dii": 0.21,
+"fii": 22.2,
 "filed": "2026-10-12T15:49:50",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1736098_12102026034944_WEB.xml"
 }
@@ -5905,20 +6183,28 @@
 },
 "JUBLINGREA": {
 "2026-06-30": {
+"dii": 24.98,
+"fii": 6.49,
 "filed": "2026-07-15T11:48:58",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1692843_15072026114851_WEB.xml"
 },
 "2026-09-30": {
+"dii": 25.17,
+"fii": 6.94,
 "filed": "2026-12-10T19:56:24",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1751165_02112026050717_WEB.xml"
 }
 },
 "JUBLPHARMA": {
 "2026-06-30": {
+"dii": 12.4,
+"fii": 15.87,
 "filed": "2026-07-21T12:19:01",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1697849_21072026121854_WEB.xml"
 },
 "2026-09-30": {
+"dii": 13.02,
+"fii": 15.38,
 "filed": "2026-10-21T12:15:05",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1742546_21102026121458_WEB.xml"
 }
@@ -5939,10 +6225,14 @@
 },
 "JWL": {
 "2026-06-30": {
+"dii": 0.8,
+"fii": 3.47,
 "filed": "2026-07-10T18:17:29",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1690667_10072026061724_WEB.xml"
 },
 "2026-09-30": {
+"dii": 0.8,
+"fii": 3.02,
 "filed": "2026-10-07T17:11:00",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1733873_07102026051055_WEB.xml"
 }
@@ -6013,10 +6303,14 @@
 },
 "KANSAINER": {
 "2026-06-30": {
+"dii": 11.88,
+"fii": 4.03,
 "filed": "2026-07-17T15:44:17",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1695158_17072026034412_WEB.xml"
 },
 "2026-09-30": {
+"dii": 12.14,
+"fii": 3.93,
 "filed": "2026-10-15T16:45:41",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1738997_15102026044535_WEB.xml"
 }
@@ -6143,6 +6437,8 @@
 },
 "KIOCL": {
 "2026-09-30": {
+"dii": 0.03,
+"fii": 0.03,
 "filed": "2026-10-14T11:47:47",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1737424_14102026114743_WEB.xml"
 }
@@ -6289,10 +6585,14 @@
 },
 "KRBL": {
 "2026-06-30": {
+"dii": 0.7,
+"fii": 7.28,
 "filed": "2026-07-20T10:50:27",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1696403_20072026105021_WEB.xml"
 },
 "2026-09-30": {
+"dii": 0.65,
+"fii": 6.98,
 "filed": "2026-10-14T18:17:21",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1738031_14102026061714_WEB.xml"
 }
@@ -6355,10 +6655,14 @@
 },
 "KTKBANK": {
 "2026-06-30": {
+"dii": 15.75,
+"fii": 13.1,
 "filed": "2026-07-18T18:35:08",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1696286_18072026063504_WEB.xml"
 },
 "2026-09-30": {
+"dii": 18.64,
+"fii": 16.29,
 "filed": "2026-10-27T11:50:31",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1741220_19102026122937_WEB.xml"
 }
@@ -6373,10 +6677,14 @@
 },
 "KWIL": {
 "2026-06-30": {
+"dii": 11.05,
+"fii": 3.68,
 "filed": "2026-07-20T13:47:33",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1696618_20072026014728_WEB.xml"
 },
 "2026-09-30": {
+"dii": 9.99,
+"fii": 2.89,
 "filed": "2026-10-15T08:42:40",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1738408_15102026084234_WEB.xml"
 }
@@ -6757,16 +7065,22 @@
 },
 "MAHSEAMLES": {
 "2026-06-30": {
+"dii": 3.84,
+"fii": 9.72,
 "filed": "2026-07-07T13:04:24",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1688708_07072026010418_WEB.xml"
 },
 "2026-09-30": {
+"dii": 3.87,
+"fii": 9.93,
 "filed": "2026-10-12T14:59:50",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1736024_12102026025944_WEB.xml"
 }
 },
 "MANAPPURAM": {
 "2026-09-30": {
+"dii": 17.55,
+"fii": 21.04,
 "filed": "2026-10-14T10:40:25",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1737373_14102026104016_WEB.xml"
 }
@@ -7005,10 +7319,14 @@
 },
 "MFSL": {
 "2026-06-30": {
+"dii": 44.34,
+"fii": 48.06,
 "filed": "2026-07-10T16:16:20",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1690441_10072026041615_WEB.xml"
 },
 "2026-09-30": {
+"dii": 43.7,
+"fii": 48.62,
 "filed": "2026-10-12T16:14:04",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1736151_12102026041358_WEB.xml"
 }
@@ -7029,10 +7347,14 @@
 },
 "MIDHANI": {
 "2026-06-30": {
+"dii": 7.37,
+"fii": 2.56,
 "filed": "2026-07-17T10:08:30",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1694749_17072026100825_WEB.xml"
 },
 "2026-09-30": {
+"dii": 7.3,
+"fii": 2.09,
 "filed": "2026-10-15T15:16:03",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1738790_15102026031557_WEB.xml"
 }
@@ -7267,10 +7589,14 @@
 },
 "NAVA": {
 "2026-06-30": {
+"dii": 0.56,
+"fii": 10.21,
 "filed": "2026-07-15T12:50:56",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1692929_15072026125047_WEB.xml"
 },
 "2026-09-30": {
+"dii": 0.47,
+"fii": 9.74,
 "filed": "2026-10-15T17:55:58",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1739181_15102026055550_WEB.xml"
 }
@@ -7319,20 +7645,28 @@
 },
 "NCC": {
 "2026-06-30": {
+"dii": 17.89,
+"fii": 11.29,
 "filed": "2026-07-13T11:51:20",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1691163_13072026115115_WEB.xml"
 },
 "2026-09-30": {
+"dii": 18.16,
+"fii": 10.45,
 "filed": "2026-10-07T12:18:42",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1733674_07102026121837_WEB.xml"
 }
 },
 "NEOGEN": {
 "2026-06-30": {
+"dii": 19.6,
+"fii": 4.11,
 "filed": "2026-07-21T19:03:59",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1698739_21072026070354_WEB.xml"
 },
 "2026-09-30": {
+"dii": 23.48,
+"fii": 4.14,
 "filed": "2026-10-19T16:58:59",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1741658_19102026045853_WEB.xml"
 }
@@ -7619,20 +7953,28 @@
 },
 "OIL": {
 "2026-06-30": {
+"dii": 20.14,
+"fii": 7.28,
 "filed": "2026-07-20T16:53:04",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1696989_20072026045300_WEB.xml"
 },
 "2026-09-30": {
+"dii": 20.67,
+"fii": 7.14,
 "filed": "2026-10-21T14:25:00",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1742722_21102026022457_WEB.xml"
 }
 },
 "OLAELEC": {
 "2026-06-30": {
+"dii": 12.16,
+"fii": 4.11,
 "filed": "2026-07-21T23:09:52",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1698979_21072026110945_WEB.xml"
 },
 "2026-09-30": {
+"dii": 11.75,
+"fii": 4.73,
 "filed": "2026-10-21T15:33:00",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1742867_21102026033254_WEB.xml"
 }
@@ -7695,30 +8037,42 @@
 },
 "OPTIEMUS": {
 "2026-06-30": {
+"dii": 0.98,
+"fii": 3.25,
 "filed": "2026-07-23T17:33:11",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1700090_23072026053306_WEB.xml"
 },
 "2026-09-30": {
+"dii": 4.96,
+"fii": 3.43,
 "filed": "2026-10-17T18:01:27",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1740927_17102026060122_WEB.xml"
 }
 },
 "ORCHPHARMA": {
 "2026-06-30": {
+"dii": 20.75,
+"fii": 0.81,
 "filed": "2026-07-21T19:07:36",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1698756_21072026070731_WEB.xml"
 },
 "2026-09-30": {
+"dii": 17.44,
+"fii": 0.93,
 "filed": "2026-10-17T11:20:49",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1740564_17102026112043_WEB.xml"
 }
 },
 "ORKLAINDIA": {
 "2026-06-30": {
+"dii": 8.69,
+"fii": 2.3,
 "filed": "2026-07-17T17:39:39",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1695478_17072026053936_WEB.xml"
 },
 "2026-09-30": {
+"dii": 7.85,
+"fii": 2.04,
 "filed": "2026-10-19T13:29:45",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1741294_19102026012941_WEB.xml"
 }
@@ -7823,10 +8177,14 @@
 },
 "PCBL": {
 "2026-06-30": {
+"dii": 11.27,
+"fii": 5.79,
 "filed": "2026-07-21T17:25:18",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1698467_21072026052512_WEB.xml"
 },
 "2026-09-30": {
+"dii": 13.71,
+"fii": 6.34,
 "filed": "2026-10-16T13:39:22",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1739688_16102026013916_WEB.xml"
 }
@@ -7847,10 +8205,14 @@
 },
 "PDSL": {
 "2026-06-30": {
+"dii": 5.19,
+"fii": 3.78,
 "filed": "2026-07-18T15:38:03",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1696091_18072026033758_WEB.xml"
 },
 "2026-09-30": {
+"dii": 4.78,
+"fii": 4.13,
 "filed": "2026-10-08T12:29:07",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1734141_08102026122901_WEB.xml"
 }
@@ -7955,10 +8317,14 @@
 },
 "PGHL": {
 "2026-06-30": {
+"dii": 12.44,
+"fii": 6.33,
 "filed": "2026-08-25T13:13:42",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1702574_27072026114206_WEB.xml"
 },
 "2026-09-30": {
+"dii": 12.63,
+"fii": 6.42,
 "filed": "2026-10-16T10:39:25",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1739493_16102026103918_WEB.xml"
 }
@@ -8007,10 +8373,14 @@
 },
 "PIIND": {
 "2026-06-30": {
+"dii": 31.64,
+"fii": 14.83,
 "filed": "2026-07-21T17:31:29",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1698475_21072026053125_WEB.xml"
 },
 "2026-09-30": {
+"dii": 31.52,
+"fii": 14.78,
 "filed": "2026-10-21T11:10:46",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1742461_21102026111041_WEB.xml"
 }
@@ -8199,10 +8569,14 @@
 },
 "PPLPHARMA": {
 "2026-06-30": {
+"dii": 14.57,
+"fii": 12.52,
 "filed": "2026-07-20T18:06:24",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1697240_20072026060616_WEB.xml"
 },
 "2026-09-30": {
+"dii": 14.44,
+"fii": 13.65,
 "filed": "2026-10-21T15:26:36",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1742857_21102026032628_WEB.xml"
 }
@@ -8461,10 +8835,14 @@
 },
 "RBA": {
 "2026-06-30": {
+"dii": 39.62,
+"fii": 9.25,
 "filed": "2026-10-19T20:18:08",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1741359_19102026023239_WEB.xml"
 },
 "2026-09-30": {
+"dii": 26.7,
+"fii": 8.4,
 "filed": "2026-10-21T12:48:53",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1742605_21102026124845_WEB.xml"
 }
@@ -8485,10 +8863,14 @@
 },
 "RCF": {
 "2026-06-30": {
+"dii": 0.31,
+"fii": 2.43,
 "filed": "2026-07-16T11:51:35",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1693831_16072026115131_WEB.xml"
 },
 "2026-09-30": {
+"dii": 0.32,
+"fii": 1.4,
 "filed": "2026-10-07T15:45:37",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1733796_07102026034533_WEB.xml"
 }
@@ -8537,10 +8919,14 @@
 },
 "RELAXO": {
 "2026-06-30": {
+"dii": 9.67,
+"fii": 3.11,
 "filed": "2026-07-15T18:20:41",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1693519_15072026062038_WEB.xml"
 },
 "2026-09-30": {
+"dii": 9.58,
+"fii": 2.97,
 "filed": "2026-10-21T10:15:19",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1742421_21102026101515_WEB.xml"
 }
@@ -8561,10 +8947,14 @@
 },
 "RELIGARE": {
 "2026-06-30": {
+"dii": 9.33,
+"fii": 9.64,
 "filed": "2026-07-21T16:30:20",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1698315_21072026043015_WEB.xml"
 },
 "2026-09-30": {
+"dii": 7.52,
+"fii": 9.76,
 "filed": "2026-10-21T12:37:36",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1742587_21102026123731_WEB.xml"
 }
@@ -8579,30 +8969,42 @@
 },
 "RHIM": {
 "2026-06-30": {
+"dii": 14.35,
+"fii": 3.98,
 "filed": "2026-07-16T15:18:12",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1694094_16072026031806_WEB.xml"
 },
 "2026-09-30": {
+"dii": 26.07,
+"fii": 3.16,
 "filed": "2026-10-14T11:25:47",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1737404_14102026112540_WEB.xml"
 }
 },
 "RITES": {
 "2026-06-30": {
+"dii": 8.75,
+"fii": 3.43,
 "filed": "2026-07-17T17:04:05",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1695370_17072026050400_WEB.xml"
 },
 "2026-09-30": {
+"dii": 9.16,
+"fii": 3.38,
 "filed": "2026-10-14T12:48:58",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1737497_14102026124853_WEB.xml"
 }
 },
 "RKFORGE": {
 "2026-06-30": {
+"dii": 5.09,
+"fii": 20.43,
 "filed": "2026-08-14T18:07:48",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1714356_14082026032220_WEB.xml"
 },
 "2026-09-30": {
+"dii": 5.73,
+"fii": 17.05,
 "filed": "2026-10-15T10:41:22",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1738449_15102026104118_WEB.xml"
 }
@@ -8637,10 +9039,14 @@
 },
 "RPOWER": {
 "2026-06-30": {
+"dii": 2.79,
+"fii": 13.64,
 "filed": "2026-07-17T19:14:35",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1695680_17072026071430_WEB.xml"
 },
 "2026-09-30": {
+"dii": 4.34,
+"fii": 13.46,
 "filed": "2026-10-16T19:10:13",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1740388_16102026071007_WEB.xml"
 }
@@ -8689,10 +9095,14 @@
 },
 "RVNL": {
 "2026-06-30": {
+"dii": 6.6,
+"fii": 2.41,
 "filed": "2026-07-20T16:56:30",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1696996_20072026045622_WEB.xml"
 },
 "2026-09-30": {
+"dii": 6.21,
+"fii": 2.37,
 "filed": "2026-10-19T13:30:55",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1741297_19102026013046_WEB.xml"
 }
@@ -8769,20 +9179,28 @@
 },
 "SAMMAANCAP": {
 "2026-06-30": {
+"dii": 7.99,
+"fii": 19.6,
 "filed": "2026-07-20T18:50:49",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1697387_20072026065045_WEB.xml"
 },
 "2026-09-30": {
+"dii": 4.17,
+"fii": 21.34,
 "filed": "2026-10-15T16:25:47",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1738951_15102026042542_WEB.xml"
 }
 },
 "SANATHAN": {
 "2026-06-30": {
+"dii": 12.72,
+"fii": 1.47,
 "filed": "2026-07-09T16:39:55",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1689843_09072026043951_WEB.xml"
 },
 "2026-09-30": {
+"dii": 13.55,
+"fii": 1.35,
 "filed": "2026-10-06T10:55:32",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1733234_06102026105527_WEB.xml"
 }
@@ -8845,10 +9263,14 @@
 },
 "SAPPHIRE": {
 "2026-06-30": {
+"dii": 41.92,
+"fii": 25.25,
 "filed": "2026-07-21T14:37:21",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1698063_21072026023716_WEB.xml"
 },
 "2026-09-30": {
+"dii": 43.14,
+"fii": 24.02,
 "filed": "2026-10-15T22:07:52",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1739446_15102026100709_WEB.xml"
 }
@@ -8911,10 +9333,14 @@
 },
 "SBICARD": {
 "2026-06-30": {
+"dii": 18.13,
+"fii": 8.99,
 "filed": "2026-07-20T10:45:04",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1696400_20072026104456_WEB.xml"
 },
 "2026-09-30": {
+"dii": 20.2,
+"fii": 7.12,
 "filed": "2026-10-14T12:14:48",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1737457_14102026121442_WEB.xml"
 }
@@ -9041,10 +9467,14 @@
 },
 "SFL": {
 "2026-06-30": {
+"dii": 18.52,
+"fii": 4.17,
 "filed": "2026-07-20T17:31:05",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1697116_20072026053101_WEB.xml"
 },
 "2026-09-30": {
+"dii": 17.74,
+"fii": 3.85,
 "filed": "2026-10-19T14:20:05",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1741342_19102026022000_WEB.xml"
 }
@@ -9283,10 +9713,14 @@
 },
 "SKFINDIA": {
 "2026-06-30": {
+"dii": 27.17,
+"fii": 6.89,
 "filed": "2026-07-20T11:36:48",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1696438_20072026113642_WEB.xml"
 },
 "2026-09-30": {
+"dii": 25.52,
+"fii": 7.15,
 "filed": "2026-10-12T16:19:15",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1736160_12102026041908_WEB.xml"
 }
@@ -9503,10 +9937,14 @@
 },
 "STAR": {
 "2026-06-30": {
+"dii": 15.41,
+"fii": 28.39,
 "filed": "2026-07-20T20:14:11",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1697544_20072026081404_WEB.xml"
 },
 "2026-09-30": {
+"dii": 15.51,
+"fii": 27.98,
 "filed": "2026-10-15T17:56:34",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1739183_15102026055627_WEB.xml"
 }
@@ -9527,10 +9965,14 @@
 },
 "STARHEALTH": {
 "2026-06-30": {
+"dii": 19.41,
+"fii": 16.04,
 "filed": "2026-08-25T13:10:41",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1703026_28072026041906_WEB.xml"
 },
 "2026-09-30": {
+"dii": 18.77,
+"fii": 15.85,
 "filed": "2026-10-16T16:30:45",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1740021_16102026043036_WEB.xml"
 }
@@ -9649,10 +10091,14 @@
 },
 "SUNFLAG": {
 "2026-06-30": {
+"dii": 0.21,
+"fii": 0.86,
 "filed": "2026-07-18T17:39:16",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1696239_18072026053910_WEB.xml"
 },
 "2026-09-30": {
+"dii": 0.37,
+"fii": 0.7,
 "filed": "2026-10-16T18:06:32",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1740264_16102026060625_WEB.xml"
 }
@@ -9743,10 +10189,14 @@
 },
 "SUVEN": {
 "2026-06-30": {
+"dii": 2.93,
+"fii": 0.57,
 "filed": "2026-07-16T10:08:42",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1693748_16072026100839_WEB.xml"
 },
 "2026-09-30": {
+"dii": 2.17,
+"fii": 0.46,
 "filed": "2026-10-16T14:24:31",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1739733_16102026022427_WEB.xml"
 }
@@ -9767,10 +10217,14 @@
 },
 "SWANCORP": {
 "2026-06-30": {
+"dii": 12.9,
+"fii": 10.36,
 "filed": "2026-07-15T16:26:42",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1693250_15072026042636_WEB.xml"
 },
 "2026-09-30": {
+"dii": 12.83,
+"fii": 10.5,
 "filed": "2026-10-13T16:48:35",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1737019_13102026044828_WEB.xml"
 }
@@ -9813,10 +10267,14 @@
 },
 "SYNGENE": {
 "2026-06-30": {
+"dii": 28.02,
+"fii": 11.82,
 "filed": "2026-07-17T19:01:36",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1695662_17072026070132_WEB.xml"
 },
 "2026-09-30": {
+"dii": 29.3,
+"fii": 10.14,
 "filed": "2026-10-15T22:30:48",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1739456_15102026103042_WEB.xml"
 }
@@ -9879,10 +10337,14 @@
 },
 "TATACHEM": {
 "2026-06-30": {
+"dii": 21.12,
+"fii": 12.07,
 "filed": "2026-07-20T20:42:49",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1697575_20072026084240_WEB.xml"
 },
 "2026-09-30": {
+"dii": 19.65,
+"fii": 11.7,
 "filed": "2026-10-16T10:43:26",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1739495_16102026104315_WEB.xml"
 }
@@ -10071,20 +10533,28 @@
 },
 "TEGA": {
 "2026-06-30": {
+"dii": 18.68,
+"fii": 2.8,
 "filed": "2026-07-20T13:30:09",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1696596_20072026013003_WEB.xml"
 },
 "2026-09-30": {
+"dii": 17.15,
+"fii": 2.86,
 "filed": "2026-10-12T14:51:06",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1736007_12102026025059_WEB.xml"
 }
 },
 "TEJASNET": {
 "2026-06-30": {
+"dii": 4.04,
+"fii": 5.82,
 "filed": "2026-07-21T15:52:09",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1698225_21072026035203_WEB.xml"
 },
 "2026-09-30": {
+"dii": 4.0,
+"fii": 6.63,
 "filed": "2026-10-16T21:08:12",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1740492_16102026090805_WEB.xml"
 }
@@ -10113,10 +10583,14 @@
 },
 "TFCILTD": {
 "2026-06-30": {
+"dii": 0.0,
+"fii": 5.46,
 "filed": "2026-07-10T19:45:10",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1690768_10072026074504_WEB.xml"
 },
 "2026-09-30": {
+"dii": 0.31,
+"fii": 9.46,
 "filed": "2026-10-12T16:21:28",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1736165_12102026042125_WEB.xml"
 }
@@ -10207,10 +10681,14 @@
 },
 "TIIL": {
 "2026-06-30": {
+"dii": 7.19,
+"fii": 0.4,
 "filed": "2026-07-08T14:18:29",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1689191_08072026021824_WEB.xml"
 },
 "2026-09-30": {
+"dii": 6.38,
+"fii": 0.71,
 "filed": "2026-10-14T11:07:49",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1737387_14102026110744_WEB.xml"
 }
@@ -10267,10 +10745,14 @@
 },
 "TITAGARH": {
 "2026-06-30": {
+"dii": 15.39,
+"fii": 10.87,
 "filed": "2026-11-27T19:27:31",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1761944_27112026064228_WEB.xml"
 },
 "2026-09-30": {
+"dii": 15.95,
+"fii": 11.38,
 "filed": "2026-10-13T15:52:25",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1736913_13102026035219_WEB.xml"
 }
@@ -10347,10 +10829,14 @@
 },
 "TORNTPOWER": {
 "2026-06-30": {
+"dii": 22.68,
+"fii": 8.52,
 "filed": "2026-07-21T12:40:41",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1697887_21072026124035_WEB.xml"
 },
 "2026-09-30": {
+"dii": 22.8,
+"fii": 8.36,
 "filed": "2026-10-21T19:03:29",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1743436_21102026070322_WEB.xml"
 }
@@ -10399,10 +10885,14 @@
 },
 "TRIDENT": {
 "2026-06-30": {
+"dii": 0.25,
+"fii": 3.17,
 "filed": "2026-07-17T15:03:32",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1695085_17072026030327_WEB.xml"
 },
 "2026-09-30": {
+"dii": 0.27,
+"fii": 3.23,
 "filed": "2026-10-19T19:25:07",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1741983_19102026072501_WEB.xml"
 }
@@ -10423,16 +10913,22 @@
 },
 "TRIVENI": {
 "2026-06-30": {
+"dii": 7.64,
+"fii": 7.69,
 "filed": "2026-07-21T15:40:17",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1698196_21072026034011_WEB.xml"
 },
 "2026-09-30": {
+"dii": 6.18,
+"fii": 7.5,
 "filed": "2026-10-15T12:25:30",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1738561_15102026122525_WEB.xml"
 }
 },
 "TRIVENIPT": {
 "2026-09-30": {
+"dii": 5.11,
+"fii": 5.53,
 "filed": "2026-10-21T17:36:00",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1743169_21102026053552_WEB.xml"
 }
@@ -10453,20 +10949,28 @@
 },
 "TTKPRESTIG": {
 "2026-06-30": {
+"dii": 14.7,
+"fii": 7.85,
 "filed": "2026-07-13T17:20:41",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1691570_13072026052036_WEB.xml"
 },
 "2026-09-30": {
+"dii": 14.39,
+"fii": 7.94,
 "filed": "2026-10-13T15:06:51",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1736830_13102026030646_WEB.xml"
 }
 },
 "TTML": {
 "2026-06-30": {
+"dii": 0.18,
+"fii": 2.52,
 "filed": "2026-07-21T19:38:43",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1698824_21072026073836_WEB.xml"
 },
 "2026-09-30": {
+"dii": 0.18,
+"fii": 2.43,
 "filed": "2026-10-14T22:08:26",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1738192_14102026100812_WEB.xml"
 }
@@ -10501,10 +11005,14 @@
 },
 "UBL": {
 "2026-06-30": {
+"dii": 17.78,
+"fii": 4.88,
 "filed": "2026-07-17T19:16:45",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1695686_17072026071639_WEB.xml"
 },
 "2026-09-30": {
+"dii": 17.28,
+"fii": 5.36,
 "filed": "2026-10-13T15:36:48",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1736891_13102026033642_WEB.xml"
 }
@@ -10525,10 +11033,14 @@
 },
 "UJJIVANSFB": {
 "2026-06-30": {
+"dii": 33.45,
+"fii": 16.81,
 "filed": "2026-07-09T12:39:10",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1689592_09072026123907_WEB.xml"
 },
 "2026-09-30": {
+"dii": 36.01,
+"fii": 18.03,
 "filed": "2026-10-08T16:38:04",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1734353_08102026043800_WEB.xml"
 }
@@ -10647,10 +11159,14 @@
 },
 "UTIAMC": {
 "2026-06-30": {
+"dii": 59.61,
+"fii": 6.89,
 "filed": "2026-07-17T17:01:46",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1695359_17072026050138_WEB.xml"
 },
 "2026-09-30": {
+"dii": 59.12,
+"fii": 6.71,
 "filed": "2026-10-13T11:48:14",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1736593_13102026114809_WEB.xml"
 }
@@ -10839,10 +11355,14 @@
 },
 "VISL": {
 "2026-06-30": {
+"dii": 12.09,
+"fii": 5.38,
 "filed": "2026-07-14T18:18:12",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1692523_14072026061806_WEB.xml"
 },
 "2026-09-30": {
+"dii": 9.24,
+"fii": 4.11,
 "filed": "2026-12-10T19:48:46",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1751743_03112026031339_WEB.xml"
 }
@@ -10947,10 +11467,14 @@
 },
 "VTL": {
 "2026-06-30": {
+"dii": 14.69,
+"fii": 6.07,
 "filed": "2026-07-09T12:29:32",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1689579_09072026122926_WEB.xml"
 },
 "2026-09-30": {
+"dii": 14.17,
+"fii": 6.43,
 "filed": "2026-10-10T16:36:17",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1735438_10102026043610_WEB.xml"
 }
@@ -11013,30 +11537,42 @@
 },
 "WELENT": {
 "2026-06-30": {
+"dii": 9.25,
+"fii": 3.91,
 "filed": "2026-07-20T20:08:21",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1697537_20072026080813_WEB.xml"
 },
 "2026-09-30": {
+"dii": 6.19,
+"fii": 7.92,
 "filed": "2026-10-21T18:02:56",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1743231_21102026060247_WEB.xml"
 }
 },
 "WELSPUNLIV": {
 "2026-06-30": {
+"dii": 11.38,
+"fii": 5.21,
 "filed": "2026-07-21T17:56:37",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1698562_21072026055630_WEB.xml"
 },
 "2026-09-30": {
+"dii": 12.09,
+"fii": 9.07,
 "filed": "2026-10-20T17:20:51",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1742331_20102026052045_WEB.xml"
 }
 },
 "WESTLIFE": {
 "2026-06-30": {
+"dii": 28.31,
+"fii": 6.93,
 "filed": "2026-07-20T12:34:17",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1696523_20072026123412_WEB.xml"
 },
 "2026-09-30": {
+"dii": 27.1,
+"fii": 7.51,
 "filed": "2026-10-14T15:37:36",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1737700_14102026033730_WEB.xml"
 }
@@ -11071,10 +11607,14 @@
 },
 "WHIRLPOOL": {
 "2026-06-30": {
+"dii": 34.18,
+"fii": 12.48,
 "filed": "2026-07-21T19:22:38",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1698800_21072026072232_WEB.xml"
 },
 "2026-09-30": {
+"dii": 32.36,
+"fii": 12.51,
 "filed": "2026-10-21T09:41:09",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1742410_21102026094101_WEB.xml"
 }
@@ -11095,10 +11635,14 @@
 },
 "WOCKPHARMA": {
 "2026-06-30": {
+"dii": 9.24,
+"fii": 7.22,
 "filed": "2026-08-07T17:26:12",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1704130_29072026052023_WEB.xml"
 },
 "2026-09-30": {
+"dii": 9.0,
+"fii": 7.02,
 "filed": "2026-10-19T17:57:43",
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1741805_19102026055732_WEB.xml"
 }
