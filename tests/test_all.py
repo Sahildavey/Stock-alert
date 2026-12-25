@@ -145,7 +145,7 @@ class FullRun(unittest.TestCase):
         self.tmp = Path(tempfile.mkdtemp()); self.sent = []
         self.u, self.c, self.dates, self.cl, self.vo = demo.make()
         (self.tmp / "cache.json").write_text(json.dumps(self.c))
-        for name, f in dict(CACHE="cache.json", LOG="log.csv", STATE="state.json", HOLDINGS="hold.json", SITE="site/index.html").items():
+        for name, f in dict(CACHE="cache.json", LOG="log.csv", STATE="state.json", HOLDINGS="hold.json", UNIVERSE="uni.json", SITE="site/index.html").items():
             p = mock.patch.object(run, name, self.tmp / f); p.start(); self.addCleanup(p.stop)
         self.own = {}
         for target, fn in [(holdings, dict(refresh=lambda c, s, t: c.update(stocks=self.own) or "")), (data, dict(fetch_universe=lambda f: self.u, refresh_statements=lambda u, c, t: c,
@@ -218,6 +218,33 @@ class FullRun(unittest.TestCase):
             with self.assertRaises(OSError): run.main()
         run.main()
         self.assertEqual(len(self.sent), 1)
+
+    def test_refused_company_list_falls_back_to_the_saved_one(self):
+        for q in self.u.values(): q["last_price"] = 1.0
+        run.main()
+        saved = json.loads((self.tmp / "uni.json").read_text())
+        self.assertEqual(len(saved["companies"]), 80)
+        with mock.patch.object(data, "fetch_universe", side_effect=OSError("HTTP Error 401")):
+            run.main()
+            self.assertIn("Yahoo refused the company list", (self.tmp / "site/index.html").read_text())
+            saved["saved"] = "2026-01-01"; (self.tmp / "uni.json").write_text(json.dumps(saved))
+            with self.assertRaises(OSError): run.main()                # too old to trust
+
+    def test_saved_values_move_with_the_price(self):
+        q = lambda p: {"last_price": p, "market_cap_cr": 1000, "pe": 20, "pb": None}
+        u = {"A": q(100), "SPLIT": q(500)}
+        run.update_values(u, {"A": [90, 110, None], "SPLIT": [100]})
+        self.assertAlmostEqual(u["A"]["market_cap_cr"], 1100); self.assertAlmostEqual(u["A"]["pe"], 22)
+        self.assertEqual(u["SPLIT"]["market_cap_cr"], 1000)
+
+    def test_backup_run_only_when_needed(self):
+        at = lambda h: dt.datetime(2026, 12, 28, h, 17, tzinfo=run.IST)
+        with mock.patch.dict(os.environ, {"GITHUB_EVENT_NAME": "schedule"}):
+            self.assertTrue(run.already_done({"completed_at": at(18).isoformat()}, at(22)))
+            self.assertFalse(run.already_done({"completed_at": at(9).isoformat()}, at(18)))    # a morning run does not count
+            self.assertFalse(run.already_done({}, at(22)))
+        with mock.patch.dict(os.environ, {"GITHUB_EVENT_NAME": "workflow_dispatch"}):
+            self.assertFalse(run.already_done({"completed_at": at(18).isoformat()}, at(22)))
 
     def test_missing_prices_stop_the_run(self):
         self.cl = dict(list(self.cl.items())[:10])

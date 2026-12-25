@@ -10,6 +10,7 @@ from screener import data, engine, holdings, notify
 
 ROOT = Path(__file__).parent
 CACHE = ROOT / "data/fundamentals.json"
+UNIVERSE = ROOT / "data/universe.json"
 HOLDINGS = ROOT / "data/shareholding.json"
 LOG = ROOT / "data/alerts_log.csv"
 STATE = ROOT / "data/state.json"
@@ -141,32 +142,70 @@ def dashboard_url():
     return root if name.lower() == f"{owner.lower()}.github.io" else f"{root}{name}/"
 
 
+def get_universe(floor, today):
+    """Today's company list, or the saved one (up to a week old) if Yahoo refuses."""
+    try:
+        universe = data.fetch_universe(floor)
+        if len(universe) < 50:
+            raise RuntimeError(f"Only {len(universe)} companies came back, so the data source has probably changed.")
+    except Exception as e:
+        saved = data.load_cache(UNIVERSE)
+        if not saved or (today - dt.date.fromisoformat(saved["saved"])).days > 7:
+            raise
+        print(f"Using the company list saved on {saved['saved']} ({type(e).__name__}: {e})")
+        return saved["companies"], saved["saved"]
+    UNIVERSE.write_text(json.dumps({"saved": today.isoformat(), "companies": universe}, indent=0, sort_keys=True) + "\n")
+    return universe, None
+
+
+def update_values(universe, closes):
+    """Move saved market cap, P/E and P/B in line with the latest closing price."""
+    for sym, q in universe.items():
+        c = [x for x in closes.get(sym, []) if x is not None]
+        ratio = c[-1] / q["last_price"] if c and q.get("last_price") else 1
+        if 0.5 < ratio < 1.6:       # outside this, more likely a split than a price move
+            for k in ("market_cap_cr", "pe", "pb"):
+                q[k] = q[k] * ratio if q[k] is not None else None
+
+
+def already_done(state, now):
+    """The second evening run is only a backup for the first."""
+    done = state.get("completed_at")
+    return bool(done and os.environ.get("GITHUB_EVENT_NAME") == "schedule"
+                and dt.datetime.fromisoformat(done) >= now.replace(hour=16, minute=0, second=0, microsecond=0))
+
+
 def main():
-    today = dt.datetime.now(IST).date()
+    now = dt.datetime.now(IST)
+    today = now.date()
+    state = json.loads(STATE.read_text()) if STATE.exists() else {}
+    if already_done(state, now):
+        print("Today's evening check has already been completed.")
+        return
     cfg = json.loads((ROOT / "config/criteria.json").read_text(encoding="utf-8"))
     engine.validate(cfg)
     overrides = data.load_overrides(ROOT / "data/overrides.csv", engine.METRICS)
 
-    universe = data.fetch_universe(cfg["settings"]["universe_floor_cr"])
+    universe, saved_on = get_universe(cfg["settings"]["universe_floor_cr"], today)
     print(f"Universe: {len(universe)} companies")
-    if len(universe) < 50:
-        raise RuntimeError(f"Only {len(universe)} companies came back, so the data source has probably changed.")
-
     cache = data.refresh_statements(universe, data.load_cache(CACHE), today)
     data.save_cache(CACHE, cache)
     dates, closes, vols = data.fetch_prices(universe)
     if len(closes) < 0.8 * len(universe):
         raise RuntimeError(f"Prices arrived for only {len(closes)} of {len(universe)} companies.")
 
+    if saved_on:
+        update_values(universe, closes)
     stocks = assemble(universe, cache, overrides, dates, closes, vols, today)
     no_accounts = sum(not s["years"] for s in stocks.values())
     notes = []
+    if saved_on:
+        notes.append(f"Yahoo refused the company list today, so the list from {saved_on} was used with the latest prices.")
     if no_accounts:
         notes.append(f"{no_accounts} of {len(universe)} companies have no annual accounts available and could not be screened.")
     if (today - dt.date.fromisoformat(dates[-1])).days > 5:
         notes.append(f"Prices look stale: the last session is {dates[-1]}.")
     print("\n".join(notes))
-    state = json.loads(STATE.read_text()) if STATE.exists() else {}
     nse_error = add_holdings(cfg, stocks, today)
     if nse_error:
         since = state.setdefault("nse_failing_since", today.isoformat())
@@ -196,7 +235,7 @@ def main():
     if nse_error and not state.get("nse_warned") and (today - dt.date.fromisoformat(state["nse_failing_since"])).days >= 5:
         notify.send("Stock alerts: FII/DII data is not updating", " ".join(notes) + f"\n\n{nse_error}")
         state["nse_warned"] = True
-    state["last_session"] = dates[-1]
+    state["last_session"], state["completed_at"] = dates[-1], now.isoformat(timespec="seconds")
     STATE.write_text(json.dumps(state) + "\n")
 
 

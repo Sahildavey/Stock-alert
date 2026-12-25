@@ -2,6 +2,7 @@ name: Daily stock check
 on:
   schedule:
     - cron: "17 13 * * 1-5"   # 6:47 pm IST, Monday to Friday
+    - cron: "47 16 * * 1-5"   # 10:17 pm IST, backup: stops at once if the first run worked
   push:
     branches: [main]
     paths: ["config/criteria.json", "data/overrides.csv"]

@@ -69,6 +69,8 @@ Add a line to `data/overrides.csv`, for example `TCS,roce,64.2,FY26 annual repor
 
 ## Controls
 
+- A backup run starts at about 10:17 pm IST. It does nothing if the evening check has already worked.
+- If Yahoo refuses the company list, the last saved list (up to a week old) is used with the latest prices, and the dashboard says so.
 - An email is sent if the check fails, so silence is not mistaken for "no matches".
 - An alert is logged only after its email has been sent. A failed email is retried at the next run.
 - If a run is missed, the next one covers the sessions in between. Nothing is sent twice.
