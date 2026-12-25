@@ -202,7 +202,8 @@
 "amount": 296.54,
 "date": "2026-12-22",
 "kind": "order",
-"quote": "of 160 MVA, 220/132 kV Auto Transformers aggregating to ₹ 296.54 crores Ref: Regulation 30 SEBI (Listing Obligations and Disclosure Requirements) Regulations, 20...",
+"quote": "...of 160 MVA, 220/132 kV Auto Transformers aggregating to ₹ 296.54 crores",
+"read": true,
 "text": "Bagging/Receiving of orders/contracts",
 "urls": [
 "https://nsearchives.nseindia.in/corporate/ATLANTAIPO123_22122026145040_PressReleseFinal.pdf",
@@ -213,7 +214,8 @@
 "amount": 305.08,
 "date": "2026-12-16",
 "kind": "order",
-"quote": "...f Orders from Gujarat Energy Transmission Corporation Limited (GETCO) for supply of 66 kV Class Power Transformers aggregating to ₹ 305.08 crores Ref: Regulation 30 SEBI (Listing Obligations and Disclosure Requirements) Regulations, 20...",
+"quote": "...Orders from Gujarat Energy Transmission Corporation Limited (GETCO) for supply of 66 kV Class Power Transformers aggregating to ₹ 305.08 crores",
+"read": true,
 "text": "Bagging/Receiving of orders/contracts",
 "urls": [
 "https://nsearchives.nseindia.in/corporate/ATLANTAIPO123_16122026221052_Press_Release_final.pdf",
@@ -225,6 +227,7 @@
 "date": "2026-11-25",
 "kind": "order",
 "quote": "Press release on receipt of Order aggregating to Rs. 523.21 Crore",
+"read": true,
 "text": "Press release on receipt of Order aggregating to Rs. 523.21 Crore",
 "urls": [
 "https://nsearchives.nseindia.in/corporate/ATLANTAIPO123_25112026194141_Intimation_Press_release_order_Win_final.pdf",
@@ -235,7 +238,8 @@
 "amount": 193.58,
 "date": "2026-10-31",
 "kind": "capex",
-"quote": "...te Limited, a wholly owned subsidiary of Atlanta Electricals Limited, has approved a capital expenditure (CAPEX) of approximately ₹193.58 Crore for setting up a new manufacturing facility for the production of transformer tanks, fram...",
+"quote": "...Limited, a wholly owned subsidiary of Atlanta Electricals Limited, has approved a capital expenditure (CAPEX) of approximately ₹193.58 Crore for setting up a new manufacturing facility for the production of transformer tanks, fram...",
+"read": true,
 "text": "The approval of Capital Expenditure (CAPEX) by AE Components Private Limited, the wholly owned subsidiary of the Company",
 "urls": [
 "https://nsearchives.nseindia.in/corporate/ATLANTAIPO123_31102026172134_Approval_of_Capex_AE_Components_31102026.pdf"
@@ -396,30 +400,6 @@
 ],
 "CESC": [
 {
-"date": "2026-12-02",
-"kind": "order",
-"text": "Awarding of order(s)/contract(s)",
-"urls": [
-"https://nsearchives.nseindia.in/corporate/CESC_02122026231430_1.pdf"
-]
-},
-{
-"date": "2026-12-01",
-"kind": "order",
-"text": "Awarding of order(s)/contract(s)",
-"urls": [
-"https://nsearchives.nseindia.in/corporate/CESC_01122026193054_1.pdf"
-]
-},
-{
-"date": "2026-11-25",
-"kind": "order",
-"text": "Awarding of order(s)/contract(s)",
-"urls": [
-"https://nsearchives.nseindia.in/corporate/CESC_25112026171056_1.pdf"
-]
-},
-{
 "date": "2026-11-21",
 "kind": "live",
 "text": "Commencement of Commercial Operation of 147 MW Solar Power Project by Deshraj Solar Energy Private Limited, a step-down subsidiary of the Company",
@@ -464,16 +444,6 @@
 ]
 }
 ],
-"CONCOR": [
-{
-"date": "2026-10-29",
-"kind": "order",
-"text": "Awarding of order(s)/contract(s)",
-"urls": [
-"https://nsearchives.nseindia.in/corporate/CONCOR_29102026133111_CONCOR_SE_291026_BLSS.pdf"
-]
-}
-],
 "CPPLUS": [
 {
 "date": "2026-12-08",
@@ -510,14 +480,6 @@
 "text": "Bagging/Receiving of orders/contracts",
 "urls": [
 "https://nsearchives.nseindia.in/corporate/Crompton123_11122026191221_SEIntimation.pdf"
-]
-},
-{
-"date": "2026-12-05",
-"kind": "order",
-"text": "Awarding of order(s)/contract(s)",
-"urls": [
-"https://nsearchives.nseindia.in/corporate/Crompton123_05122026190027_Awardintimation.pdf"
 ]
 }
 ],
@@ -1067,6 +1029,7 @@
 "date": "2026-10-27",
 "kind": "order",
 "quote": "Karamtara Engineering Limited has informed the exchange regarding a press release \"Company Secures new orders of Rs. 1199 Cr.",
+"read": true,
 "text": "Karamtara Engineering Limited has informed the exchange regarding a press release \"Company Secures new orders of Rs. 1199 Cr. across Transmission and Renewable Energy Segments",
 "urls": [
 "https://nsearchives.nseindia.in/corporate/9833315135_27102026160314_Intimation_of_Press_Release.pdf"
@@ -1294,14 +1257,6 @@
 "text": "Bagging/Receiving of orders/contracts",
 "urls": [
 "https://nsearchives.nseindia.in/corporate/MARINE_02122026095139_Signed_Regulation_30_Equinix_Greentech.pdf"
-]
-},
-{
-"date": "2026-11-30",
-"kind": "order",
-"text": "Awarding of order(s)/contract(s)",
-"urls": [
-"https://nsearchives.nseindia.in/corporate/MARINE_30112026105148_Signed_Regulation_30_Stock_Exchange_NSE_Email.pdf"
 ]
 },
 {
@@ -2180,7 +2135,8 @@
 "amount": null,
 "date": "2026-12-15",
 "kind": "live",
-"quote": "...imation under Regulation 30 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015 Ref: Commissioning of 170 MW Capacity Unit 3 of Solar Power Facility at Neemuch Solar Park, Madhya Pradesh-Update Furt...",
+"quote": "...under Regulation 30 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015 Ref: Commissioning of 170 MW Capacity Unit 3 of Solar Power Facility at Neemuch Solar Park, Madhya Pradesh-Update Furt...",
+"read": true,
 "text": "Commissioning of its Solar Power Facility",
 "urls": [
 "https://nsearchives.nseindia.in/corporate/WAAREE_15122026152155_RUMSL_Signed.pdf"
@@ -2191,6 +2147,7 @@
 "date": "2026-11-14",
 "kind": "live",
 "quote": "commissioned its new Battery Pack Manufacturing line, having an annual installed capacity of 5.15 GWh, at its factory situated at Rola, Valsad, Gujarat.",
+"read": true,
 "text": "Commencement of commissioning of its new battery pack manufacturing line by its subsidiary company - Waaree Energy Storage Solutions Private Limited",
 "urls": [
 "https://nsearchives.nseindia.in/corporate/WAAREE_14112026195402_BESSPacklineannouncementsigned.pdf"
@@ -2201,6 +2158,7 @@
 "date": "2026-10-30",
 "kind": "live",
 "quote": "(“WSA”), a wholly-owned subsidiary of the Company, has set up 2 solar module manufacturing lines having annual capacity of 800 MW each, aggregating to 1.6 GW, at its manufacturing facility at Brookshire, Texas, USA, and...",
+"read": true,
 "text": "Commencement of Commercial Production by Waaree Solar Americas Inc., wholly owned subsidiary at Brookshire, Texas, USA",
 "urls": [
 "https://nsearchives.nseindia.in/corporate/WAAREE_30102026153320_CommencementofCommercialProduction_signed.pdf"
