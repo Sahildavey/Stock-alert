@@ -20,43 +20,64 @@ def send(subject, text, html=None):
         s.send_message(m)
 
 
-def _f(v, suffix=""):
-    return "n/a" if v is None else f"{v:,.1f}{suffix}"
-
-
 def _own(o):
     if not o:
-        return "FII/DII: no comparison available"
-    return (f"FII {o['fii']:.2f}% ({o['fii_chg']:+.2f} points) | DII {o['dii']:.2f}% ({o['dii_chg']:+.2f} points) | "
+        return "No comparison available yet"
+    return (f"FII {o['fii']:.2f}% ({o['fii_chg']:+.2f} points), DII {o['dii']:.2f}% ({o['dii_chg']:+.2f} points), "
             f"quarter ended {o['quarter']}")
 
 
-def alert_email(alerts, dashboard_url, as_of, passing, notes):
-    n = len({a["symbol"] for a in alerts})
-    subject = f"Stock alert: {n} {'stock' if n == 1 else 'stocks'} triggered ({as_of})"
-    text, rows = [], []
+def _group(alerts):
+    """One block per company, even when several triggers fired."""
+    out = {}
     for a in alerts:
-        m = a["metrics"]
-        figures = (f"Mcap ₹{m['market_cap_cr'] or 0:,.0f} cr | PEG {_f(m['peg'])} | ROE {_f(m['roe'], '%')} | "
-                   f"ROCE {_f(m['roce'], '%')} | Sales {_f(m['sales_growth_yoy'], '%')} | "
-                   f"Profit {_f(m['profit_growth_yoy'], '%')}")
-        own = _own(a.get("own"))
-        when = f"filed {a['date']}" if a.get("filing") else f"on {a['date']}"
-        flags = f"Check: {'; '.join(a['flags'])}" if a["flags"] else ""
-        text.append(f"{a['name']} ({a['symbol']})  ₹{a['close']:,.2f}\n  "
-                    f"{'; '.join(a['labels'])}, {when}\n  {figures}\n  {own}\n  {flags}".rstrip())
-        rows.append(
-            "<tr><td style='padding:12px 0;border-bottom:1px solid #ddd'>"
-            f"<b>{escape(a['name'])}</b> ({escape(a['symbol'])}) &nbsp; ₹{a['close']:,.2f}<br>"
-            f"<span style='color:#0b6b57'><b>{escape('; '.join(a['labels']))}</b></span> {when}<br>"
-            f"<span style='color:#555;font-size:13px'>{escape(figures)}<br>{escape(own)}</span>"
-            + (f"<br><span style='color:#9a4b00;font-size:13px'>{escape(flags)}</span>" if flags else "")
-            + "</td></tr>")
-    foot = (f"{passing} stocks currently pass your fundamental filter. Prices and accounts are from Yahoo Finance and FII/DII stakes from NSE filings; "
-            "check them against the filings before acting. A trigger is not a buy recommendation.")
+        g = out.setdefault(a["symbol"], {**a, "why": []})
+        when = f"filed {a['date']}" if a.get("filing") else a["date"]
+        g["why"] += [f"{label} ({when})" for label in a["labels"]]
+    return list(out.values())
+
+
+def alert_email(alerts, dashboard_url, as_of, passing, notes):
+    companies = _group(alerts)
+    n = len(companies)
+    names = ", ".join(c["symbol"] for c in companies[:4]) + (f" and {n - 4} more" if n > 4 else "")
+    subject = f"Stock alert: {names} ({as_of})"
+    text, blocks = [], []
+    grey = "color:#5c6863;font-size:13px"
+    for c in companies:
+        p = c.get("profile") or {}
+        kind = " | ".join(x for x in (p.get("industry"), p.get("sector")) if x) or "Industry not available"
+        about = p.get("about") or "Description not available."
+        price = f"₹{c['price']:,.2f}"
+        move = "" if c.get("day_change") is None else f" ({c['day_change']:+.2f}% on the day)"
+        flags = "; ".join(c["flags"])
+        text.append("\n".join(
+            [f"{c['name']} ({c['symbol']})", kind, "", about, "", f"Last traded price: {price}{move}, {c['price_at']}", "", "Why you got this alert:"]
+            + [f"  - {w}" for w in c["why"]] + ["", "Your fundamental rules (all met):"]
+            + [f"  - {name}: {value} (rule: {rule})" for name, value, rule in c["rules"]]
+            + ["", f"FII / DII holding: {_own(c.get('own'))}"] + ([f"Check: {flags}"] if flags else [])))
+        cell = "padding:4px 0;border-top:1px solid #e6eae6;font-size:14px"
+        rows = "".join(f"<tr><td style='{cell}'>{escape(name)}</td><td align='right' style='{cell}'><b>{escape(value)}</b></td>"
+                       f"<td align='right' style='{cell};color:#5c6863'>{escape(rule)}</td></tr>" for name, value, rule in c["rules"])
+        blocks.append(
+            "<div style='border:1px solid #d9ded9;border-radius:8px;padding:16px;margin:0 0 16px'>"
+            f"<div style='font-size:18px'><b>{escape(c['name'])}</b> ({escape(c['symbol'])})</div>"
+            f"<div style='color:#0b6b57;font-size:14px'>{escape(kind)}</div>"
+            f"<p style='margin:10px 0;font-size:14px'>{escape(about)}</p>"
+            f"<div style='font-size:20px'><b>{price}</b><span style='{grey}'>{escape(move)}</span></div>"
+            f"<div style='{grey}'>Last traded price, {escape(c['price_at'])}</div>"
+            "<div style='background:#e4efeb;border-radius:6px;padding:10px 12px;margin:12px 0'><b>Why you got this alert</b>"
+            + "".join(f"<div style='font-size:14px'>{escape(w)}</div>" for w in c["why"]) + "</div>"
+            f"<table width='100%' cellspacing='0' cellpadding='0'><tr><td style='font-size:13px'><b>Your rules, all met</b></td>"
+            f"<td align='right' style='{grey}'>Now</td><td align='right' style='{grey}'>Rule</td></tr>{rows}</table>"
+            f"<p style='margin:12px 0 0;font-size:14px'><b>FII / DII holding:</b> {escape(_own(c.get('own')))}</p>"
+            + (f"<p style='margin:8px 0 0;color:#8f4700;font-size:13px'><b>Check:</b> {escape(flags)}</p>" if flags else "")
+            + "</div>")
+    foot = (f"{passing} stocks currently pass your fundamental filter. Prices, accounts and descriptions are from Yahoo Finance, "
+            "and FII/DII stakes from NSE filings; check them before acting. A trigger is not a buy recommendation.")
     extra = " ".join(notes)
-    link = f"\nDashboard: {dashboard_url}" if dashboard_url else ""
-    html = (f"<div style='font-family:Arial,sans-serif;max-width:640px'><table width='100%'>{''.join(rows)}</table>"
-            + (f"<p><a href='{escape(dashboard_url)}'>Open the dashboard</a></p>" if dashboard_url else "")
-            + f"<p style='color:#555;font-size:13px'>{escape(foot)} {escape(extra)}</p></div>")
-    return subject, "\n\n".join(text) + f"\n\n{foot} {extra}{link}\n", html
+    link = f"<p><a href='{escape(dashboard_url)}'>Open the dashboard</a></p>" if dashboard_url else ""
+    html = ("<div style='font-family:Arial,sans-serif;color:#17201d;max-width:600px;margin:0 auto'>"
+            f"{''.join(blocks)}{link}<p style='{grey}'>{escape(foot)} {escape(extra)}</p></div>")
+    line = "\n\n" + "-" * 40 + "\n\n"
+    return subject, line.join(text) + f"{line}{foot} {extra}" + (f"\nDashboard: {dashboard_url}" if dashboard_url else "") + "\n", html

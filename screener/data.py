@@ -3,6 +3,7 @@ import csv
 import datetime as dt
 import json
 import math
+import re
 import time
 from pathlib import Path
 
@@ -237,3 +238,40 @@ def load_overrides(path, metrics):
                 raise ValueError(f"overrides.csv: unknown metric {r['metric']}")
             out.setdefault(r["symbol"].strip().upper(), {})[r["metric"]] = float(r["value"])
     return out
+
+
+def shorten(text, limit=320):
+    """First sentence or two of a company description."""
+    text = " ".join((text or "").split())
+    if not text:
+        return ""
+    # A full stop ends a sentence unless it follows a common abbreviation or an initial.
+    ends = [m.end(1) for m in re.finditer(r"([.!?])(?=\s+[A-Z]|$)", text)
+            if not re.search(r"(\b(Ltd|Inc|Co|Corp|Pvt|No|St|Dr|Mr|Ms|M/s|vs)|\b[A-Z])\.$", text[:m.end(1)])]
+    fits = [e for e in ends if e <= limit]
+    if fits:
+        return text[:fits[1] if len(fits) > 1 else fits[0]]
+    return text if len(text) <= limit else text[:limit].rsplit(" ", 1)[0].rstrip(",;") + "..."
+
+
+def refresh_profiles(cache, tickers, today):
+    """Sector, industry and a short description, read once and renewed twice a year."""
+    old = (today - dt.timedelta(days=180)).isoformat()
+    failures = 0
+    for sym, ticker in tickers.items():
+        if cache.get(sym, {}).get("checked", "") > old:
+            continue
+        try:
+            info = yf.Ticker(ticker).get_info() or {}
+            time.sleep(PAUSE)
+            if not (info.get("industry") or info.get("longBusinessSummary")):
+                raise ValueError("no profile returned")
+            cache[sym] = {"checked": today.isoformat(), "sector": info.get("sector") or "",
+                          "industry": info.get("industry") or "", "about": shorten(info.get("longBusinessSummary"))}
+            failures = 0
+        except Exception as e:
+            failures += 1
+            print(f"  {sym} profile: {type(e).__name__}: {e}")
+            if failures >= 3:
+                break
+    return cache

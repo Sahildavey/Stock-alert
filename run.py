@@ -11,6 +11,7 @@ from screener import data, engine, holdings, notify
 ROOT = Path(__file__).parent
 CACHE = ROOT / "data/fundamentals.json"
 UNIVERSE = ROOT / "data/universe.json"
+PROFILES = ROOT / "data/profiles.json"
 HOLDINGS = ROOT / "data/shareholding.json"
 LOG = ROOT / "data/alerts_log.csv"
 STATE = ROOT / "data/state.json"
@@ -97,6 +98,44 @@ def add_holdings(cfg, stocks, today):
     if error:
         print(f"NSE shareholding problem: {error}")
     return error
+
+
+def add_details(cfg, alerts, stocks, universe, last_session):
+    """Everything the email shows for a company besides the trigger itself."""
+    ops = {">": "above", ">=": "at least", "<": "below", "<=": "at most"}
+    def show(metric, v):
+        unit = engine.METRICS[metric][1]
+        if v is None:
+            return "n/a"
+        return f"₹{v:,.0f} cr" if unit == "₹ cr" else f"{v:,.2f}" if unit == "x" else f"{v:,.1f}%"
+    for a in alerts:
+        s, q = stocks[a["symbol"]], universe[a["symbol"]]
+        closes = [c for c in s["close"] if c is not None]
+        traded = dt.datetime.fromtimestamp(q["last_time"], IST) if q.get("last_time") else None
+        if q.get("last_price") and traded and traded.date().isoformat() >= last_session:
+            a["price"], a["price_at"] = q["last_price"], traded.strftime("%d %b %Y, %I:%M %p IST")
+        else:
+            a["price"], a["price_at"] = closes[-1], f"close of {last_session}"
+        same_day = traded is None or traded.date().isoformat() <= last_session
+        before = closes[-2] if same_day and len(closes) > 1 else closes[-1]
+        a["day_change"] = (a["price"] / before - 1) * 100 if before else None
+        a["own"], a["profile"] = s["own"], s.get("profile")
+        a["rules"] = [(engine.METRICS[r["metric"]][0], show(r["metric"], s["metrics"][r["metric"]]),
+                       f"{ops[r['op']]} {show(r['metric'], r['value'])}") for r in cfg["fundamental"] if r["enabled"]]
+    return alerts
+
+
+def trigger_history(cfg, stocks, passed, sessions=200):
+    """How often each trigger would have fired, to judge whether it is too noisy."""
+    for t in cfg["technical"]:
+        options = [{**t, "multiple": m} for m in (2, 3, 4, 5)] if t["type"] == "volume_surge" else [t]
+        for o in options:
+            n = 0
+            for sym in passed:
+                pairs = [(c, v) for c, v in zip(stocks[sym]["close"], stocks[sym]["vol"]) if c is not None]
+                hits = engine.trigger_hits(o, [c for c, _ in pairs], [v for _, v in pairs])
+                n += sum(i >= len(pairs) - sessions for i in hits)
+            print(f"  history: {n} in {sessions} sessions: {engine.trigger_label(o)}")
 
 
 def build_dashboard(cfg, stocks, dates, info, out=None, demo=False):
@@ -213,15 +252,19 @@ def main():
     else:
         state.pop("nse_failing_since", None)
         state.pop("nse_warned", None)
+    passed = [k for k, s in stocks.items() if engine.check_fundamentals(s["metrics"], cfg["fundamental"])[0]]
+    profiles = data.refresh_profiles(data.load_cache(PROFILES), {k: universe[k]["ticker"] for k in passed}, today)
+    data.save_cache(PROFILES, profiles)
+    for k in passed:
+        stocks[k]["profile"] = profiles.get(k)
+    trigger_history(cfg, stocks, passed)
     info = {"universe": len(universe), "no_prices": len(universe) - len(stocks), "notes": notes,
             "holdings": sum(s["own"] is not None for s in stocks.values())}
     build_dashboard(cfg, stocks, dates, info)
 
     log = read_log()
     alerts = new_alerts(cfg, stocks, dates, state.get("last_session"), log) + ownership_alerts(cfg, stocks, log)
-    for a in alerts:
-        a["own"] = stocks[a["symbol"]]["own"]
-    passed = [k for k, s in stocks.items() if engine.check_fundamentals(s["metrics"], cfg["fundamental"])[0]]
+    add_details(cfg, alerts, stocks, universe, dates[-1])
     passing = len(passed)
     for k in passed:
         print(f"  passes: {k} {json.dumps({r['metric']: stocks[k]['metrics'][r['metric']] for r in cfg['fundamental']})}")
@@ -229,6 +272,10 @@ def main():
     if alerts:
         notify.send(*alert_email_args(alerts, dates[-1], passing, notes))
         write_log(alerts)          # only after the email has gone, so a failure is retried
+    elif "--sample-email" in sys.argv:
+        sample = add_details(cfg, ownership_alerts(cfg, stocks, set())[:3], stocks, universe, dates[-1])
+        subject, text, html = alert_email_args(sample, dates[-1], passing, notes)
+        notify.send("[Sample, not a new alert] " + subject, text, html)
     elif no_accounts > 0.25 * len(universe):
         notify.send("Stock alerts: check ran on incomplete data", " ".join(notes) +
                     " This is normal for the first few days while accounts load; if it continues, Yahoo is limiting access.")

@@ -145,10 +145,10 @@ class FullRun(unittest.TestCase):
         self.tmp = Path(tempfile.mkdtemp()); self.sent = []
         self.u, self.c, self.dates, self.cl, self.vo = demo.make()
         (self.tmp / "cache.json").write_text(json.dumps(self.c))
-        for name, f in dict(CACHE="cache.json", LOG="log.csv", STATE="state.json", HOLDINGS="hold.json", UNIVERSE="uni.json", SITE="site/index.html").items():
+        for name, f in dict(CACHE="cache.json", LOG="log.csv", STATE="state.json", HOLDINGS="hold.json", PROFILES="prof.json", UNIVERSE="uni.json", SITE="site/index.html").items():
             p = mock.patch.object(run, name, self.tmp / f); p.start(); self.addCleanup(p.stop)
         self.own = {}
-        for target, fn in [(holdings, dict(refresh=lambda c, s, t: c.update(stocks=self.own) or "")), (data, dict(fetch_universe=lambda f: self.u, refresh_statements=lambda u, c, t: c,
+        for target, fn in [(holdings, dict(refresh=lambda c, s, t: c.update(stocks=self.own) or "")), (data, dict(fetch_universe=lambda f: self.u, refresh_statements=lambda u, c, t: c, refresh_profiles=lambda c, t, d: {k: {"industry": "Widgets", "sector": "Industrials", "about": "Makes widgets."} for k in t},
                                        fetch_prices=lambda u: (self.dates, self.cl, self.vo))),
                            (notify, dict(send=lambda *a: self.sent.append(a)))]:
             for k, v in fn.items():
@@ -158,7 +158,7 @@ class FullRun(unittest.TestCase):
         (self.tmp / "state.json").write_text(json.dumps({"last_session": self.dates[-11]}))
         run.main()
         self.assertEqual(len(self.sent), 1)                # ten missed sessions, one email
-        self.assertIn("triggered", self.sent[0][0])
+        self.assertTrue(self.sent[0][0].startswith("Stock alert: DEMO"))
         run.main()
         self.assertEqual(len(self.sent), 1)                # nothing repeated
 
@@ -167,7 +167,7 @@ class FullRun(unittest.TestCase):
         n = 400
         drop = [300 - .5 * i for i in range(n - 1)]                     # RSI at 0, 50 DMA below 200 DMA
         cases = {"DMA": None, "RSI": (drop + [drop[-1] + 40], [1000] * n),
-                 "Volume surge": (drop + [drop[-1] + 4], [1000] * (n - 1) + [9000])}
+                 "Volume surge": (drop + [drop[-1] + 4], [1000] * (n - 1) + [40000])}
         for k in range(1, n):                                          # a rise that crosses exactly on the last day
             c = [300 - .3 * i for i in range(n - k)] + [300 - .3 * (n - k - 1) + 1.0 * i for i in range(1, k + 1)]
             if n - 1 in engine.trigger_hits(CFG["technical"][0], c, [1000] * n):
@@ -199,6 +199,8 @@ class FullRun(unittest.TestCase):
         self.assertEqual(len(self.sent), before + 1)
         text = self.sent[-1][1]
         self.assertIn(f"({ok[0]})", text); self.assertIn("FII stake up 1.01 points to 12.01%", text)
+        for part in ("Widgets | Industrials", "Makes widgets.", "Last traded price: ₹", "ROCE, latest year"):
+            self.assertIn(part, text)
         self.assertNotIn(f"({ok[1]})", text); self.assertNotIn(f"({no[0]})", text)
         run.main()
         self.assertEqual(len(self.sent), before + 1)
@@ -351,17 +353,29 @@ class YahooShapes(unittest.TestCase):
         d, c, _ = run_at([day23, [10.9, 21, 1, 1]], ["2026-12-23", "2026-12-24"], "2026-12-24 18:47")
         self.assertEqual(c["A"], [10.0, 10.9])                        # published history wins
 
+    def test_descriptions(self):
+        self.assertEqual(data.shorten("Acme Co. Ltd. makes U.S. grade pumps. It exports. It was founded in 1990."),
+                         "Acme Co. Ltd. makes U.S. grade pumps. It exports.")
+        self.assertTrue(data.shorten("word " * 200).endswith("word..."))
+        self.assertEqual(data.shorten(None), "")
+        T = mock.Mock(); T.return_value.get_info.side_effect = [{"industry": "Pumps", "longBusinessSummary": "Makes pumps."}] + [OSError("x")] * 9
+        with mock.patch.object(data.yf, "Ticker", T), mock.patch.object(data.time, "sleep"):
+            c = data.refresh_profiles({"OLD": {"checked": "2026-12-01"}}, {k: k for k in ("OLD", "A", "B", "C", "D", "E")}, dt.date(2026, 12, 25))
+        self.assertEqual(sorted(c), ["A", "OLD"]); self.assertEqual(T.call_count, 4)
+
     def test_email_is_well_formed(self):
         m = {k: None for k in engine.METRICS}
         a = {"symbol": "M&M", "name": "A <b>", "date": "2026-12-24", "labels": ["RSI(14) crossed above 60"],
-             "close": 10.0, "metrics": m, "flags": []}
+             "close": 10.0, "metrics": m, "flags": [], "price": 1234.5, "price_at": "24 Dec", "day_change": -1.5,
+             "rules": [("PEG ratio", "0.80", "at most 1.00")]}
+        b = {**a, "labels": ["DII stake up"], "filing": True, "date": "2026-10-15"}
         with mock.patch.object(notify.smtplib, "SMTP_SSL") as S, \
              mock.patch.dict(os.environ, {"EMAIL_USER": "a@b.c", "EMAIL_APP_PASSWORD": "x y"}):
-            notify.send(*notify.alert_email([a], "https://x.y", "2026-12-24", 3, []))
+            notify.send(*notify.alert_email([a, b], "https://x.y", "2026-12-24", 3, []))
             srv = S.return_value.__enter__.return_value
             srv.login.assert_called_with("a@b.c", "xy")
             msg = srv.send_message.call_args[0][0]
-        self.assertIn("1 stock triggered", msg["Subject"])
+        self.assertIn("Stock alert: M&M (", msg["Subject"])          # two triggers, one block
         self.assertIn("A &lt;b&gt;", msg.get_body(("html",)).get_content())
 
 

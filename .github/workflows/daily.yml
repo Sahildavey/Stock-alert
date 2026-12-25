@@ -12,6 +12,10 @@ on:
         description: Only send a test email
         type: boolean
         default: false
+      sample_email:
+        description: Run the check and send a sample alert if there is no new one
+        type: boolean
+        default: false
 permissions:
   contents: write
   pages: write
@@ -40,7 +44,7 @@ jobs:
         run: python run.py --test-email
       - name: Run the check
         if: ${{ !inputs.test_email }}
-        run: python run.py
+        run: python run.py ${{ inputs.sample_email && '--sample-email' || '' }}
       - name: Save data and alert log
         if: ${{ !cancelled() && !inputs.test_email }}
         run: |

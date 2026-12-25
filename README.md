@@ -52,7 +52,7 @@ A stock must meet **every** fundamental rule that is switched on. After that, **
 
 ## Volume surge
 
-Average daily volume of the last 5 sessions is compared with the average of the 90 sessions before them. The trigger fires on the day it first reaches 2 times, and only if the price is higher than 5 sessions ago. Every share bought is also sold, so volume alone cannot show buying; the price condition is what points to buying pressure. All four settings can be changed.
+Average daily volume of the last 5 sessions is compared with the average of the 90 sessions before them. The trigger fires on the day it first reaches 5 times, and only if the price is higher than 5 sessions ago. Every share bought is also sold, so volume alone cannot show buying; the price condition is what points to buying pressure. All four settings can be changed.
 
 ## FII and DII buying (optional signal)
 
@@ -62,6 +62,10 @@ Average daily volume of the last 5 sessions is compared with the average of the 
 - Companies file within 21 days of the quarter end, so new figures arrive mostly in January, April, July and October. There is no monthly figure for FII and DII together.
 - A stake can also change through a new share issue, a buyback or reclassification, not only by buying in the market.
 - Companies that file only on BSE have no figures here. A filing whose totals do not add up is ignored.
+
+## Company descriptions
+
+Industry, sector and the short description come from Yahoo Finance. They are read once for each stock that passes the filter and renewed about every six months.
 
 ## Correct a wrong figure
 
