@@ -108,7 +108,7 @@ def add_details(cfg, alerts, stocks, universe, dates, today):
         unit = engine.METRICS[metric][1]
         if v is None:
             return "n/a"
-        return f"₹{v:,.0f} cr" if unit == "₹ cr" else f"{v:,.2f}" if unit == "x" else f"{v:,.1f}%"
+        return f"₹{engine.inr(v)} cr" if unit == "₹ cr" else f"{v:,.2f}" if unit == "x" else f"{v:,.1f}%"
     if not alerts:
         return alerts
     last_session = dates[-1]

@@ -43,6 +43,10 @@ class Fundamentals(unittest.TestCase):
         self.assertEqual(m["roce"], 20.0)                  # 300 / (2000 - 500)
         self.assertTrue(engine.check_fundamentals(m, CFG["fundamental"])[0])
 
+    def test_indian_commas(self):
+        self.assertEqual([engine.inr(x) for x in (5, 999, 1000, 172645, 12345678)], ["5", "999", "1,000", "1,72,645", "1,23,45,678"])
+        self.assertEqual(engine.inr(-123456.789, 2), "-1,23,456.79")
+
     def test_boundaries(self):
         m = dict(market_cap_cr=10001, sales_growth_yoy=15.1, sales_cagr_3y=15.1, profit_growth_yoy=20.1,
                  profit_cagr_3y=20.1, peg=1.0, roe_min_3y=15.1, roce=15.1)

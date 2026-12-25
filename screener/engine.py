@@ -36,6 +36,15 @@ TRIGGERS = {  # type -> numeric fields with (min, max)
     "volume_surge": {"recent": (1, 20), "base": (20, 180), "multiple": (1, 100)},
 }
 
+def inr(v, decimals=0):
+    """Indian digit grouping: 172645 -> 1,72,645"""
+    whole, _, frac = f"{abs(v):.{decimals}f}".partition(".")
+    head, tail = whole[:-3], whole[-3:]
+    while head:
+        head, tail = head[:-2], head[-2:] + "," + tail
+    return ("-" if v < 0 else "") + tail + ("." + frac if frac else "")
+
+
 OWNERS = {"fii": "FII", "dii": "DII", "both": "FII + DII"}
 
 

@@ -124,8 +124,8 @@ def facts(cfg, sym, stock, quote, price, dates, got, earlier, today):
         returns.append((f"Return, {label}", "listed too recently" if mine is None else
                         pct(mine) + (f" (Nifty {pct(index)})" if index is not None else "")))
     m, o, q = stock["metrics"], stock.get("own"), got["quarters"].get(sym)
-    price_rows = [("52-week high", f"₹{high:,.2f} (now {(1 - price / high) * 100:.1f}% below)"),
-                  ("52-week low", f"₹{low:,.2f} (now {(price / low - 1) * 100:.1f}% above)")] + returns
+    price_rows = [("52-week high", f"₹{engine.inr(high, 2)} (now {(1 - price / high) * 100:.1f}% below)"),
+                  ("52-week low", f"₹{engine.inr(low, 2)} (now {(price / low - 1) * 100:.1f}% above)")] + returns
     out = [("Price", price_rows), ("Valuation and debt", [("P/E", num(m["pe"])), ("Debt to equity", num(m["debt_equity"]))])]
 
     if q:
@@ -135,7 +135,7 @@ def facts(cfg, sym, stock, quote, price, dates, got, earlier, today):
             unit = "₹" if stock.get("currency", "INR") == "INR" else stock["currency"] + " "
             g, ago = q[k + "_growth"], q[k + "_ago"]
             tail = f" ({pct(g)} on a year ago)" if g is not None else " (a loss a year ago)" if ago is not None else " (year-ago figure not available)"
-            return f"{unit}{q[k] / 1e7:,.0f} cr{tail}"
+            return f"{unit}{engine.inr(q[k] / 1e7)} cr{tail}"
         name = dt.date.fromisoformat(q["quarter"]).strftime("%b %Y")
         out.append((f"Latest quarter ({name})", [("Sales", line("sales")), ("Net profit", line("profit"))]))
     else:
@@ -161,7 +161,7 @@ def facts(cfg, sym, stock, quote, price, dates, got, earlier, today):
     rows = [("RSI (14)", "not available" if rsi is None else f"{rsi:.1f}")]
     for n in (50, 200):
         avg = engine.sma(closes, n)[-1]
-        rows.append((f"{n} DMA", "listed too recently" if avg is None else f"₹{avg:,.2f} (price {abs(closes[-1] / avg - 1) * 100:.1f}% {'above' if closes[-1] >= avg else 'below'})"))
+        rows.append((f"{n} DMA", "listed too recently" if avg is None else f"₹{engine.inr(avg, 2)} (price {abs(closes[-1] / avg - 1) * 100:.1f}% {'above' if closes[-1] >= avg else 'below'})"))
     rows.append((f"Volume, last {r} days", "not available" if ratio is None else f"{ratio:.1f}x the previous {b}-day average"))
     out.append(("Signal strength", rows))
 

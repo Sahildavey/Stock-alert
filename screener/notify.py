@@ -3,6 +3,8 @@ import smtplib
 from email.message import EmailMessage
 from html import escape
 
+from .engine import inr
+
 
 def send(subject, text, html=None):
     user, pw = os.environ.get("EMAIL_USER"), os.environ.get("EMAIL_APP_PASSWORD")
@@ -41,7 +43,7 @@ def alert_email(alerts, dashboard_url, as_of, passing, notes):
         p = c.get("profile") or {}
         kind = " | ".join(x for x in (p.get("industry"), p.get("sector")) if x) or "Industry not available"
         about = p.get("about") or "Description not available."
-        price = f"₹{c['price']:,.2f}"
+        price = f"₹{inr(c['price'], 2)}"
         move = "" if c.get("day_change") is None else f" ({c['day_change']:+.2f}% on the day)"
         flags = "; ".join(c["flags"])
         text.append("\n".join(
