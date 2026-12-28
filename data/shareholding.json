@@ -1,5 +1,5 @@
 {
-"listed_to": "2026-12-26",
+"listed_to": "2026-12-29",
 "seen": [
 "360ONE",
 "3MINDIA",
@@ -141,7 +141,7 @@
 "CAPINVIT",
 "CAPLIPOINT",
 "CARBORUNIV",
-"CARERATING",
+"CARLINDIA",
 "CARTRADE",
 "CASTROLIND",
 "CCL",
@@ -247,6 +247,7 @@
 "FCL",
 "FDC",
 "FEDERALBNK",
+"FIBE",
 "FIEMIND",
 "FINCABLES",
 "FINEORG",
@@ -284,7 +285,6 @@
 "GODREJPROP",
 "GOKEX",
 "GOKULAGRO",
-"GOODLUCK",
 "GPIL",
 "GPPL",
 "GRANULES",
@@ -371,7 +371,6 @@
 "INOXWIND",
 "INTEGRIS",
 "INTELLECT",
-"INTERISE",
 "IOB",
 "IOC",
 "IPCALAB",
@@ -460,6 +459,7 @@
 "LALITHAA",
 "LALPATHLAB",
 "LAURUSLABS",
+"LCL",
 "LEAPIND",
 "LEMONTREE",
 "LENSKART",
@@ -612,6 +612,7 @@
 "PREMIERENE",
 "PRESTIGE",
 "PRICOLLTD",
+"PRISMOYO",
 "PRIVISCL",
 "PRUDENT",
 "PSB",
@@ -640,6 +641,7 @@
 "RIIT",
 "RITES",
 "RKFORGE",
+"ROLEXRINGS",
 "ROSSTECH",
 "RPEL",
 "RPOWER",
@@ -648,6 +650,7 @@
 "RUBICON",
 "RUSTOMJEE",
 "RVNL",
+"SAATVIKGL",
 "SAFARI",
 "SAGILITY",
 "SAIL",
@@ -729,6 +732,7 @@
 "SUPRIYA",
 "SUVEN",
 "SUZLON",
+"SVATANTRA",
 "SWANCORP",
 "SWANDEF",
 "SWIGGY",
@@ -8396,6 +8400,16 @@
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1742798_21102026030442_WEB.xml"
 }
 },
+"LCL": {
+"2026-09-30": {
+"dii": 20.94,
+"fii": 2.54,
+"filed": "2026-10-13T16:05:39",
+"pledge": 0.0,
+"promoter": 68.66,
+"url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1736936_13102026040533_WEB.xml"
+}
+},
 "LEAPIND": {
 "2026-09-30": {
 "dii": 9.18,
@@ -11330,6 +11344,24 @@
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1738449_15102026104118_WEB.xml"
 }
 },
+"ROLEXRINGS": {
+"2026-06-30": {
+"dii": 28.75,
+"fii": 5.4,
+"filed": "2026-07-09T16:05:30",
+"pledge": 5.13,
+"promoter": 52.24,
+"url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1689771_09072026040525_WEB.xml"
+},
+"2026-09-30": {
+"dii": 25.74,
+"fii": 6.44,
+"filed": "2026-10-15T14:12:17",
+"pledge": 5.13,
+"promoter": 54.24,
+"url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1738700_15102026021213_WEB.xml"
+}
+},
 "ROSSTECH": {
 "2026-06-30": {
 "dii": 0.78,
@@ -11454,6 +11486,24 @@
 "pledge": 0.0,
 "promoter": 72.84,
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1741297_19102026013046_WEB.xml"
+}
+},
+"SAATVIKGL": {
+"2026-06-30": {
+"dii": 10.97,
+"fii": 0.19,
+"filed": "2026-07-20T17:48:57",
+"pledge": 0.0,
+"promoter": 75.99,
+"url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1697177_20072026054851_WEB.xml"
+},
+"2026-09-30": {
+"dii": 11.14,
+"fii": 0.11,
+"filed": "2026-10-19T16:05:38",
+"pledge": 0.0,
+"promoter": 75.99,
+"url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1741525_19102026040532_WEB.xml"
 }
 },
 "SAFARI": {
