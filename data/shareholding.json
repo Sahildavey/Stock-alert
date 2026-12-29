@@ -1,5 +1,5 @@
 {
-"listed_to": "2026-12-29",
+"listed_to": "2026-12-30",
 "seen": [
 "360ONE",
 "3MINDIA",
@@ -47,6 +47,7 @@
 "ANANDRATHI",
 "ANANTRAJ",
 "ANGELONE",
+"ANJALILAB",
 "ANTHEM",
 "ANURAS",
 "APARINDS",
@@ -126,7 +127,6 @@
 "BLUESTARCO",
 "BLUESTONE",
 "BONFIG",
-"BORORENEW",
 "BOSCHLTD",
 "BPCL",
 "BRIGADE",
@@ -141,6 +141,7 @@
 "CAPINVIT",
 "CAPLIPOINT",
 "CARBORUNIV",
+"CARERATING",
 "CARLINDIA",
 "CARTRADE",
 "CASTROLIND",
@@ -190,7 +191,6 @@
 "CUMMINSIND",
 "CUPID",
 "CYIENT",
-"CYIENTDLM",
 "DABUR",
 "DALBHARAT",
 "DATAPATTNS",
@@ -212,6 +212,7 @@
 "DRREDDY",
 "DYNAMATECH",
 "E2E",
+"EBGNG",
 "ECLERX",
 "EDELALTS",
 "EDELWEISS",
@@ -226,6 +227,7 @@
 "EMBDL",
 "EMCURE",
 "EMMVEE",
+"EMUDHRA",
 "ENCUBE",
 "ENDURANCE",
 "ENERGY",
@@ -244,9 +246,9 @@
 "EVONILE",
 "EXIDEIND",
 "FACT",
-"FCL",
 "FDC",
 "FEDERALBNK",
+"FIBE",
 "FIEMIND",
 "FINCABLES",
 "FINEORG",
@@ -284,6 +286,7 @@
 "GODREJPROP",
 "GOKEX",
 "GOKULAGRO",
+"GOODLUCK",
 "GPIL",
 "GPPL",
 "GRANULES",
@@ -458,7 +461,6 @@
 "LALITHAA",
 "LALPATHLAB",
 "LAURUSLABS",
-"LCL",
 "LEAPIND",
 "LEMONTREE",
 "LENSKART",
@@ -511,7 +513,6 @@
 "MILKYMIST",
 "MINDACORP",
 "MINDSPACE",
-"MIT",
 "MMTC",
 "MOLBIO",
 "MONEYVIEW",
@@ -548,6 +549,7 @@
 "NIVABUPA",
 "NLCINDIA",
 "NMDC",
+"NRBBEARING",
 "NSDL",
 "NSE",
 "NSLNISP",
@@ -611,6 +613,7 @@
 "PREMIERENE",
 "PRESTIGE",
 "PRICOLLTD",
+"PRISMOYO",
 "PRIVISCL",
 "PRUDENT",
 "PSB",
@@ -644,11 +647,9 @@
 "RPEL",
 "RPOWER",
 "RRKABEL",
-"RRP",
 "RUBICON",
 "RUSTOMJEE",
 "RVNL",
-"SAATVIKGL",
 "SAFARI",
 "SAGILITY",
 "SAIL",
@@ -669,6 +670,7 @@
 "SBIFUNDS",
 "SBILIFE",
 "SBIN",
+"SCAGRO",
 "SCHAEFFLER",
 "SCHNEIDER",
 "SCI",
@@ -715,7 +717,6 @@
 "STARHEALTH",
 "STLTECH",
 "STYLAMIND",
-"STYLEBAAZA",
 "SUDARSCHEM",
 "SUDEEPPHRM",
 "SUMICHEM",
@@ -730,6 +731,7 @@
 "SUPRIYA",
 "SUVEN",
 "SUZLON",
+"SVATANTRA",
 "SWANCORP",
 "SWANDEF",
 "SWIGGY",
@@ -2897,10 +2899,10 @@
 "2026-06-30": {
 "dii": 28.25,
 "fii": 12.75,
-"filed": "2026-07-22T20:04:49",
+"filed": "2026-12-29T17:04:39",
 "pledge": 0.0,
 "promoter": 36.5,
-"url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1699615_22072026080442_WEB.xml"
+"url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1764998_11122026062205_WEB.xml"
 },
 "2026-09-30": {
 "dii": 29.11,
@@ -4399,6 +4401,24 @@
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1741288_19102026012647_WEB.xml"
 }
 },
+"EBGNG": {
+"2026-06-30": {
+"dii": 6.82,
+"fii": 5.27,
+"filed": "2026-08-07T17:34:38",
+"pledge": 0.0,
+"promoter": 74.77,
+"url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1703621_29072026115536_WEB.xml"
+},
+"2026-09-30": {
+"dii": 5.13,
+"fii": 5.54,
+"filed": "2026-10-19T19:31:58",
+"pledge": 0.0,
+"promoter": 71.77,
+"url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1741993_19102026073150_WEB.xml"
+}
+},
 "ECLERX": {
 "2026-06-30": {
 "dii": 23.84,
@@ -4595,6 +4615,24 @@
 "pledge": 0.0,
 "promoter": 80.03,
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1741662_19102026050117_WEB.xml"
+}
+},
+"EMUDHRA": {
+"2026-06-30": {
+"dii": 10.55,
+"fii": 3.92,
+"filed": "2026-07-17T17:09:37",
+"pledge": 0.0,
+"promoter": 54.4,
+"url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1695390_17072026050933_WEB.xml"
+},
+"2026-09-30": {
+"dii": 8.75,
+"fii": 3.53,
+"filed": "2026-10-19T01:48:58",
+"pledge": 0.0,
+"promoter": 54.4,
+"url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1741099_19102026014853_WEB.xml"
 }
 },
 "ENDURANCE": {
@@ -9835,6 +9873,24 @@
 "pledge": 0.0,
 "promoter": 60.79,
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1738864_15102026035331_WEB.xml"
+}
+},
+"NRBBEARING": {
+"2026-06-30": {
+"dii": 13.85,
+"fii": 18.93,
+"filed": "2026-07-15T17:03:15",
+"pledge": 14.99,
+"promoter": 44.73,
+"url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1693325_15072026050310_WEB.xml"
+},
+"2026-09-30": {
+"dii": 14.35,
+"fii": 18.65,
+"filed": "2026-10-21T17:30:51",
+"pledge": 3.29,
+"promoter": 43.88,
+"url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1743159_21102026053046_WEB.xml"
 }
 },
 "NSLNISP": {

@@ -883,6 +883,22 @@
 ],
 "JNPR": [
 {
+"date": "2026-12-29",
+"kind": "live",
+"text": "Commissioning of additional capacity",
+"urls": [
+"https://nsearchives.nseindia.in/corporate/JGEL2025_29122026221200_2026_12_29_Reg_30_Comm_Stellar.pdf"
+]
+},
+{
+"date": "2026-12-29",
+"kind": "order",
+"text": "Execution of Power Purchase Agreement with SJVN Limited",
+"urls": [
+"https://nsearchives.nseindia.in/corporate/JGEL2025_29122026192545_2026_12_29-Reg_30_SJVN_PPA_JGEL.pdf"
+]
+},
+{
 "date": "2026-12-24",
 "kind": "live",
 "text": "Commissioning of additional capacity",
@@ -1906,6 +1922,16 @@
 ]
 }
 ],
+"SOLARINDS": [
+{
+"date": "2026-12-29",
+"kind": "order",
+"text": "Receipt of export order for Supply of Defence Products of INR 3400 Crores",
+"urls": [
+"https://nsearchives.nseindia.in/corporate/SOLARINDS_29122026143843_order3400crsd.pdf"
+]
+}
+],
 "SONACOMS": [
 {
 "date": "2026-12-28",
@@ -2144,6 +2170,14 @@
 ],
 "TRIDENT": [
 {
+"date": "2026-12-29",
+"kind": "live",
+"text": "The Company has successfully commissioned the additional capacity of 9.944 MWp Solar Power Project at Budhni, Madhya Pradesh",
+"urls": [
+"https://nsearchives.nseindia.in/corporate/TRIDENT_29122026185827_STX_Intimation_Filing.pdf"
+]
+},
+{
 "date": "2026-11-02",
 "kind": "capex",
 "text": "Capacity Expansion and Modernization Project",
@@ -2173,6 +2207,15 @@
 }
 ],
 "UTLSOLAR": [
+{
+"date": "2026-12-29",
+"kind": "live",
+"text": "Commissioning of 2 GWh Lithium-ion Battery Manufacturing Division of the Company at Ratlam Plant, Madhya Pradesh",
+"urls": [
+"https://nsearchives.nseindia.in/corporate/UTLSOLAR2024_29122026160143_BSE_NSE_Press_Release_Ratlam_Signed.pdf",
+"https://nsearchives.nseindia.in/corporate/UTLSOLAR2024_29122026155204_BSE_NSE_Ratlam_intimation_Signed.pdf"
+]
+},
 {
 "date": "2026-12-23",
 "kind": "live",
@@ -2401,5 +2444,5 @@
 }
 ]
 },
-"listed_to": "2026-12-29"
+"listed_to": "2026-12-30"
 }
