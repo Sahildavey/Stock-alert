@@ -27,7 +27,7 @@
 "market_cap_cr": 30517.0743296,
 "name": "3M India Limited",
 "pb": 19.189507,
-"pe": 56.421043,
+"pe": 56.011578,
 "ticker": "3MINDIA.NS"
 },
 "AADHARHFC": {
@@ -162,7 +162,7 @@
 "market_cap_cr": 9018.6883072,
 "name": "Aditya Birla Lifestyle Brands Limited",
 "pb": 6.247896,
-"pe": 44.728916,
+"pe": 45.27439,
 "ticker": "ABLBL.NS"
 },
 "ABREL": {
@@ -417,7 +417,7 @@
 "market_cap_cr": 27840.0237568,
 "name": "Aether Industries Limited",
 "pb": 10.730898,
-"pe": 115.66465,
+"pe": 111.78038,
 "ticker": "AETHER.NS"
 },
 "AFCONS": {
@@ -462,7 +462,7 @@
 "market_cap_cr": 19701.5748608,
 "name": "Dr. Agarwal's Health Care Limited",
 "pb": 8.788423,
-"pe": 106.79279,
+"pe": 107.95993,
 "ticker": "AGARWALEYE.NS"
 },
 "AIAENG": {
@@ -474,7 +474,7 @@
 "last_time": 1798538397.0,
 "last_volume": 64000.0,
 "low52": 3082.0,
-"market_cap_cr": null,
+"market_cap_cr": 29521.8970624,
 "name": "AIA Engineering Limited",
 "pb": 3.5008953,
 "pe": 23.835896,
@@ -507,7 +507,7 @@
 "market_cap_cr": 41126.5138688,
 "name": "Ajanta Pharma Limited",
 "pb": 8.462909,
-"pe": 32.314186,
+"pe": 32.89555,
 "ticker": "AJANTPHARM.NS"
 },
 "AJAXENGG": {
@@ -627,7 +627,7 @@
 "market_cap_cr": 22307.1633408,
 "name": "Amber Enterprises India Limited",
 "pb": 5.0980897,
-"pe": 461.65085,
+"pe": 460.6414,
 "ticker": "AMBER.NS"
 },
 "AMBUJACEM": {
@@ -732,7 +732,7 @@
 "market_cap_cr": 14899.52768,
 "name": "Anupam Rasayan India Ltd",
 "pb": 1.9047883,
-"pe": 71.63109,
+"pe": 71.7489,
 "ticker": "ANURAS.NS"
 },
 "APARINDS": {
@@ -834,7 +834,7 @@
 "last_time": 1798538404.0,
 "last_volume": 2001545.0,
 "low52": 152.5,
-"market_cap_cr": 8097.42336,
+"market_cap_cr": 8097.2210176,
 "name": "Aptus Value Housing Finance India Limited",
 "pb": 1.480681,
 "pe": 7.8945312,
@@ -864,7 +864,7 @@
 "last_time": 1798538397.0,
 "last_volume": 134771.0,
 "low52": 286.0,
-"market_cap_cr": 14207.9688704,
+"market_cap_cr": 14744.6022144,
 "name": "Arvind Limited",
 "pb": 3.3979914,
 "pe": 31.149426,
@@ -894,7 +894,7 @@
 "last_time": 1798538891.0,
 "last_volume": 27346439.0,
 "low52": 134.25,
-"market_cap_cr": null,
+"market_cap_cr": 78856.4934656,
 "name": "Ashok Leyland Limited",
 "pb": 5.9946413,
 "pe": 22.153465,
@@ -1002,7 +1002,7 @@
 "market_cap_cr": 15806.2493696,
 "name": "AstraZeneca Pharma India Limited",
 "pb": 17.985151,
-"pe": 88.93656,
+"pe": 87.66639,
 "ticker": "ASTRAZEN.NS"
 },
 "ATGL": {
@@ -1061,7 +1061,7 @@
 "low52": 164.25,
 "market_cap_cr": 9450.1183488,
 "name": "ATOMBERG TECHNOLOGIES LTD",
-"pb": 0.9949623,
+"pb": null,
 "pe": null,
 "ticker": "ATOMBERG.NS"
 },
@@ -1167,7 +1167,7 @@
 "market_cap_cr": 6120.4979712,
 "name": "Aditya Vision Limited",
 "pb": 11.108117,
-"pe": 43.843662,
+"pe": 43.92493,
 "ticker": "AVL.NS"
 },
 "AWL": {
@@ -1254,7 +1254,7 @@
 "last_time": 1798538891.0,
 "last_volume": 318748.0,
 "low52": 8624.0,
-"market_cap_cr": 286812.7727616,
+"market_cap_cr": 286576.7645184,
 "name": "Bajaj Auto Limited",
 "pb": 7.8626328,
 "pe": 22.2637,
@@ -1272,7 +1272,7 @@
 "market_cap_cr": 290268.4073984,
 "name": "Bajaj Finserv Ltd.",
 "pb": 3.4591854,
-"pe": 28.489086,
+"pe": 27.412725,
 "ticker": "BAJAJFINSV.NS"
 },
 "BAJAJHFL": {
@@ -1302,7 +1302,7 @@
 "market_cap_cr": 129467.744256,
 "name": "Bajaj Holdings & Investment Limited",
 "pb": 1.7545207,
-"pe": 13.933572,
+"pe": 13.933405,
 "ticker": "BAJAJHLDNG.NS"
 },
 "BAJAJNIV": {
@@ -1482,7 +1482,7 @@
 "market_cap_cr": 7441.7446912,
 "name": "Bata India Limited",
 "pb": 5.9952784,
-"pe": 49.699574,
+"pe": 49.48718,
 "ticker": "BATAINDIA.NS"
 },
 "BAYERCROP": {
@@ -1557,7 +1557,7 @@
 "market_cap_cr": 6802.9116416,
 "name": "Mrs. Bectors Food Specialities Limited",
 "pb": 5.1008196,
-"pe": 42.779926,
+"pe": 43.029125,
 "ticker": "BECTORFOOD.NS"
 },
 "BEL": {
@@ -1707,7 +1707,7 @@
 "market_cap_cr": 158085.677056,
 "name": "Bharat Heavy Electricals Limited",
 "pb": 5.903234,
-"pe": 54.897217,
+"pe": 55.030304,
 "ticker": "BHEL.NS"
 },
 "BIKAJI": {
@@ -1901,8 +1901,8 @@
 "low52": 1430.5,
 "market_cap_cr": 165178.1533696,
 "name": "Bosch Limited",
-"pb": 21.542439,
-"pe": 59.918682,
+"pb": 1.0771235,
+"pe": 2.9956455,
 "ticker": "BOSCHLTD.NS"
 },
 "BPCL": {
@@ -1977,7 +1977,7 @@
 "market_cap_cr": 7326.752768,
 "name": "Birlasoft Limited",
 "pb": 1.6902572,
-"pe": 11.882087,
+"pe": 11.990847,
 "ticker": "BSOFT.NS"
 },
 "CAMPUS": {
@@ -2067,7 +2067,7 @@
 "market_cap_cr": 5250.0291584,
 "name": "Capital Infra Trust",
 "pb": 1.0863187,
-"pe": 8.1125765,
+"pe": 8.137335,
 "ticker": "CAPINVIT.BO"
 },
 "CAPLIPOINT": {
@@ -2126,7 +2126,7 @@
 "low52": 495.05,
 "market_cap_cr": 29094.3565824,
 "name": "CARLSBERG INDIA LIMITED",
-"pb": 13.071388,
+"pb": null,
 "pe": null,
 "ticker": "CARLINDIA.NS"
 },
@@ -2157,7 +2157,7 @@
 "market_cap_cr": 18762.661888,
 "name": "Castrol India Limited",
 "pb": 9.843799,
-"pe": 18.578844,
+"pe": 18.59706,
 "ticker": "CASTROLIND.NS"
 },
 "CCL": {
@@ -2367,7 +2367,7 @@
 "market_cap_cr": 20715.749376,
 "name": "Chalet Hotels Limited",
 "pb": 5.2023015,
-"pe": 34.790363,
+"pe": 35.16543,
 "ticker": "CHALET.BO"
 },
 "CHAMBLFERT": {
@@ -2457,7 +2457,7 @@
 "market_cap_cr": 24850.4696832,
 "name": "Cholamandalam Financial Holdings Limited",
 "pb": 1.4511665,
-"pe": 8.99966,
+"pe": 8.873542,
 "ticker": "CHOLAHLDNG.NS"
 },
 "CIEINDIA": {
@@ -2547,7 +2547,7 @@
 "market_cap_cr": 15329.5798272,
 "name": "Central Mine Planning & Design Institute Limited",
 "pb": 6.2704434,
-"pe": 22.816153,
+"pe": 22.69556,
 "ticker": "CMPDI.BO"
 },
 "COALINDIA": {
@@ -2577,7 +2577,7 @@
 "market_cap_cr": 27662.9454848,
 "name": "Cochin Shipyard Limited",
 "pb": 4.565665,
-"pe": 44.162117,
+"pe": 43.721416,
 "ticker": "COCHINSHIP.NS"
 },
 "COFORGE": {
@@ -2652,7 +2652,7 @@
 "market_cap_cr": 11566.3675392,
 "name": "Concord Biotech Limited",
 "pb": 5.658948,
-"pe": 41.408237,
+"pe": 41.377247,
 "ticker": "CONCORDBIO.NS"
 },
 "CORDELIA": {
@@ -2697,7 +2697,7 @@
 "market_cap_cr": 15982.6608128,
 "name": "CORONA Remedies Limited",
 "pb": 19.8536,
-"pe": 81.35897,
+"pe": 77.20089,
 "ticker": "CORONA.BO"
 },
 "CPPLUS": {
@@ -2832,7 +2832,7 @@
 "market_cap_cr": 51002.9791232,
 "name": "Cupid Limited",
 "pb": 90.611565,
-"pe": 303.44,
+"pe": 321.44067,
 "ticker": "CUPID.NS"
 },
 "CYIENT": {
@@ -2892,7 +2892,7 @@
 "market_cap_cr": 28408.5026816,
 "name": "Data Patterns (India) Limited",
 "pb": 16.64327,
-"pe": 118.20172,
+"pe": 114.8574,
 "ticker": "DATAPATTNS.NS"
 },
 "DBL": {
@@ -3057,7 +3057,7 @@
 "market_cap_cr": 74138.74688,
 "name": "Dixon Technologies (India) Limited",
 "pb": 10.505886,
-"pe": 42.303665,
+"pe": 42.102337,
 "ticker": "DIXON.NS"
 },
 "DLF": {
@@ -3087,7 +3087,7 @@
 "market_cap_cr": 222413.1407872,
 "name": "Avenue Supermarts Limited",
 "pb": 8.520938,
-"pe": 71.29862,
+"pe": 71.68839,
 "ticker": "DMART.NS"
 },
 "DODLA": {
@@ -3102,7 +3102,7 @@
 "market_cap_cr": 6555.8224896,
 "name": "Dodla Dairy Limited",
 "pb": 3.811137,
-"pe": 30.49102,
+"pe": 30.397202,
 "ticker": "DODLA.NS"
 },
 "DOMS": {
@@ -3192,7 +3192,7 @@
 "market_cap_cr": 14683.0196736,
 "name": "eClerx Services Limited",
 "pb": 5.0314445,
-"pe": 20.787966,
+"pe": 20.785257,
 "ticker": "ECLERX.NS"
 },
 "EDELALTS": {
@@ -3252,7 +3252,7 @@
 "market_cap_cr": 10937.1564032,
 "name": "E.I.D.- Parry (India) Limited",
 "pb": 1.1963063,
-"pe": 37.868145,
+"pe": 38.24518,
 "ticker": "EIDPARRY.NS"
 },
 "EIHOTEL": {
@@ -3282,7 +3282,7 @@
 "market_cap_cr": 8978.8923904,
 "name": "ELANTAS Beck India Limited",
 "pb": 8.133088,
-"pe": 48.599014,
+"pe": 49.35076,
 "ticker": "ELANTAS.NS"
 },
 "ELECON": {
@@ -3342,7 +3342,7 @@
 "market_cap_cr": 40246.6209792,
 "name": "Embassy Office Parks REIT",
 "pb": 1.9544653,
-"pe": 41.423416,
+"pe": 41.182346,
 "ticker": "EMBASSY.BO"
 },
 "EMBDL": {
@@ -3440,13 +3440,13 @@
 "exchange": "BSE",
 "fin_currency": "INR",
 "high52": 10953.73,
-"last_price": 10921.6,
-"last_time": 1798107145.0,
+"last_price": 36.23,
+"last_time": 1798538341.0,
 "last_volume": 18310.0,
 "low52": 32.35,
 "market_cap_cr": null,
 "name": "S&P BSE ENERGY",
-"pb": 253.91393,
+"pb": 0.84230345,
 "pe": null,
 "ticker": "ENERGY.BO"
 },
@@ -3477,7 +3477,7 @@
 "market_cap_cr": 119300.3712512,
 "name": "Siemens Energy India Limited",
 "pb": 19.973886,
-"pe": 67.22858,
+"pe": 66.9866,
 "ticker": "ENRIN.NS"
 },
 "ENTERO": {
@@ -3492,7 +3492,7 @@
 "market_cap_cr": 7333.502976,
 "name": "Entero Healthcare Solutions Limited",
 "pb": 4.1109743,
-"pe": 52.900692,
+"pe": 51.492813,
 "ticker": "ENTERO.NS"
 },
 "EPL": {
@@ -3567,7 +3567,7 @@
 "market_cap_cr": 27078.0153856,
 "name": "Escorts Kubota Limited",
 "pb": 2.1417542,
-"pe": 20.593355,
+"pe": 20.795233,
 "ticker": "ESCORTS.NS"
 },
 "ESDS": {
@@ -3612,7 +3612,7 @@
 "market_cap_cr": 7062.9605376,
 "name": "Ethos Limited",
 "pb": 4.2580514,
-"pe": 65.09495,
+"pe": 64.474846,
 "ticker": "ETHOSLTD.NS"
 },
 "EUREKAFORB": {
@@ -3657,7 +3657,7 @@
 "market_cap_cr": 34781.9999232,
 "name": "Exide Industries Limited",
 "pb": 2.5085828,
-"pe": 33.187347,
+"pe": 33.24127,
 "ticker": "EXIDEIND.NS"
 },
 "FACT": {
@@ -3704,21 +3704,6 @@
 "pb": 1.936281,
 "pe": 16.37207,
 "ticker": "FEDERALBNK.NS"
-},
-"FIBE": {
-"dividend_yield": 0.0,
-"exchange": "NSE",
-"fin_currency": "INR",
-"high52": 214.5,
-"last_price": 203.79,
-"last_time": 1798538398.0,
-"last_volume": 570027.0,
-"low52": 176.59,
-"market_cap_cr": 7742.6909184,
-"name": "SOCIAL WORTH TECH LIMITED",
-"pb": 0.4421221,
-"pe": 21.726011,
-"ticker": "FIBE.NS"
 },
 "FIEMIND": {
 "dividend_yield": 1.9,
@@ -3807,7 +3792,7 @@
 "market_cap_cr": 10208.64512,
 "name": "Five-Star Business Finance Limited",
 "pb": 1.2915274,
-"pe": 9.422343,
+"pe": 9.140893,
 "ticker": "FIVESTAR.NS"
 },
 "FLUOROCHEM": {
@@ -3852,7 +3837,7 @@
 "market_cap_cr": 69527.8698496,
 "name": "Fortis Healthcare Limited",
 "pb": 6.6316943,
-"pe": 65.82916,
+"pe": 66.929504,
 "ticker": "FORTIS.NS"
 },
 "FRACTAL": {
@@ -3867,7 +3852,7 @@
 "market_cap_cr": 14850.9032448,
 "name": "Fractal Analytics Limited",
 "pb": 4.2800775,
-"pe": 40.05174,
+"pe": 40.03291,
 "ticker": "FRACTAL.NS"
 },
 "FSL": {
@@ -3987,7 +3972,7 @@
 "market_cap_cr": 5960.28416,
 "name": "Genus Power Infrastructures Limited",
 "pb": 2.3669949,
-"pe": 9.235468,
+"pe": 9.139225,
 "ticker": "GENUSPOWER.NS"
 },
 "GESHIP": {
@@ -4212,7 +4197,7 @@
 "market_cap_cr": 85459.1012864,
 "name": "Godrej Consumer Products Limited",
 "pb": 6.771826,
-"pe": 43.08566,
+"pe": 43.1971,
 "ticker": "GODREJCP.NS"
 },
 "GODREJIND": {
@@ -4254,7 +4239,7 @@
 "last_time": 1798538404.0,
 "last_volume": 461706.0,
 "low52": 531.0,
-"market_cap_cr": 6780.0129536,
+"market_cap_cr": 6779.6426752,
 "name": "Gokaldas Exports Limited",
 "pb": 2.9517229,
 "pe": 51.26039,
@@ -4392,7 +4377,7 @@
 "market_cap_cr": 8256.9641984,
 "name": "Greaves Cotton Limited",
 "pb": 6.255405,
-"pe": 105.80598,
+"pe": 107.735565,
 "ticker": "GREAVESCOT.NS"
 },
 "GREENLAM": {
@@ -4437,7 +4422,7 @@
 "market_cap_cr": 7098.8365824,
 "name": "G R Infraprojects Limited",
 "pb": 0.7077622,
-"pe": 6.2305737,
+"pe": 6.3602085,
 "ticker": "GRINFRA.NS"
 },
 "GROWW": {
@@ -4707,7 +4692,7 @@
 "market_cap_cr": 127581.8541056,
 "name": "HDFC Life Insurance Company Limited",
 "pb": 6.724681,
-"pe": 62.745728,
+"pe": 62.01689,
 "ticker": "HDFCLIFE.NS"
 },
 "HDFIRE": {
@@ -4917,7 +4902,7 @@
 "market_cap_cr": 18451.144704,
 "name": "Honasa Consumer Limited",
 "pb": 12.418473,
-"pe": 65.375725,
+"pe": 66.37324,
 "ticker": "HONASA.NS"
 },
 "HONAUT": {
@@ -4932,7 +4917,7 @@
 "market_cap_cr": 24516.0312832,
 "name": "Honeywell Automation India Limited",
 "pb": 5.255439,
-"pe": 43.340218,
+"pe": 43.340897,
 "ticker": "HONAUT.NS"
 },
 "HORIZONIND": {
@@ -5127,7 +5112,7 @@
 "market_cap_cr": 68440.2999296,
 "name": "IDFC First Bank Limited",
 "pb": 1.3756137,
-"pe": 22.985508,
+"pe": 23.32353,
 "ticker": "IDFCFIRSTB.NS"
 },
 "IEX": {
@@ -5157,7 +5142,7 @@
 "market_cap_cr": 13032.3980288,
 "name": "IFCI Limited",
 "pb": 1.1499144,
-"pe": 72.19402,
+"pe": 69.1,
 "ticker": "IFCI.NS"
 },
 "IGIL": {
@@ -5187,7 +5172,7 @@
 "market_cap_cr": 20591.222784,
 "name": "Indraprastha Gas Limited",
 "pb": 2.058733,
-"pe": 20.59944,
+"pe": 20.48468,
 "ticker": "IGL.NS"
 },
 "IIFL": {
@@ -5202,7 +5187,7 @@
 "market_cap_cr": 20861.5440384,
 "name": "IIFL Finance Limited",
 "pb": 1.3479286,
-"pe": 8.388564,
+"pe": 8.465604,
 "ticker": "IIFL.NS"
 },
 "IIFLCAPS": {
@@ -5247,23 +5232,23 @@
 "market_cap_cr": 5102.7095552,
 "name": "Indian Metals and Ferro Alloys Limited",
 "pb": 1.6998397,
-"pe": 9.024332,
+"pe": 8.881949,
 "ticker": "IMFA.NS"
 },
 "INCRDFIN": {
 "dividend_yield": 0.0,
-"exchange": "NSE",
+"exchange": "BSE",
 "fin_currency": "INR",
 "high52": 159.0,
-"last_price": 143.15,
-"last_time": 1798538400.0,
-"last_volume": 7357881.0,
-"low52": 127.0,
-"market_cap_cr": 10433.2230656,
-"name": "INCRED HOLDINGS LIMITED",
-"pb": 1.9993854,
-"pe": 19.240591,
-"ticker": "INCRDFIN.NS"
+"last_price": 143.6,
+"last_time": 1798540162.0,
+"last_volume": 399998.0,
+"low52": 126.75,
+"market_cap_cr": 10466.021376,
+"name": "Incred Holdings Limited",
+"pb": 2.0056708,
+"pe": 19.301077,
+"ticker": "INCRDFIN.BO"
 },
 "INDGN": {
 "dividend_yield": 0.32,
@@ -5427,7 +5412,7 @@
 "market_cap_cr": 76979.4965504,
 "name": "IndusInd Bank Limited",
 "pb": 1.1332121,
-"pe": 25.542915,
+"pe": 24.943195,
 "ticker": "INDUSINDBK.NS"
 },
 "INDUSINVIT": {
@@ -5441,7 +5426,7 @@
 "low52": 115.0,
 "market_cap_cr": 7899.0835712,
 "name": "Indus Infra Trust",
-"pb": 1.1803374,
+"pb": 1.2058015,
 "pe": 11.926199,
 "ticker": "INDUSINVIT.BO"
 },
@@ -5457,7 +5442,7 @@
 "market_cap_cr": 94756.1037824,
 "name": "Indus Towers Limited",
 "pb": 2.4004598,
-"pe": 13.328386,
+"pe": 13.076084,
 "ticker": "INDUSTOWER.NS"
 },
 "INFY": {
@@ -5552,18 +5537,18 @@
 },
 "INTEGRIS": {
 "dividend_yield": 0.0,
-"exchange": "NSE",
+"exchange": "BSE",
 "fin_currency": "INR",
-"high52": 589.25,
-"last_price": 584.95,
-"last_time": 1798538404.0,
-"last_volume": 525090.0,
-"low52": 480.0,
-"market_cap_cr": 7079.2429568,
-"name": "INTEGRIS MEDTECH LIMITED",
-"pb": 2.7549877,
-"pe": 114.47163,
-"ticker": "INTEGRIS.NS"
+"high52": 588.75,
+"last_price": 585.3,
+"last_time": 1798538372.0,
+"last_volume": 62679.0,
+"low52": 475.0,
+"market_cap_cr": 7083.4782208,
+"name": "Integris Medtech Limited",
+"pb": 2.756636,
+"pe": 114.540115,
+"ticker": "INTEGRIS.BO"
 },
 "INTELLECT": {
 "dividend_yield": 0.85,
@@ -5592,7 +5577,7 @@
 "market_cap_cr": 53051.9064576,
 "name": "Indian Overseas Bank",
 "pb": 1.315224,
-"pe": 8.032069,
+"pe": 8.055555,
 "ticker": "IOB.NS"
 },
 "IOC": {
@@ -5604,10 +5589,10 @@
 "last_time": 1798538891.0,
 "last_volume": 24558297.0,
 "low52": 124.92,
-"market_cap_cr": null,
+"market_cap_cr": 207582.2129152,
 "name": "Indian Oil Corporation Limited",
 "pb": 0.8681683,
-"pe": 4.2072124,
+"pe": 4.285714,
 "ticker": "IOC.NS"
 },
 "IPCALAB": {
@@ -5696,8 +5681,8 @@
 "low52": 98.78,
 "market_cap_cr": 33106.7916288,
 "name": "Indian Renewable Energy Development Agency Limited",
-"pb": 2.3032873,
-"pe": 17.154295,
+"pb": 2.3086114,
+"pe": 16.787748,
 "ticker": "IREDA.NS"
 },
 "IRFC": {
@@ -5742,7 +5727,7 @@
 "market_cap_cr": 373545.1336704,
 "name": "ITC Limited",
 "pb": 5.240992,
-"pe": 19.738409,
+"pe": 19.949799,
 "ticker": "ITC.NS"
 },
 "ITCHOTELS": {
@@ -5757,7 +5742,7 @@
 "market_cap_cr": 41141.5543808,
 "name": "ITC Hotels Limited",
 "pb": 3.486274,
-"pe": 44.080357,
+"pe": 43.690266,
 "ticker": "ITCHOTELS.NS"
 },
 "ITDC": {
@@ -5802,7 +5787,7 @@
 "market_cap_cr": 6677.336064,
 "name": "Le Travenues Technology Limited",
 "pb": 3.1121807,
-"pe": 43.346703,
+"pe": 45.15821,
 "ticker": "IXIGO.NS"
 },
 "J&KBANK": {
@@ -5817,7 +5802,7 @@
 "market_cap_cr": 14640.2197504,
 "name": "Jammu and Kashmir Bank Limited",
 "pb": 0.8343688,
-"pe": 6.2039194,
+"pe": 6.259416,
 "ticker": "J&KBANK.NS"
 },
 "JAIBALAJI": {
@@ -5907,7 +5892,7 @@
 "market_cap_cr": 111020.0680448,
 "name": "Jindal Steel Limited",
 "pb": 2.119382,
-"pe": 38.88057,
+"pe": 39.11765,
 "ticker": "JINDALSTEL.NS"
 },
 "JIOFIN": {
@@ -5952,7 +5937,7 @@
 "market_cap_cr": 6209.083392,
 "name": "JK Lakshmi Cement Limited",
 "pb": 1.5668762,
-"pe": 19.902508,
+"pe": 19.918358,
 "ticker": "JKLAKSHMI.NS"
 },
 "JKPAPER": {
@@ -5967,7 +5952,7 @@
 "market_cap_cr": 6489.3984768,
 "name": "JK Paper Limited",
 "pb": 1.145819,
-"pe": 18.241589,
+"pe": 18.401028,
 "ticker": "JKPAPER.NS"
 },
 "JKTYRE": {
@@ -6012,7 +5997,7 @@
 "market_cap_cr": 10465.8059264,
 "name": "JM Financial Limited",
 "pb": 0.9486468,
-"pe": 10.365876,
+"pe": 10.375711,
 "ticker": "JMFINANCIL.NS"
 },
 "JNPR": {
@@ -6041,8 +6026,8 @@
 "low52": 8.79,
 "market_cap_cr": 8637.4146048,
 "name": "JOJO Limited",
-"pb": 2.3034482,
-"pe": 36.838234,
+"pb": 23.045076,
+"pe": 192.6923,
 "ticker": "JOJO.BO"
 },
 "JPL": {
@@ -6087,7 +6072,7 @@
 "market_cap_cr": 57195.9803904,
 "name": "Jindal Stainless Limited",
 "pb": 2.6898322,
-"pe": 17.566505,
+"pe": 17.149393,
 "ticker": "JSL.NS"
 },
 "JSWCEMENT": {
@@ -6102,7 +6087,7 @@
 "market_cap_cr": 16710.8657152,
 "name": "JSW Cement Limited",
 "pb": 2.4623785,
-"pe": 22.139786,
+"pe": 21.635727,
 "ticker": "JSWCEMENT.NS"
 },
 "JSWDULUX": {
@@ -6177,23 +6162,23 @@
 "market_cap_cr": 322059.7374976,
 "name": "JSW Steel Limited",
 "pb": 2.8408895,
-"pe": 11.287121,
+"pe": 11.340499,
 "ticker": "JSWSTEEL.NS"
 },
 "JUBLFOOD": {
 "dividend_yield": 0.29,
-"exchange": "BSE",
+"exchange": "NSE",
 "fin_currency": "INR",
-"high52": 575.6,
-"last_price": 407.5,
-"last_time": 1798538966.0,
-"last_volume": 1779353.0,
-"low52": 397.55,
-"market_cap_cr": 26800.2377728,
+"high52": 577.45,
+"last_price": 405.4,
+"last_time": 1798538891.0,
+"last_volume": 3173123.0,
+"low52": 397.3,
+"market_cap_cr": 26662.125568,
 "name": "Jubilant FoodWorks Limited",
-"pb": 10.778997,
-"pe": 72.12389,
-"ticker": "JUBLFOOD.BO"
+"pb": 10.723449,
+"pe": 71.62544,
+"ticker": "JUBLFOOD.NS"
 },
 "JUBLINGREA": {
 "dividend_yield": 0.78,
@@ -6252,7 +6237,7 @@
 "market_cap_cr": 8179.0148608,
 "name": "Jupiter Wagons Limited",
 "pb": 2.694203,
-"pe": 50.62963,
+"pe": 51.034668,
 "ticker": "JWL.NS"
 },
 "JYOTHYLAB": {
@@ -6267,7 +6252,7 @@
 "market_cap_cr": 7168.0442368,
 "name": "Jyothy Labs Limited",
 "pb": 4.782441,
-"pe": 35.57348,
+"pe": 35.195038,
 "ticker": "JYOTHYLAB.NS"
 },
 "JYOTICNC": {
@@ -6387,7 +6372,7 @@
 "market_cap_cr": 29918.3505408,
 "name": "The Karur Vysya Bank Limited",
 "pb": 1.9432898,
-"pe": 9.987093,
+"pe": 10.117685,
 "ticker": "KARURVYSYA.NS"
 },
 "KAYNES": {
@@ -6447,7 +6432,7 @@
 "market_cap_cr": 33954.185216,
 "name": "KEI Industries Limited",
 "pb": 4.7119102,
-"pe": 32.706837,
+"pe": 32.164536,
 "ticker": "KEI.NS"
 },
 "KENNAMET": {
@@ -6462,7 +6447,7 @@
 "market_cap_cr": 6991.4984448,
 "name": "Kennametal India Limited",
 "pb": 8.189635,
-"pe": 26.41671,
+"pe": 25.774591,
 "ticker": "KENNAMET.NS"
 },
 "KFINTECH": {
@@ -6477,7 +6462,7 @@
 "market_cap_cr": 17137.4051328,
 "name": "KFin Technologies Limited",
 "pb": 10.555354,
-"pe": 48.38867,
+"pe": 49.328022,
 "ticker": "KFINTECH.NS"
 },
 "KIMS": {
@@ -6522,7 +6507,7 @@
 "market_cap_cr": 18657.9582976,
 "name": "KIOCL Limited",
 "pb": 10.800352,
-"pe": 303.9604,
+"pe": 326.59573,
 "ticker": "KIOCL.NS"
 },
 "KIRLFER": {
@@ -6687,7 +6672,7 @@
 "market_cap_cr": 14689.3815808,
 "name": "KPIT Technologies Limited",
 "pb": 3.9846404,
-"pe": 28.089537,
+"pe": 27.671793,
 "ticker": "KPITTECH.NS"
 },
 "KPRMILL": {
@@ -6731,8 +6716,8 @@
 "low52": 90.86,
 "market_cap_cr": 7990.5988608,
 "name": "Krishana Phoschem Limited",
-"pb": 11.700693,
-"pe": 50.28794,
+"pb": 11.707583,
+"pe": 33.09603,
 "ticker": "KRISHANA.NS"
 },
 "KRN": {
@@ -6822,7 +6807,7 @@
 "market_cap_cr": 5483.4716672,
 "name": "Kusumgar Limited",
 "pb": 9.2264805,
-"pe": 33.499355,
+"pe": 33.242985,
 "ticker": "KUSUMGAR.NS"
 },
 "KWIL": {
@@ -6842,18 +6827,18 @@
 },
 "LALBABA": {
 "dividend_yield": 0.0,
-"exchange": "NSE",
+"exchange": "BSE",
 "fin_currency": "INR",
-"high52": 595.8,
-"last_price": 561.2,
-"last_time": 1798538404.0,
-"last_volume": 728270.0,
-"low52": 473.75,
-"market_cap_cr": 6650.1238784,
-"name": "LALBABA ENGINEERING LTD",
-"pb": 22.650953,
-"pe": 112.01597,
-"ticker": "LALBABA.NS"
+"high52": 595.15,
+"last_price": 560.15,
+"last_time": 1798540193.0,
+"last_volume": 41730.0,
+"low52": 474.0,
+"market_cap_cr": 6637.6818688,
+"name": "Lalbaba Engineering Limited",
+"pb": 22.608574,
+"pe": 111.80639,
+"ticker": "LALBABA.BO"
 },
 "LALITHAA": {
 "dividend_yield": 0.0,
@@ -6957,7 +6942,7 @@
 "market_cap_cr": 110076.5200384,
 "name": "LG Electronics India Limited",
 "pb": 12.494606,
-"pe": 58.08381,
+"pe": 57.182648,
 "ticker": "LGEINDIA.NS"
 },
 "LICHSGFIN": {
@@ -6984,7 +6969,7 @@
 "last_time": 1798538891.0,
 "last_volume": 7401014.0,
 "low52": 360.75,
-"market_cap_cr": 510553.8039808,
+"market_cap_cr": 255276.9019904,
 "name": "Life Insurance Corporation of India",
 "pb": 3.0258048,
 "pe": 8.221634,
@@ -7077,7 +7062,7 @@
 "market_cap_cr": 119910.105088,
 "name": "Lodha Developers Limited",
 "pb": 4.7408347,
-"pe": 27.73284,
+"pe": 27.668896,
 "ticker": "LODHA.NS"
 },
 "LOTUSDEV": {
@@ -7137,7 +7122,7 @@
 "market_cap_cr": 14270.3591424,
 "name": "LT Foods Limited",
 "pb": 2.9114008,
-"pe": 21.731888,
+"pe": 21.789501,
 "ticker": "LTFOODS.NS"
 },
 "LTM": {
@@ -7182,7 +7167,7 @@
 "market_cap_cr": 5659.584512,
 "name": "Lumax Industries Limited",
 "pb": 5.83654,
-"pe": 27.783133,
+"pe": 27.767841,
 "ticker": "LUMAXIND.NS"
 },
 "LUMAXTECH": {
@@ -7212,7 +7197,7 @@
 "market_cap_cr": 97084.70272,
 "name": "Lupin Limited",
 "pb": 4.0351586,
-"pe": 18.706379,
+"pe": 18.028027,
 "ticker": "LUPIN.NS"
 },
 "M&M": {
@@ -7227,7 +7212,7 @@
 "market_cap_cr": 415127.5159552,
 "name": "Mahindra & Mahindra Limited",
 "pb": 3.9470305,
-"pe": 20.024326,
+"pe": 20.199825,
 "ticker": "M&M.NS"
 },
 "M&MFIN": {
@@ -7272,7 +7257,7 @@
 "market_cap_cr": 86733.6454144,
 "name": "Mahanadi Coalfields Limited",
 "pb": 3.8948495,
-"pe": 7.8238807,
+"pe": 7.8945785,
 "ticker": "MAHACOAL.BO"
 },
 "MAHLIFE": {
@@ -7287,7 +7272,7 @@
 "market_cap_cr": 5964.2535936,
 "name": "Mahindra Lifespace Developers Limited",
 "pb": 1.6192315,
-"pe": 19.29558,
+"pe": 19.308914,
 "ticker": "MAHLIFE.NS"
 },
 "MAHSEAMLES": {
@@ -7316,8 +7301,8 @@
 "low52": 236.35,
 "market_cap_cr": 23506.886656,
 "name": "Manappuram Finance Limited",
-"pb": 1.3596553,
-"pe": 11.962237,
+"pb": 1.3601061,
+"pe": 12.431694,
 "ticker": "MANAPPURAM.NS"
 },
 "MANIPALHOS": {
@@ -7392,7 +7377,7 @@
 "market_cap_cr": 122584.9044992,
 "name": "Marico Limited",
 "pb": 25.870478,
-"pe": 60.612965,
+"pe": 60.690872,
 "ticker": "MARICO.NS"
 },
 "MARINE": {
@@ -7502,18 +7487,18 @@
 },
 "MCX": {
 "dividend_yield": 0.21,
-"exchange": "BSE",
+"exchange": "NSE",
 "fin_currency": "INR",
-"high52": 4198.0,
-"last_price": 3875.0,
-"last_time": 1798540098.0,
-"last_volume": 65232.0,
-"low52": 2068.4,
-"market_cap_cr": 98624.2154496,
+"high52": 4178.9,
+"last_price": 3869.0,
+"last_time": 1798538891.0,
+"last_volume": 1528814.0,
+"low52": 2068.5,
+"market_cap_cr": 98471.5034624,
 "name": "Multi Commodity Exchange of India Limited",
-"pb": 19.821276,
-"pe": 66.84492,
-"ticker": "MCX.BO"
+"pb": 19.790586,
+"pe": 66.75294,
+"ticker": "MCX.NS"
 },
 "MEDANTA": {
 "dividend_yield": 0.03,
@@ -7752,7 +7737,7 @@
 "market_cap_cr": 79969.0194944,
 "name": "Motilal Oswal Financial Services Limited",
 "pb": 5.1361766,
-"pe": 30.106794,
+"pe": 30.079456,
 "ticker": "MOTILALOFS.NS"
 },
 "MPHASIS": {
@@ -7782,7 +7767,7 @@
 "market_cap_cr": 6271.4712064,
 "name": "Manipal Payment and Identity S",
 "pb": 4.8113174,
-"pe": 20.605482,
+"pe": 20.281109,
 "ticker": "MPIMANIPAL.BO"
 },
 "MRF": {
@@ -7812,7 +7797,7 @@
 "market_cap_cr": 25309.2790272,
 "name": "Mangalore Refinery and Petrochemicals Limited",
 "pb": 1.4847983,
-"pe": 5.6831956,
+"pe": 5.8042607,
 "ticker": "MRPL.NS"
 },
 "MRUTR": {
@@ -7842,7 +7827,7 @@
 "market_cap_cr": 27786.6643456,
 "name": "Motherson Sumi Wiring India Limited",
 "pb": 12.860652,
-"pe": 40.288464,
+"pe": 39.904766,
 "ticker": "MSUMI.NS"
 },
 "MTARTECH": {
@@ -7977,7 +7962,7 @@
 "market_cap_cr": 15207.2634368,
 "name": "Nazara Technologies Limited",
 "pb": 3.7097578,
-"pe": 1005.946,
+"pe": 979.47375,
 "ticker": "NAZARA.NS"
 },
 "NBCC": {
@@ -7992,7 +7977,7 @@
 "market_cap_cr": 19088.9984,
 "name": "NBCC (India) Limited",
 "pb": 5.9722924,
-"pe": 24.212328,
+"pe": 23.804712,
 "ticker": "NBCC.NS"
 },
 "NCC": {
@@ -8109,7 +8094,7 @@
 "last_time": 1798538387.0,
 "last_volume": 351101.0,
 "low52": 353.85,
-"market_cap_cr": 5016.5727232,
+"market_cap_cr": 5009.7508352,
 "name": "Newgen Software Technologies Limited",
 "pb": 2.8186574,
 "pe": 20.303204,
@@ -8127,7 +8112,7 @@
 "market_cap_cr": 38972.8272384,
 "name": "Narayana Hrudayalaya Limited",
 "pb": 7.790842,
-"pe": 44.96017,
+"pe": 44.275497,
 "ticker": "NH.NS"
 },
 "NHPC": {
@@ -8172,7 +8157,7 @@
 "market_cap_cr": 5640.0371712,
 "name": "Nirlon Limited",
 "pb": 11.877289,
-"pe": 20.085045,
+"pe": 20.059294,
 "ticker": "NIRLON.NS"
 },
 "NIVABUPA": {
@@ -8202,7 +8187,7 @@
 "market_cap_cr": 30228.6798848,
 "name": "NLC India Limited",
 "pb": 1.2913774,
-"pe": 7.5905294,
+"pe": 7.133508,
 "ticker": "NLCINDIA.NS"
 },
 "NMDC": {
@@ -8217,7 +8202,7 @@
 "market_cap_cr": 57014.9306368,
 "name": "NMDC Limited",
 "pb": 1.546699,
-"pe": 7.6654844,
+"pe": 7.6745563,
 "ticker": "NMDC.NS"
 },
 "NRBBEARING": {
@@ -8232,7 +8217,7 @@
 "market_cap_cr": 5002.1752832,
 "name": "NRB Bearings Limited",
 "pb": 4.903889,
-"pe": 34.754208,
+"pe": 35.156673,
 "ticker": "NRBBEARING.NS"
 },
 "NSDL": {
@@ -8292,7 +8277,7 @@
 "market_cap_cr": 307384.3396608,
 "name": "NTPC Limited",
 "pb": 1.4398227,
-"pe": 10.637584,
+"pe": 10.5420685,
 "ticker": "NTPC.NS"
 },
 "NTPCGREEN": {
@@ -8367,7 +8352,7 @@
 "market_cap_cr": 107173.6487936,
 "name": "FSN E-Commerce Ventures Limited",
 "pb": 65.08876,
-"pe": 333.92856,
+"pe": 328.0702,
 "ticker": "NYKAA.NS"
 },
 "OBEROIRLTY": {
@@ -8412,7 +8397,7 @@
 "market_cap_cr": 68968.1661952,
 "name": "Oil India Limited",
 "pb": 1.078285,
-"pe": 7.5444837,
+"pe": 7.4687333,
 "ticker": "OIL.NS"
 },
 "OLAELEC": {
@@ -8472,7 +8457,7 @@
 "market_cap_cr": 8634.9799424,
 "name": "Omnitech Engineering Limited",
 "pb": 11.697547,
-"pe": 74.839226,
+"pe": 75.40497,
 "ticker": "OMNI.NS"
 },
 "ONESOURCE": {
@@ -8562,7 +8547,7 @@
 "market_cap_cr": 32552.5798912,
 "name": "Page Industries Limited",
 "pb": 21.586779,
-"pe": 42.628864,
+"pe": 42.63011,
 "ticker": "PAGEIND.NS"
 },
 "PAISALO": {
@@ -8682,7 +8667,7 @@
 "market_cap_cr": 9273.913344,
 "name": "PCBL Chemical Limited",
 "pb": 2.4052246,
-"pe": 34.209,
+"pe": 34.459064,
 "ticker": "PCBL.NS"
 },
 "PCJEWELLER": {
@@ -8847,7 +8832,7 @@
 "market_cap_cr": 16438.5521664,
 "name": "Pearl Global Industries Limited",
 "pb": 9.853329,
-"pe": 45.46827,
+"pe": 45.479908,
 "ticker": "PGIL.NS"
 },
 "PGINVIT": {
@@ -8892,7 +8877,7 @@
 "market_cap_cr": 162531.2985088,
 "name": "Pidilite Industries Limited",
 "pb": 14.480167,
-"pe": 60.30612,
+"pe": 60.60387,
 "ticker": "PIDILITIND.NS"
 },
 "PIIND": {
@@ -8997,7 +8982,7 @@
 "market_cap_cr": 58835.337216,
 "name": "PB Fintech Limited",
 "pb": 7.526523,
-"pe": 73.03118,
+"pe": 73.66919,
 "ticker": "POLICYBZR.NS"
 },
 "POLYCAB": {
@@ -9012,7 +8997,7 @@
 "market_cap_cr": 107182.8697088,
 "name": "Polycab India Limited",
 "pb": 8.185345,
-"pe": 34.328392,
+"pe": 33.742115,
 "ticker": "POLYCAB.NS"
 },
 "POLYMED": {
@@ -9087,7 +9072,7 @@
 "market_cap_cr": 136391.4391552,
 "name": "Hitachi Energy India Limited",
 "pb": 23.695415,
-"pe": 113.22849,
+"pe": 113.23687,
 "ticker": "POWERINDIA.NS"
 },
 "POWERMECH": {
@@ -9102,7 +9087,7 @@
 "market_cap_cr": 7170.5747456,
 "name": "Power Mech Projects Limited",
 "pb": 2.680075,
-"pe": 17.918938,
+"pe": 17.767332,
 "ticker": "POWERMECH.NS"
 },
 "PPLPHARMA": {
@@ -9147,7 +9132,7 @@
 "market_cap_cr": 31511.871488,
 "name": "Premier Energies Limited",
 "pb": 6.038175,
-"pe": 17.337887,
+"pe": 17.640291,
 "ticker": "PREMIERENE.NS"
 },
 "PRESTIGE": {
@@ -9167,33 +9152,18 @@
 },
 "PRICOLLTD": {
 "dividend_yield": 0.0,
-"exchange": "NSE",
+"exchange": "BSE",
 "fin_currency": "INR",
-"high52": 823.0,
-"last_price": 589.9,
-"last_time": 1798538403.0,
-"last_volume": 808913.0,
-"low52": 508.95,
-"market_cap_cr": null,
+"high52": 822.35,
+"last_price": 589.15,
+"last_time": 1798538305.0,
+"last_volume": 28821.0,
+"low52": 508.8,
+"market_cap_cr": 7180.648448,
 "name": "Pricol Limited",
-"pb": 5.113957,
-"pe": 24.879799,
-"ticker": "PRICOLLTD.NS"
-},
-"PRISMOYO": {
-"dividend_yield": 0.0,
-"exchange": "NSE",
-"fin_currency": "INR",
-"high52": 19.18,
-"last_price": 16.11,
-"last_time": 1798538400.0,
-"last_volume": 582663057.0,
-"low52": 13.5,
-"market_cap_cr": 28449.0727424,
-"name": "ORAVEL STAYS LIMITED",
-"pb": 0.916956,
-"pe": 27.305086,
-"ticker": "PRISMOYO.NS"
+"pb": 5.107455,
+"pe": 24.848167,
+"ticker": "PRICOLLTD.BO"
 },
 "PRIVISCL": {
 "dividend_yield": 0.36,
@@ -9207,7 +9177,7 @@
 "market_cap_cr": 16283.287552,
 "name": "Privi Speciality Chemicals Limited",
 "pb": 10.337208,
-"pe": 42.832924,
+"pe": 43.658356,
 "ticker": "PRIVISCL.NS"
 },
 "PRUDENT": {
@@ -9252,7 +9222,7 @@
 "market_cap_cr": 39118.7955712,
 "name": "PTC Industries Limited",
 "pb": 24.862865,
-"pe": 263.08774,
+"pe": 263.0597,
 "ticker": "PTCIL.NS"
 },
 "PVRINOX": {
@@ -9297,7 +9267,7 @@
 "market_cap_cr": 13976.313856,
 "name": "Quality Power Electrical Equipments Limited",
 "pb": 21.555973,
-"pe": 85.180725,
+"pe": 86.79285,
 "ticker": "QPOWER.NS"
 },
 "RADICO": {
@@ -9327,7 +9297,7 @@
 "market_cap_cr": 7414.6398208,
 "name": "RailTel Corporation of India Limited",
 "pb": 3.1370766,
-"pe": 22.451895,
+"pe": 21.898577,
 "ticker": "RAILTEL.NS"
 },
 "RAINBOW": {
@@ -9357,7 +9327,7 @@
 "market_cap_cr": 16440.0431104,
 "name": "The Ramco Cements Limited",
 "pb": 2.0294907,
-"pe": 27.050934,
+"pe": 27.489136,
 "ticker": "RAMCOCEM.NS"
 },
 "RATEGAIN": {
@@ -9402,7 +9372,7 @@
 "market_cap_cr": 7231.8377984,
 "name": "Raymond Limited",
 "pb": 2.283787,
-"pe": 153.77304,
+"pe": 153.33804,
 "ticker": "RAYMOND.NS"
 },
 "RBA": {
@@ -9447,7 +9417,7 @@
 "market_cap_cr": 5318.2734336,
 "name": "Rashtriya Chemicals and Fertilizers Limited",
 "pb": 1.0149078,
-"pe": 10.831461,
+"pe": 11.261682,
 "ticker": "RCF.NS"
 },
 "RECLTD": {
@@ -9459,7 +9429,7 @@
 "last_time": 1798538891.0,
 "last_volume": 1714730.0,
 "low52": 274.35,
-"market_cap_cr": null,
+"market_cap_cr": 73598.6122752,
 "name": "REC Limited",
 "pb": 0.77294075,
 "pe": 4.8855095,
@@ -9477,7 +9447,7 @@
 "market_cap_cr": 24594.6236928,
 "name": "Redington Limited",
 "pb": 2.2841792,
-"pe": 13.684211,
+"pe": 13.77408,
 "ticker": "REDINGTON.NS"
 },
 "REDTAPE": {
@@ -9522,7 +9492,7 @@
 "market_cap_cr": 1652322.992128,
 "name": "Reliance Industries Limited",
 "pb": 1.7494942,
-"pe": 20.121952,
+"pe": 20.155167,
 "ticker": "RELIANCE.NS"
 },
 "RELIGARE": {
@@ -9597,7 +9567,7 @@
 "market_cap_cr": 8614.8227072,
 "name": "RITES Limited",
 "pb": 3.2455187,
-"pe": 21.263344,
+"pe": 21.415771,
 "ticker": "RITES.NS"
 },
 "RKFORGE": {
@@ -9627,7 +9597,7 @@
 "market_cap_cr": 5085.065216,
 "name": "Rolex Rings Limited",
 "pb": 4.4226427,
-"pe": 28.802378,
+"pe": 29.14887,
 "ticker": "ROLEXRINGS.NS"
 },
 "ROSSTECH": {
@@ -9657,7 +9627,7 @@
 "market_cap_cr": 9058.5645056,
 "name": "Raghav Productivity Enhancers Limited",
 "pb": 32.177868,
-"pe": 121.54036,
+"pe": 128.50813,
 "ticker": "RPEL.NS"
 },
 "RPOWER": {
@@ -9732,7 +9702,7 @@
 "market_cap_cr": 37488.6629376,
 "name": "Rail Vikas Nigam Limited",
 "pb": 3.7002738,
-"pe": 40.770977,
+"pe": 41.144165,
 "ticker": "RVNL.NS"
 },
 "SAFARI": {
@@ -9747,7 +9717,7 @@
 "market_cap_cr": 8044.07296,
 "name": "Safari Industries (India) Limited",
 "pb": 6.721254,
-"pe": 49.990864,
+"pe": 51.903255,
 "ticker": "SAFARI.NS"
 },
 "SAGILITY": {
@@ -9777,7 +9747,7 @@
 "market_cap_cr": 62205.7095168,
 "name": "Steel Authority of India Limited",
 "pb": 0.99448615,
-"pe": 11.098011,
+"pe": 10.873647,
 "ticker": "SAIL.NS"
 },
 "SAILIFE": {
@@ -9792,7 +9762,7 @@
 "market_cap_cr": 47618.7557888,
 "name": "Sai Life Sciences Limited",
 "pb": 17.695341,
-"pe": 127.41752,
+"pe": 128.36676,
 "ticker": "SAILIFE.NS"
 },
 "SAMBHV": {
@@ -9897,7 +9867,7 @@
 "market_cap_cr": 32886.5841152,
 "name": "Sansera Engineering Limited",
 "pb": 9.931018,
-"pe": 82.324524,
+"pe": 85.56133,
 "ticker": "SANSERA.NS"
 },
 "SAPPHIRE": {
@@ -10047,7 +10017,7 @@
 "market_cap_cr": 5053.6677376,
 "name": "SC Agrotech Limited",
 "pb": 3.6770806,
-"pe": 17.051281,
+"pe": 17.924528,
 "ticker": "SCAGRO.BO"
 },
 "SCHAEFFLER": {
@@ -10062,7 +10032,7 @@
 "market_cap_cr": 57971.4613248,
 "name": "Schaeffler India Limited",
 "pb": 9.449788,
-"pe": 44.7017,
+"pe": 44.153572,
 "ticker": "SCHAEFFLER.NS"
 },
 "SCHNEIDER": {
@@ -10077,7 +10047,7 @@
 "market_cap_cr": 25125.052416,
 "name": "Schneider Electric Infrastructure Limited",
 "pb": 30.706293,
-"pe": 153.17784,
+"pe": 155.90506,
 "ticker": "SCHNEIDER.NS"
 },
 "SCI": {
@@ -10224,7 +10194,7 @@
 "last_time": 1798538401.0,
 "last_volume": 593167.0,
 "low52": 700.0,
-"market_cap_cr": 6701.7756672,
+"market_cap_cr": 6701.7793536,
 "name": "Sharda Motor Industries Limited",
 "pb": 4.843903,
 "pe": 18.786612,
@@ -10332,7 +10302,7 @@
 "market_cap_cr": 34561.5433728,
 "name": "Shyam Metalics and Energy Limited",
 "pb": 2.701544,
-"pe": 25.492813,
+"pe": 25.16724,
 "ticker": "SHYAMMETL.NS"
 },
 "SIEMENS": {
@@ -10347,7 +10317,7 @@
 "market_cap_cr": 135005.2872192,
 "name": "Siemens Limited",
 "pb": 8.533118,
-"pe": 91.725136,
+"pe": 92.939445,
 "ticker": "SIEMENS.NS"
 },
 "SIGMAADV": {
@@ -10362,7 +10332,7 @@
 "market_cap_cr": 17512.398848,
 "name": "Sigma Advanced Systems Limited",
 "pb": 15.101957,
-"pe": 78.472336,
+"pe": 79.010284,
 "ticker": "SIGMAADV.NS"
 },
 "SIGNATURE": {
@@ -10392,7 +10362,7 @@
 "market_cap_cr": 7155.0877696,
 "name": "S.J.S. Enterprises Limited",
 "pb": 7.1522307,
-"pe": 31.647882,
+"pe": 32.036396,
 "ticker": "SJS.NS"
 },
 "SJVN": {
@@ -10422,7 +10392,7 @@
 "market_cap_cr": 6692.9119232,
 "name": "SKF India Limited",
 "pb": 5.37218,
-"pe": 42.97778,
+"pe": 43.087208,
 "ticker": "SKFINDIA.NS"
 },
 "SKFINDUS": {
@@ -10497,7 +10467,7 @@
 "market_cap_cr": 7695.6082176,
 "name": "SML Mahindra Limited",
 "pb": 10.68317,
-"pe": 44.4779,
+"pe": 44.48268,
 "ticker": "SMLMAH.NS"
 },
 "SMT": {
@@ -10542,7 +10512,7 @@
 "market_cap_cr": 179894.2359552,
 "name": "Solar Industries India Limited",
 "pb": 23.442816,
-"pe": 79.47867,
+"pe": 79.67617,
 "ticker": "SOLARINDS.NS"
 },
 "SONACOMS": {
@@ -10557,7 +10527,7 @@
 "market_cap_cr": 63233.8972672,
 "name": "Sona BLW Precision Forgings Limited",
 "pb": 9.815164,
-"pe": 85.95744,
+"pe": 84.166664,
 "ticker": "SONACOMS.NS"
 },
 "SONATSOFTW": {
@@ -10572,7 +10542,7 @@
 "market_cap_cr": 5723.27936,
 "name": "Sonata Software Limited",
 "pb": 2.8553083,
-"pe": 12.76358,
+"pe": 12.471049,
 "ticker": "SONATSOFTW.NS"
 },
 "SOUTHBANK": {
@@ -10706,8 +10676,8 @@
 "low52": 416.55,
 "market_cap_cr": 38240.3477504,
 "name": "Star Health and Allied Insurance Company Limited",
-"pb": 4.5274687,
-"pe": 36.73827,
+"pb": 3.6647534,
+"pe": 36.347878,
 "ticker": "STARHEALTH.NS"
 },
 "STLTECH": {
@@ -10797,7 +10767,7 @@
 "market_cap_cr": 44979.7881856,
 "name": "Sundaram Finance Limited",
 "pb": 2.8007572,
-"pe": 19.721645,
+"pe": 20.149107,
 "ticker": "SUNDARMFIN.NS"
 },
 "SUNDRMFAST": {
@@ -10812,7 +10782,7 @@
 "market_cap_cr": 21275.4972672,
 "name": "Sundram Fasteners Limited",
 "pb": 4.670526,
-"pe": 33.637875,
+"pe": 34.71032,
 "ticker": "SUNDRMFAST.NS"
 },
 "SUNFLAG": {
@@ -10827,7 +10797,7 @@
 "market_cap_cr": 6665.416704,
 "name": "Sunflag Iron and Steel Company Limited",
 "pb": 0.5490835,
-"pe": 30.415297,
+"pe": 31.530266,
 "ticker": "SUNFLAG.NS"
 },
 "SUNPHARMA": {
@@ -10872,7 +10842,7 @@
 "market_cap_cr": 21256.9243648,
 "name": "Sun TV Network Limited",
 "pb": 1.5787024,
-"pe": 13.798926,
+"pe": 13.927189,
 "ticker": "SUNTV.NS"
 },
 "SUPRAJIT": {
@@ -10952,18 +10922,18 @@
 },
 "SVATANTRA": {
 "dividend_yield": 0.0,
-"exchange": "NSE",
+"exchange": "BSE",
 "fin_currency": "INR",
 "high52": 114.0,
-"last_price": 108.01,
-"last_time": 1798538405.0,
-"last_volume": 4906943.0,
-"low52": 99.91,
-"market_cap_cr": 10015.5260928,
-"name": "SVATANTRA MICROFIN LTD",
+"last_price": 107.95,
+"last_time": 1798540084.0,
+"last_volume": 318688.0,
+"low52": 107.7,
+"market_cap_cr": 10009.9620864,
+"name": "Svatantra Microfin Limited",
 "pb": null,
-"pe": 8.444879,
-"ticker": "SVATANTRA.NS"
+"pe": 8.440187,
+"ticker": "SVATANTRA.BO"
 },
 "SWANCORP": {
 "dividend_yield": 0.06,
@@ -11012,18 +10982,18 @@
 },
 "SYMBIOTEC": {
 "dividend_yield": 0.0,
-"exchange": "BSE",
+"exchange": "NSE",
 "fin_currency": "INR",
-"high52": 1832.95,
-"last_price": 1766.5,
-"last_time": 1798538398.0,
-"last_volume": 17225.0,
-"low52": 933.8,
-"market_cap_cr": 11350.8425728,
-"name": "SYMBIOTEC PHARMALAB LIMITED",
-"pb": 8.187831,
-"pe": 88.81348,
-"ticker": "SYMBIOTEC.BO"
+"high52": 1832.9,
+"last_price": 1767.6,
+"last_time": 1798538401.0,
+"last_volume": 353443.0,
+"low52": 934.2,
+"market_cap_cr": 11357.9098112,
+"name": "SYMBIOTEC PHARMALAB LTD",
+"pb": 8.19293,
+"pe": 88.86878,
+"ticker": "SYMBIOTEC.NS"
 },
 "SYNGENE": {
 "dividend_yield": 0.28,
@@ -11082,7 +11052,7 @@
 "market_cap_cr": 6860.0348672,
 "name": "Tanla Platforms Limited",
 "pb": 2.530998,
-"pe": 12.686202,
+"pe": 12.407452,
 "ticker": "TANLA.NS"
 },
 "TARIL": {
@@ -11112,7 +11082,7 @@
 "market_cap_cr": 144632.5649408,
 "name": "Tata Capital Limited",
 "pb": 2.9728115,
-"pe": 24.37811,
+"pe": 24.171953,
 "ticker": "TATACAP.NS"
 },
 "TATACHEM": {
@@ -11232,7 +11202,7 @@
 "market_cap_cr": 26269.523968,
 "name": "Tata Technologies Limited",
 "pb": 6.8577156,
-"pe": 46.67749,
+"pe": 47.326263,
 "ticker": "TATATECH.NS"
 },
 "TBOTEK": {
@@ -11247,7 +11217,7 @@
 "market_cap_cr": 15814.28736,
 "name": "TBO Tek Limited",
 "pb": 9.128933,
-"pe": 58.51881,
+"pe": 56.91834,
 "ticker": "TBOTEK.NS"
 },
 "TCI": {
@@ -11274,7 +11244,7 @@
 "last_time": 1798538891.0,
 "last_volume": 2295745.0,
 "low52": 1976.8,
-"market_cap_cr": null,
+"market_cap_cr": 893920.7917568,
 "name": "Tata Consultancy Services Limited",
 "pb": 7.5128317,
 "pe": 17.3188,
@@ -11307,7 +11277,7 @@
 "market_cap_cr": 169026.3093248,
 "name": "Tech Mahindra Limited",
 "pb": 5.406261,
-"pe": 29.099966,
+"pe": 29.240957,
 "ticker": "TECHM.NS"
 },
 "TECHNOE": {
@@ -11454,10 +11424,10 @@
 "last_time": 1798538399.0,
 "last_volume": 886131.0,
 "low52": 85.25,
-"market_cap_cr": 5743.8171136,
+"market_cap_cr": 5690.0960256,
 "name": "Thomas Cook (India) Limited",
 "pb": 2.142356,
-"pe": 27.878994,
+"pe": 29.21292,
 "ticker": "THOMASCOOK.NS"
 },
 "THYROCARE": {
@@ -11501,8 +11471,8 @@
 "low52": 1868.5,
 "market_cap_cr": 6015.320064,
 "name": "Technocraft Industries (India) Limited",
-"pb": 2.7025568,
-"pe": 15.9106455,
+"pb": 2.9745843,
+"pe": 15.659899,
 "ticker": "TIIL.NS"
 },
 "TIINDIA": {
@@ -11517,7 +11487,7 @@
 "market_cap_cr": 39120.9648128,
 "name": "Tube Investments of India Limited",
 "pb": 4.822549,
-"pe": 59.970325,
+"pe": 58.59669,
 "ticker": "TIINDIA.NS"
 },
 "TIMETECHNO": {
@@ -11532,23 +11502,23 @@
 "market_cap_cr": 10276.995072,
 "name": "Time Technoplast Limited",
 "pb": 2.4039307,
-"pe": 19.40261,
+"pe": 18.926363,
 "ticker": "TIMETECHNO.NS"
 },
 "TIMEX": {
 "dividend_yield": 0.0,
-"exchange": "NSE",
+"exchange": "BSE",
 "fin_currency": "INR",
-"high52": 808.2,
-"last_price": 757.95,
-"last_time": 1798538400.0,
-"last_volume": 599924.0,
-"low52": 323.0,
-"market_cap_cr": 7651.5057664,
+"high52": 808.3,
+"last_price": 758.15,
+"last_time": 1798538370.0,
+"last_volume": 34435.0,
+"low52": 237.2,
+"market_cap_cr": 7653.5242752,
 "name": "Timex Group India Limited",
-"pb": 45.514324,
-"pe": 74.67488,
-"ticker": "TIMEX.NS"
+"pb": 45.526333,
+"pe": 74.69459,
+"ticker": "TIMEX.BO"
 },
 "TIMKEN": {
 "dividend_yield": 0.08,
@@ -11577,7 +11547,7 @@
 "market_cap_cr": 9636.7935488,
 "name": "Tips Music Limited",
 "pb": 29.836615,
-"pe": 43.4547,
+"pe": 42.647717,
 "ticker": "TIPSMUSIC.NS"
 },
 "TITAGARH": {
@@ -11627,18 +11597,18 @@
 },
 "TMCINDIA": {
 "dividend_yield": 0.0,
-"exchange": "NSE",
+"exchange": "BSE",
 "fin_currency": "INR",
-"high52": 838.0,
-"last_price": 778.95,
-"last_time": 1798538401.0,
-"last_volume": 183502.0,
-"low52": 680.85,
-"market_cap_cr": 6187.0678016,
-"name": "TMC TRANSFORMERS INDIA L",
-"pb": 24.126556,
-"pe": 64.64315,
-"ticker": "TMCINDIA.NS"
+"high52": 828.95,
+"last_price": 780.05,
+"last_time": 1798539862.0,
+"last_volume": 16562.0,
+"low52": 681.4,
+"market_cap_cr": 6195.8045696,
+"name": "TMC TRANSFORMERS (INDIA) LIMIT",
+"pb": 29.690174,
+"pe": null,
+"ticker": "TMCINDIA.BO"
 },
 "TMCV": {
 "dividend_yield": 1.01,
@@ -11652,7 +11622,7 @@
 "market_cap_cr": 144607.3204736,
 "name": "Tata Motors Limited",
 "pb": 9.467606,
-"pe": 22.895044,
+"pe": 22.553131,
 "ticker": "TMCV.NS"
 },
 "TMPV": {
@@ -11682,7 +11652,7 @@
 "market_cap_cr": 9814.7147776,
 "name": "Tonbo Imaging India Limited",
 "pb": 16.83005,
-"pe": 161.18532,
+"pe": 153.25581,
 "ticker": "TONBO.NS"
 },
 "TORNTPHARM": {
@@ -11727,7 +11697,7 @@
 "market_cap_cr": 5063.1380992,
 "name": "Transrail Lighting Limited",
 "pb": 2.0690413,
-"pe": 12.1694145,
+"pe": 12.134107,
 "ticker": "TRANSRAILL.NS"
 },
 "TRAVELFOOD": {
@@ -11757,7 +11727,7 @@
 "market_cap_cr": 174047.0222848,
 "name": "Trent Limited",
 "pb": 22.39451,
-"pe": 91.81435,
+"pe": 92.543236,
 "ticker": "TRENT.NS"
 },
 "TRIDENT": {
@@ -11847,7 +11817,7 @@
 "market_cap_cr": 6690.8413952,
 "name": "TTK Prestige Limited",
 "pb": 3.2596002,
-"pe": 27.88242,
+"pe": 27.677055,
 "ticker": "TTKPRESTIG.NS"
 },
 "TTML": {
@@ -11889,7 +11859,7 @@
 "last_time": 1798538891.0,
 "last_volume": 641118.0,
 "low52": 3228.0,
-"market_cap_cr": null,
+"market_cap_cr": 204708.4593152,
 "name": "TVS Motor Company Limited",
 "pb": 18.03626,
 "pe": 53.47734,
@@ -11937,7 +11907,7 @@
 "market_cap_cr": 10765.6486912,
 "name": "Ujjivan Small Finance Bank Limited",
 "pb": 1.3827332,
-"pe": 9.2461,
+"pe": 9.182444,
 "ticker": "UJJIVANSFB.NS"
 },
 "ULTRACEMCO": {
@@ -12009,7 +11979,7 @@
 "last_time": 1798538891.0,
 "last_volume": 1349584.0,
 "low52": 994.0,
-"market_cap_cr": 81422.876672,
+"market_cap_cr": 81421.4152192,
 "name": "Uno Minda Limited",
 "pb": 10.941513,
 "pe": 61.814995,
@@ -12056,7 +12026,7 @@
 "low52": 380.0,
 "market_cap_cr": 13311.4241024,
 "name": "Usha Martin Limited",
-"pb": 3.844666,
+"pb": 4.031418,
 "pe": 24.762175,
 "ticker": "USHAMART.NS"
 },
@@ -12102,7 +12072,7 @@
 "market_cap_cr": 5881.4418944,
 "name": "Vadilal Industries Limited",
 "pb": 5.9107676,
-"pe": 24.687727,
+"pe": 24.445805,
 "ticker": "VADILALIND.NS"
 },
 "VAML": {
@@ -12117,7 +12087,7 @@
 "market_cap_cr": 132995.0621696,
 "name": "Vedanta Aluminium Metal Limited",
 "pb": 5.779116,
-"pe": 20.07366,
+"pe": 20.988909,
 "ticker": "VAML.NS"
 },
 "VARROC": {
@@ -12162,7 +12132,7 @@
 "market_cap_cr": 87077.0802688,
 "name": "Vedanta Limited",
 "pb": 6.821867,
-"pe": 7.6737785,
+"pe": 7.821817,
 "ticker": "VEDL.NS"
 },
 "VEDPOWER": {
@@ -12252,7 +12222,7 @@
 "market_cap_cr": 5240.4539392,
 "name": "Vikram Solar Limited",
 "pb": 1.6748563,
-"pe": 22.475895,
+"pe": 19.716236,
 "ticker": "VIKRAMSOLR.NS"
 },
 "VINATIORGA": {
@@ -12267,7 +12237,7 @@
 "market_cap_cr": 12367.9596544,
 "name": "Vinati Organics Limited",
 "pb": 3.7897906,
-"pe": 29.723259,
+"pe": 28.679335,
 "ticker": "VINATIORGA.NS"
 },
 "VISL": {
@@ -12342,7 +12312,7 @@
 "market_cap_cr": 9217.712128,
 "name": "Vedanta Oil and Gas Limited",
 "pb": 0.5014123,
-"pe": 13.807017,
+"pe": 14.484663,
 "ticker": "VOGL.NS"
 },
 "VOLTAMP": {
@@ -12417,7 +12387,7 @@
 "market_cap_cr": 55099.6148224,
 "name": "Waaree Energies Limited",
 "pb": 3.4401073,
-"pe": 15.208416,
+"pe": 14.944995,
 "ticker": "WAAREEENER.NS"
 },
 "WAAREERTL": {
@@ -12492,7 +12462,7 @@
 "market_cap_cr": 25178.947584,
 "name": "Welspun Living Limited",
 "pb": 4.9595747,
-"pe": 58.141308,
+"pe": 58.78022,
 "ticker": "WELSPUNLIV.NS"
 },
 "WESTLIFE": {
@@ -12582,7 +12552,7 @@
 "market_cap_cr": 36353.9726336,
 "name": "Wockhardt Limited",
 "pb": 7.064315,
-"pe": 84.09774,
+"pe": 92.55275,
 "ticker": "WOCKPHARMA.NS"
 },
 "YATHARTH": {
@@ -12597,7 +12567,7 @@
 "market_cap_cr": 11646.8760576,
 "name": "Yatharth Hospital & Trauma Care Services Limited",
 "pb": 5.4699383,
-"pe": 53.859383,
+"pe": 53.99595,
 "ticker": "YATHARTH.NS"
 },
 "YESBANK": {
@@ -12642,7 +12612,7 @@
 "market_cap_cr": 12709.2785152,
 "name": "Zensar Technologies Limited",
 "pb": 2.6233983,
-"pe": 16.3836,
+"pe": 16.407625,
 "ticker": "ZENSARTECH.NS"
 },
 "ZENTEC": {
@@ -12702,7 +12672,7 @@
 "market_cap_cr": 130463.5244544,
 "name": "Zydus Lifesciences Limited",
 "pb": 4.6890907,
-"pe": 31.252092,
+"pe": 31.192465,
 "ticker": "ZYDUSLIFE.NS"
 },
 "ZYDUSWELL": {
