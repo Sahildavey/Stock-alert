@@ -189,6 +189,14 @@
 ],
 "ATHERENERG": [
 {
+"date": "2026-12-30",
+"kind": "live",
+"text": "Ather Energy commences trial production at its AURIC factory in Maharashtra",
+"urls": [
+"https://nsearchives.nseindia.in/corporate/ATHERENERGY_30122026170713_PressReleasesigned.pdf"
+]
+},
+{
 "date": "2026-10-26",
 "kind": "capex",
 "text": "The Board at the meeting held today has considered and approved proposals for the enhancement of manufacturing capacity at the Companys factories located at Hosur, Tamil Nadu and...",
@@ -336,6 +344,14 @@
 ],
 "BHEL": [
 {
+"date": "2026-12-30",
+"kind": "order",
+"text": "Bagging/Receiving of orders/contracts",
+"urls": [
+"https://nsearchives.nseindia.in/corporate/BHEL_30122026172308_order_opgcl30122026.pdf"
+]
+},
+{
 "date": "2026-12-11",
 "kind": "order",
 "text": "Bagging/Receiving of orders/contracts",
@@ -379,6 +395,14 @@
 }
 ],
 "CEIGALL": [
+{
+"date": "2026-12-30",
+"kind": "order",
+"text": "Bagging/Receiving of orders/contracts by Ceigall Infra Projects Private Limited, WOS",
+"urls": [
+"https://nsearchives.nseindia.in/corporate/ceigall_30122026131445_Intimation.pdf"
+]
+},
 {
 "date": "2026-12-15",
 "kind": "live",
@@ -768,6 +792,14 @@
 ],
 "HEGAM": [
 {
+"date": "2026-12-30",
+"kind": "order",
+"text": "Bagging/Receiving of orders/contracts by Replus Engitech Private Limited, a subsidiary of the Company",
+"urls": [
+"https://nsearchives.nseindia.in/corporate/HEGAM_30122026203749_StEX_REPlus_contract_for_supply30122026.pdf"
+]
+},
+{
 "date": "2026-11-04",
 "kind": "capex",
 "text": "A press release dated November 03, 2026, relating to Q2 and H1 FY27 financial results and other matters relating to capacity expansion of Anode plant, setting up of new businesses...",
@@ -883,6 +915,14 @@
 ],
 "JNPR": [
 {
+"date": "2026-12-30",
+"kind": "live",
+"text": "Commissioning of additional capacity",
+"urls": [
+"https://nsearchives.nseindia.in/corporate/JGEL2025_30122026195934_2026_12_30_Reg_30_Comm_Stellar.pdf"
+]
+},
+{
 "date": "2026-12-29",
 "kind": "live",
 "text": "Commissioning of additional capacity",
@@ -953,6 +993,16 @@
 "urls": [
 "https://nsearchives.nseindia.in/corporate/JGEL2025_19112026234911_2026_11_19_JGEL_Reg_30_ETA_Five_Commi.pdf",
 "https://nsearchives.nseindia.in/corporate/JGEL2025_19112026234250_2026_11_19_JGEL_Reg_30_Stellar_Comm.pdf"
+]
+}
+],
+"JPPOWER": [
+{
+"date": "2026-12-30",
+"kind": "order",
+"text": "General Updates - Receipt of Order from the Joint Commissioner, CGST, Jabalpur, Madhya Pradesh",
+"urls": [
+"https://nsearchives.nseindia.in/corporate/JPPOWER_30122026200244_Intimation.pdf"
 ]
 }
 ],
@@ -1460,6 +1510,14 @@
 ],
 "NTPCGREEN": [
 {
+"date": "2026-12-30",
+"kind": "live",
+"text": "Declaration of Commercial Operation of NTPC Renewable Energy Limited, A Wholly Owned Subsidiary of NTPC Green Energy Limited W.E.F. 00:00 Hrs of 31.12.2026",
+"urls": [
+"https://nsearchives.nseindia.in/corporate/gauravrai02_30122026222227_DisclosureCOD.pdf"
+]
+},
+{
 "date": "2026-12-24",
 "kind": "live",
 "text": "Declaration Of Commercial Operation Of NTPC Renewable Energy Limited, A Wholly Owned Subsidiary Of NTPC Green Energy Limited W.E.F. 00:00 Hrs Of 12.12.2026",
@@ -1505,6 +1563,14 @@
 }
 ],
 "PARASHLTH": [
+{
+"date": "2026-12-30",
+"kind": "capex",
+"text": "Capacity addition",
+"urls": [
+"https://nsearchives.nseindia.in/corporate/PARASHEALTH_30122026120638_Outcome_of_BM_PHL_Dec_2026.pdf"
+]
+},
 {
 "date": "2026-12-12",
 "kind": "order",
@@ -2058,6 +2124,16 @@
 ]
 }
 ],
+"TEJASNET": [
+{
+"date": "2026-12-30",
+"kind": "order",
+"text": "Tejas Networks Limited has signed an agreement dated 30th December 2026 with an international customer for the supply of 4G base station telecom equipment, software and associated...",
+"urls": [
+"https://nsearchives.nseindia.in/corporate/TEJAS2000_30122026183400_Covering_Letter.pdf"
+]
+}
+],
 "TENNIND": [
 {
 "date": "2026-11-05",
@@ -2196,6 +2272,16 @@
 ]
 }
 ],
+"UNIMECH": [
+{
+"date": "2026-12-30",
+"kind": "live",
+"text": "Unimech Strengthens Integrated Manufacturing Capabilities withCommissioning of Special Process Cell & Progresses Towards NADCAPCertification",
+"urls": [
+"https://nsearchives.nseindia.in/corporate/UNIMECH_30122026133703_SE_Press_Release_Special_Process_30122026.pdf"
+]
+}
+],
 "UNOMINDA": [
 {
 "date": "2026-11-05",
@@ -2207,6 +2293,15 @@
 }
 ],
 "UTLSOLAR": [
+{
+"date": "2026-12-30",
+"kind": "capex",
+"text": "Establishment of 15 MW Solar Power Plant for captive consumption through open access in Banda, Uttar Pradesh",
+"urls": [
+"https://nsearchives.nseindia.in/corporate/UTLSOLAR2024_30122026165442_NSE_BSE_Capacity_Addition_Solar_Power_Plant_Signed.pdf",
+"https://nsearchives.nseindia.in/corporate/UTLSOLAR2024_30122026165101_NSE_BSE_Capacity_Addition_Solar_Power_Plant_Signed.pdf"
+]
+},
 {
 "date": "2026-12-29",
 "kind": "live",
@@ -2444,5 +2539,5 @@
 }
 ]
 },
-"listed_to": "2026-12-30"
+"listed_to": "2026-12-31"
 }

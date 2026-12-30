@@ -1,5 +1,5 @@
 {
-"listed_to": "2026-12-30",
+"listed_to": "2026-12-31",
 "seen": [
 "360ONE",
 "3MINDIA",
@@ -90,7 +90,6 @@
 "BAJAJHLDNG",
 "BAJAJNIV",
 "BAJFINANCE",
-"BALAMINES",
 "BALKRISIND",
 "BALRAMCHIN",
 "BALUFORGE",
@@ -141,7 +140,6 @@
 "CAPINVIT",
 "CAPLIPOINT",
 "CARBORUNIV",
-"CARERATING",
 "CARLINDIA",
 "CARTRADE",
 "CASTROLIND",
@@ -191,6 +189,7 @@
 "CUMMINSIND",
 "CUPID",
 "CYIENT",
+"CYIENTDLM",
 "DABUR",
 "DALBHARAT",
 "DATAPATTNS",
@@ -212,7 +211,6 @@
 "DRREDDY",
 "DYNAMATECH",
 "E2E",
-"EBGNG",
 "ECLERX",
 "EDELALTS",
 "EDELWEISS",
@@ -227,7 +225,6 @@
 "EMBDL",
 "EMCURE",
 "EMMVEE",
-"EMUDHRA",
 "ENCUBE",
 "ENDURANCE",
 "ENERGY",
@@ -285,7 +282,6 @@
 "GODREJPROP",
 "GOKEX",
 "GOKULAGRO",
-"GOODLUCK",
 "GPIL",
 "GPPL",
 "GRANULES",
@@ -367,7 +363,6 @@
 "INFY",
 "INGERRAND",
 "INNOVACAP",
-"INOXGREEN",
 "INOXINDIA",
 "INOXWIND",
 "INTEGRIS",
@@ -540,7 +535,6 @@
 "NESTLEIND",
 "NETWEB",
 "NEULANDLAB",
-"NEWGEN",
 "NH",
 "NHPC",
 "NIACL",
@@ -548,7 +542,6 @@
 "NIVABUPA",
 "NLCINDIA",
 "NMDC",
-"NRBBEARING",
 "NSDL",
 "NSE",
 "NSLNISP",
@@ -640,7 +633,6 @@
 "RIIT",
 "RITES",
 "RKFORGE",
-"ROLEXRINGS",
 "ROSSTECH",
 "RPEL",
 "RPOWER",
@@ -648,6 +640,7 @@
 "RUBICON",
 "RUSTOMJEE",
 "RVNL",
+"SAATVIKGL",
 "SAFARI",
 "SAGILITY",
 "SAIL",
@@ -668,7 +661,6 @@
 "SBIFUNDS",
 "SBILIFE",
 "SBIN",
-"SCAGRO",
 "SCHAEFFLER",
 "SCHNEIDER",
 "SCI",
@@ -679,6 +671,7 @@
 "SGMART",
 "SHADOWFAX",
 "SHAILY",
+"SHALPAINTS",
 "SHARDACROP",
 "SHARDAMOTR",
 "SHILPAMED",
@@ -705,7 +698,6 @@
 "SONACOMS",
 "SONATSOFTW",
 "SOUTHBANK",
-"SPARC",
 "SPECTRUM",
 "SPLPETRO",
 "SRF",
@@ -756,7 +748,6 @@
 "TECHNOE",
 "TEGA",
 "TEJASNET",
-"TEMPSENS",
 "TENNIND",
 "TFCILTD",
 "THANGAMAYL",
@@ -780,7 +771,6 @@
 "TONBO",
 "TORNTPHARM",
 "TORNTPOWER",
-"TRANSRAILL",
 "TRAVELFOOD",
 "TRENT",
 "TRIDENT",
@@ -3545,10 +3535,10 @@
 "2026-09-30": {
 "dii": 0.29,
 "fii": 9.97,
-"filed": "2026-10-21T19:17:59",
+"filed": "2026-12-30T17:50:22",
 "pledge": 11.39,
 "promoter": 53.65,
-"url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1743468_21102026071752_WEB.xml"
+"url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1770480_30122026054403_WEB.xml"
 }
 },
 "CHOLAFIN": {
@@ -6313,10 +6303,10 @@
 "2026-09-30": {
 "dii": 14.72,
 "fii": 5.82,
-"filed": "2026-10-21T18:33:56",
+"filed": "2026-12-30T12:21:30",
 "pledge": 0.0,
 "promoter": 61.77,
-"url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1743375_21102026063348_WEB.xml"
+"url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1767663_23122026035253_WEB.xml"
 }
 },
 "HOMEFIRST": {
@@ -12087,6 +12077,24 @@
 "pledge": 0.0,
 "promoter": 41.09,
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1740740_17102026030710_WEB.xml"
+}
+},
+"SHALPAINTS": {
+"2026-06-30": {
+"dii": 0.03,
+"fii": 0.04,
+"filed": "2026-07-13T16:19:39",
+"pledge": 70.51,
+"promoter": 74.96,
+"url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1691447_13072026041932_WEB.xml"
+},
+"2026-09-30": {
+"dii": 0.03,
+"fii": 0.01,
+"filed": "2026-10-16T16:38:41",
+"pledge": 70.51,
+"promoter": 74.96,
+"url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1740044_16102026043835_WEB.xml"
 }
 },
 "SHARDACROP": {
