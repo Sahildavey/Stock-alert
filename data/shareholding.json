@@ -1,5 +1,5 @@
 {
-"listed_to": "2027-01-01",
+"listed_to": "2027-01-02",
 "seen": [
 "360ONE",
 "3MINDIA",
@@ -226,11 +226,11 @@
 "EMBASSY",
 "EMBDL",
 "EMCURE",
+"EMIL",
 "EMMVEE",
 "EMUDHRA",
 "ENCUBE",
 "ENDURANCE",
-"ENERGY",
 "ENGINERSIN",
 "ENRIN",
 "ENTERO",
@@ -459,6 +459,7 @@
 "LALITHAA",
 "LALPATHLAB",
 "LAURUSLABS",
+"LCL",
 "LEAPIND",
 "LEMONTREE",
 "LENSKART",
@@ -591,6 +592,7 @@
 "PGINVIT",
 "PHOENIXLTD",
 "PIDILITIND",
+"PIIND",
 "PINELABS",
 "PIRAMALFIN",
 "PNB",
@@ -669,6 +671,7 @@
 "SCHAEFFLER",
 "SCHNEIDER",
 "SCI",
+"SDE",
 "SEDEMAC",
 "SENORES",
 "SETL",
@@ -776,7 +779,6 @@
 "TONBO",
 "TORNTPHARM",
 "TORNTPOWER",
-"TRANSRAILL",
 "TRAVELFOOD",
 "TRENT",
 "TRIDENT",
@@ -811,6 +813,7 @@
 "VESUVIUS",
 "VGUARD",
 "VIJAYA",
+"VIKRAMSOLR",
 "VINATIORGA",
 "VISL",
 "VIYASH",
@@ -840,6 +843,7 @@
 "ZENTEC",
 "ZETWERK",
 "ZFCVINDIA",
+"ZOTA",
 "ZYDUSLIFE",
 "ZYDUSWELL"
 ],
@@ -3794,10 +3798,10 @@
 "2026-06-30": {
 "dii": 1.09,
 "fii": 6.41,
-"filed": "2026-07-18T16:30:51",
+"filed": "2027-01-01T12:20:45",
 "pledge": 0.0,
 "promoter": 89.35,
-"url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1696159_18072026043047_WEB.xml"
+"url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1731173_30092026043408_WEB.xml"
 },
 "2026-09-30": {
 "dii": 0.34,
@@ -4590,6 +4594,24 @@
 "pledge": 0.04,
 "promoter": 77.82,
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1741485_19102026034802_WEB.xml"
+}
+},
+"EMIL": {
+"2026-06-30": {
+"dii": 20.89,
+"fii": 4.77,
+"filed": "2026-07-13T15:40:12",
+"pledge": 0.0,
+"promoter": 65.17,
+"url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1691377_13072026034009_WEB.xml"
+},
+"2026-09-30": {
+"dii": 15.87,
+"fii": 6.05,
+"filed": "2026-10-17T14:32:33",
+"pledge": 0.0,
+"promoter": 65.17,
+"url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1740696_17102026023231_WEB.xml"
 }
 },
 "EMMVEE": {
@@ -14940,6 +14962,24 @@
 "pledge": 0.0,
 "promoter": 60.0,
 "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1742307_20102026042404_WEB.xml"
+}
+},
+"ZOTA": {
+"2026-06-30": {
+"dii": 6.75,
+"fii": 7.92,
+"filed": "2026-07-20T15:22:49",
+"pledge": 0.26,
+"promoter": 49.38,
+"url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1696748_20072026032244_WEB.xml"
+},
+"2026-09-30": {
+"dii": 7.3,
+"fii": 6.92,
+"filed": "2026-10-21T13:05:54",
+"pledge": 0.26,
+"promoter": 49.38,
+"url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1742652_21102026010549_WEB.xml"
 }
 },
 "ZYDUSLIFE": {

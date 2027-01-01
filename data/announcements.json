@@ -752,6 +752,16 @@
 ]
 }
 ],
+"ESDS": [
+{
+"date": "2027-01-01",
+"kind": "live",
+"text": "Commencement of commercial production/operations",
+"urls": [
+"https://nsearchives.nseindia.in/corporate/ESDS_01012027084657_ESDS_Commencement_Commercial_Operations_BSE_NSE.pdf"
+]
+}
+],
 "EXIDEIND": [
 {
 "date": "2026-11-04",
@@ -886,6 +896,16 @@
 "text": "IndianOil, Oil India and ONGC Videsh Join Repsol and Reliance in Landmark Agreement for paving the way for re-commencing operations in Venezuela s Carabobo 1 Centro Norte block",
 "urls": [
 "https://nsearchives.nseindia.in/corporate/IOC_17122026133157_2026_12_17_PR_IOC_Repsol_RIL_Agreement_S.pdf"
+]
+}
+],
+"IRCON": [
+{
+"date": "2027-01-01",
+"kind": "order",
+"text": "Bagging/Receiving of orders/contracts",
+"urls": [
+"https://nsearchives.nseindia.in/corporate/IRCON_01012027164517_STXINTIMATION.pdf"
 ]
 }
 ],
@@ -1198,6 +1218,14 @@
 ],
 "KPIGREEN": [
 {
+"date": "2027-01-01",
+"kind": "order",
+"text": "Receipt of Letter of Awards. The Disclosure is attached herewith",
+"urls": [
+"https://nsearchives.nseindia.in/corporate/KPIGLOBAL_01012027124003_13_KPI_NTPC_01012027_Signed.pdf"
+]
+},
+{
 "date": "2026-11-26",
 "kind": "live",
 "text": "Commissioning of further capacity under the 370 MW / 677 MWp Hybrid IPP Project",
@@ -1207,6 +1235,14 @@
 }
 ],
 "KPIL": [
+{
+"date": "2027-01-01",
+"kind": "order",
+"text": "Bagging/Receiving of orders/contracts",
+"urls": [
+"https://nsearchives.nseindia.in/corporate/KALPATPOWR_01012027084743_SEIntimationPR01012027.pdf"
+]
+},
 {
 "date": "2026-12-15",
 "kind": "order",
@@ -1339,6 +1375,14 @@
 }
 ],
 "LTTS": [
+{
+"date": "2027-01-01",
+"kind": "order",
+"text": "L&T Technology Services Limited (\"LTTS\") has secured a USD 68.62 million five-year agreement with a global enterprise software leader. Intimation in this regard is attached",
+"urls": [
+"https://nsearchives.nseindia.in/corporate/LTTS_01012027080833_LTTSReg3001012027sd.pdf"
+]
+},
 {
 "date": "2026-12-15",
 "kind": "order",
@@ -1816,6 +1860,14 @@
 ],
 "RITES": [
 {
+"date": "2027-01-01",
+"kind": "order",
+"text": "Major order secured from Reserve Bank of India",
+"urls": [
+"https://nsearchives.nseindia.in/corporate/RITES_01012027192621_Intimation.pdf"
+]
+},
+{
 "date": "2026-12-18",
 "kind": "order",
 "text": "RITES emerges as Lowest Bidder (L-1) in tender floated by THDC India Limited",
@@ -1829,6 +1881,17 @@
 "text": "Bagging/Receiving of orders",
 "urls": [
 "https://nsearchives.nseindia.in/corporate/RITES_14122026153058_IntimationSigned.pdf"
+]
+}
+],
+"RKFORGE": [
+{
+"date": "2027-01-01",
+"kind": "live",
+"text": "Commencement Of Commercial Production By Ramkrishna Titagarh Rail Wheels Limited, Joint Venture Of The Company",
+"urls": [
+"https://nsearchives.nseindia.in/corporate/RKFORGE_01012027144248_StExcPressrelease1Jan27.pdf",
+"https://nsearchives.nseindia.in/corporate/RKFORGE_01012027105923_StExchIntRTRWLComofComProdfinal.pdf"
 ]
 }
 ],
@@ -1852,6 +1915,15 @@
 }
 ],
 "RVNL": [
+{
+"date": "2027-01-01",
+"kind": "order",
+"text": "Disclosure under Regulation 30 of SEBI (LODR) Regulations, 2015- Letter of Acceptance from Central Railway - Revised",
+"urls": [
+"https://nsearchives.nseindia.in/corporate/RVNL_01012027173654_Coveringletter01012027signed.pdf",
+"https://nsearchives.nseindia.in/corporate/RVNL_01012027130815_Coveringletter01012027final.pdf"
+]
+},
 {
 "date": "2026-11-23",
 "kind": "order",
@@ -2256,6 +2328,14 @@
 ],
 "TITAGARH": [
 {
+"date": "2027-01-01",
+"kind": "live",
+"text": "Commencement Of Commercial Production By Ramkrishna Titagarh Rail Wheels Limited, Joint Venture Of The Company",
+"urls": [
+"https://nsearchives.nseindia.in/corporate/TWL_01012027110952_DisclosuretoSE01012027.pdf"
+]
+},
+{
 "date": "2026-11-23",
 "kind": "order",
 "text": "Titagarh Rail Systems bags new order from JSW for 181 BFNSM1 wagons and 3 BVCM wagons; Gets approval to manufacture auto carrier wagons expanding its product offering",
@@ -2603,5 +2683,5 @@
 }
 ]
 },
-"listed_to": "2027-01-01"
+"listed_to": "2027-01-02"
 }
